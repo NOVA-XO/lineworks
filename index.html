@@ -1,346 +1,686 @@
 <!DOCTYPE html>
 <html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenith LineWorks — ЦДАШ-ын зураг төсөл Civil 3D дотор</title>
-<meta name="description" content="110 кВ агаарын шугамын тулгуур тараалт, механик тооцоо, габаритын профилийг Autodesk Civil 3D дотор монгол хэлээр. Zenith Solar ХХК.">
-<meta property="og:title" content="Zenith LineWorks">
-<meta property="og:description" content="ЦДАШ-ын зураг төсөл ба механик тооцооны нэгдсэн систем — Autodesk Civil 3D-д зориулсан монгол хэлний plugin.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
-<script>
-(() => {
-  let theme = "light";
-  try {
-    if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
-  } catch {}
-  document.documentElement.dataset.theme = theme;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
-})();
-</script>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/zs-theme.css">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-<a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ЦДАШ-ын зураг төсөл Civil 3D дотор — Zenith LineWorks</title>
+    <meta
+      name="description"
+      content="Тулгуурын автомат тараалт, механик тооцоо, габаритын профиль. Zenith LineWorks-ийн боломж, ажиллах орчин, лиценз авах алхмууд."
+    />
+    <meta property="og:title" content="Zenith LineWorks" />
+    <meta
+      property="og:description"
+      content="ЦДАШ-ын зураг төсөл ба механик тооцооны нэгдсэн систем — Autodesk Civil 3D-д зориулсан монгол хэлний plugin."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="assets/zs-theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
-      <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44">
-      <img class="logo-dark" src="assets/img/logo-mn-white.svg" alt="Зенит Солар" width="74" height="44">
-      <span class="brand-product">LineWorks</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Үндсэн цэс">
-      <a class="here" href="./" aria-current="page">Нүүр</a>
-      <a href="download.html">Татах</a>
-      <a href="license.html">Лиценз</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <span id="nav-account">
-        <a class="nav-user"
-           href="account.html"
-           aria-label="Нэвтрэх"
-           title="Нэвтрэх">
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9.25"/>
-            <circle cx="12" cy="9" r="3"/>
-            <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"/>
-          </svg>
-          <span class="nav-user-label">Нэвтрэх</span>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
+          <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44" />
+          <img
+            class="logo-dark"
+            src="assets/img/logo-mn-white.svg"
+            alt="Зенит Солар"
+            width="74"
+            height="44"
+          />
+          <span class="brand-product">LineWorks</span>
         </a>
-      </span>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Цэс" aria-controls="nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main id="main" tabindex="-1">
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="badges">
-        <span class="badge sun eyebrow">Хувилбар 0.1.0</span>
-        <span class="badge">Civil 3D 2026 · 2027</span>
-        <span class="badge">Монгол хэл</span>
-        <span class="badge">Windows 64-bit</span>
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a class="here" href="./" aria-current="page">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="guide.html">Заавар</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span id="nav-account">
+            <a class="nav-user" href="account.html" aria-label="Нэвтрэх" title="Нэвтрэх">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9.25" />
+                <circle cx="12" cy="9" r="3" />
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0" />
+              </svg>
+              <span class="nav-user-label">Нэвтрэх</span>
+            </a>
+          </span>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu"
+            type="button"
+            aria-label="Цэс"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <h1>ЦДАШ-ын зураг төсөл Civil 3D дотроо</h1>
-      <p class="lede">
-        110 кВ агаарын шугамын тулгуурыг трасс дагуу автоматаар тараана, механик
-        тооцоог ПУЭ-ийн дагуу гүйцэтгэнэ, габаритын профилийг яг катенараар зурна —
-        бүгд Autodesk Civil 3D-ийн дотор, монгол хэлээр.
-      </p>
-      <div class="row">
-        <a class="btn btn-sun" href="download.html">
-          <span>Татаж авах<span class="sub">10.8 МБ · нэг файл</span></span>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="badges">
+              <span class="badge sun" data-product-release>Туршилтын хувилбар</span
+              ><span class="badge">Civil 3D 2026 · 2027</span>
+            </div>
+            <h1>Трассаас габаритын профиль хүртэл</h1>
+            <p class="lede">
+              110 кВ-ын агаарын шугамын тулгуур тараалт, механик тооцоо, дагуу зүслэгийг Civil 3D дотроо,
+              монгол хэлээр.
+            </p>
+            <ul class="hero-points">
+              <li>Трасс дагуу тулгуур автоматаар байрлуулах</li>
+              <li>Таталт, унжилтын тооцоог тайлантай харах</li>
+              <li>Габаритын профилийг зураг дээр гаргах</li>
+            </ul>
+            <div class="row">
+              <a class="btn btn-sun" href="download.html">Татаж авах</a
+              ><a class="btn btn-ghost" href="#demo">Ажиллагааг үзэх <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-fine">30 хоногийн туршилтын лиценз хүсэлтээр · TPM 2.0 шаардлагатай</p>
+          </div>
+          <div class="hero-preview">
+            <div class="preview-label">
+              <span class="live-dot" aria-hidden="true"></span>110 кВ агаарын шугам
+            </div>
+            <div class="hero-3d">
+              <svg
+                class="hero-art"
+                viewBox="0 0 520 300"
+                role="img"
+                aria-label="Дагуу зүслэг дээр тараагдсан тулгуур ба унжсан дамжуулагч"
+              >
+                <defs>
+                  <g id="tw" stroke="#ffca5c" stroke-width="2" fill="none" stroke-linecap="round">
+                    <path d="M-11 0 L-3.5 -96 M11 0 L3.5 -96" />
+                    <path d="M-8.4 -34 L8.4 -34 M-6.5 -62 L6.5 -62" />
+                    <path d="M-22 -66 L22 -66 M-16 -80 L16 -80" />
+                    <path d="M0 -96 L0 -106" />
+                    <path d="M-9.6 -20 L7.2 -48 M9.6 -20 L-7.2 -48" stroke-width="1.1" opacity=".65" />
+                  </g>
+                </defs>
+
+                <!-- газрын гадарга -->
+                <path
+                  d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232 L520 300 L0 300 Z"
+                  fill="rgba(255,255,255,.05)"
+                  stroke="none"
+                />
+                <path
+                  d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232"
+                  fill="none"
+                  stroke="#7e9bb8"
+                  stroke-width="2"
+                />
+
+                <!-- аянга зайлуулагч -->
+                <path
+                  d="M58 130 Q120 160 182 110 M182 110 Q248 176 312 145 M312 145 Q382 180 450 120"
+                  fill="none"
+                  stroke="#8fa9c2"
+                  stroke-width="1.4"
+                  opacity=".8"
+                />
+
+                <!-- дамжуулагч, унжилттай -->
+                <path
+                  d="M58 170 Q120 214 182 150 M182 150 Q248 220 312 185 M312 185 Q382 224 450 160"
+                  fill="none"
+                  stroke="#f0a500"
+                  stroke-width="2.4"
+                />
+
+                <use href="#tw" x="58" y="236" />
+                <use href="#tw" x="182" y="216" />
+                <use href="#tw" x="312" y="251" />
+                <use href="#tw" x="450" y="226" />
+
+                <!-- габаритын хэмжээ -->
+                <path d="M248 213 L248 238" stroke="#4ec98a" stroke-width="1.4" stroke-dasharray="4 3" />
+                <path d="M243 213 L253 213 M243 238 L253 238" stroke="#4ec98a" stroke-width="1.4" />
+                <text x="258" y="230" fill="#4ec98a" font-size="12" font-family="Segoe UI, sans-serif">
+                  габарит
+                </text>
+              </svg>
+            </div>
+            <div class="preview-caption">
+              <span>Тулгуур · дамжуулагч · газрын шугам</span><span>Тайлбар дүрслэл</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="compat-strip">
+        <div class="wrap">
+          <span>Civil 3D 2026 / 2027</span><span>Windows 10 / 11 · 64-bit</span><span>TPM 2.0</span
+          ><span>7 хоног тутмын онлайн шалгалт</span>
+        </div>
+      </div>
+      <section id="demo">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Ажлын дараалал</div>
+            <h2>Трасс сонгоод үр дүнгээ шалгана</h2>
+            <p>Алхмуудыг дарж зураг төсөл боловсруулах дарааллыг үзээрэй.</p>
+          </div>
+          <div class="demo-layout" data-demo data-step="3">
+            <div class="demo-stage">
+              <svg class="demo-profile" viewBox="0 0 800 340" role="img" aria-labelledby="demo-svg-title">
+                <title id="demo-svg-title">Трасс, тулгуур ба габаритын профилийн тайлбарласан жишээ</title>
+                <defs>
+                  <pattern id="demo-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".1" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="800" height="340" fill="url(#demo-grid)" />
+                <path
+                  d="M25 275L100 245L240 205L400 265L560 230L700 245L775 225V340H25Z"
+                  fill="currentColor"
+                  fill-opacity=".04"
+                />
+                <path
+                  d="M25 275L100 245L240 205L400 265L560 230L700 245L775 225"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  opacity=".6"
+                />
+                <g class="demo-route">
+                  <path
+                    d="M100 245L240 205L400 265L560 230L700 245"
+                    fill="none"
+                    stroke="var(--sun)"
+                    stroke-width="3"
+                    stroke-dasharray="6 7"
+                  />
+                  <circle cx="100" cy="245" r="6" fill="var(--sun)" />
+                  <circle cx="700" cy="245" r="6" fill="var(--sun)" />
+                </g>
+                <g class="demo-towers" stroke="var(--sun)" stroke-width="2" fill="none">
+                  <path
+                    d="M90 245L98 100H102L110 245M75 135H125M80 165H120M94 180L106 225M106 180L94 225M230 205L238 60H242L250 205M215 95H265M220 125H260M234 140L246 185M246 140L234 185M390 265L398 120H402L410 265M375 155H425M380 185H420M394 200L406 245M406 200L394 245M550 230L558 85H562L570 230M535 120H585M540 150H580M554 165L566 210M566 165L554 210M690 245L698 100H702L710 245M675 135H725M680 165H720M694 180L706 225M706 180L694 225"
+                  />
+                </g>
+                <g class="demo-wires">
+                  <path
+                    d="M100 165Q170 210 240 125Q320 225 400 185Q480 220 560 150Q630 210 700 165"
+                    fill="none"
+                    stroke="var(--sun)"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M320 195V235M313 195H327M313 235H327"
+                    fill="none"
+                    stroke="var(--good)"
+                    stroke-width="2"
+                    stroke-dasharray="4 3"
+                  />
+                  <text x="335" y="223" fill="var(--good)" font-size="14">Габаритын шалгалт</text>
+                </g>
+                <text x="28" y="322" fill="currentColor" font-size="13" opacity=".65">Газрын шугам</text>
+                <text x="620" y="322" fill="currentColor" font-size="13" opacity=".65">Дагуу зүслэг</text>
+              </svg>
+              <p class="demo-disclaimer">
+                Тайлбарласан жишээ. Програмын дэлгэцийн зураг, бодит тооцооны үр дүн биш.
+              </p>
+            </div>
+            <div class="demo-controls" role="group" aria-label="Танилцуулгын алхам">
+              <button type="button" data-demo-step="1" aria-pressed="false">
+                <span class="step-number">01</span
+                ><span
+                  ><strong>Трассаа сонгох</strong
+                  ><span>Эхлэл, төгсгөл болон газрын зүслэгээ тодорхойлно.</span></span
+                ></button
+              ><button type="button" data-demo-step="2" aria-pressed="false">
+                <span class="step-number">02</span
+                ><span
+                  ><strong>Тулгуур тараах</strong
+                  ><span>Трасс дагуу анкер ба завсрын тулгуур байрлуулна.</span></span
+                ></button
+              ><button type="button" data-demo-step="3" aria-pressed="true">
+                <span class="step-number">03</span
+                ><span
+                  ><strong>Профиль шалгах</strong
+                  ><span>Унжилт, габаритын профилийг харж, инженер үр дүнг шалгана.</span></span
+                >
+              </button>
+              <p class="sr-only" data-demo-status role="status" aria-live="polite">Профиль шалгах</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="warm" id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Боломжууд</div>
+            <h2>Зураг төслийн зургаан ажил нэг орчинд</h2>
+            <p>Тулгуур байрлуулах, засварлах, тооцоогоо шалгах ажлаа Civil 3D дотроос гүйцэтгэнэ.</p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 19h18M6 19l3-14h6l3 14M7 14h10M8 10h8M5 7h14" />
+                </svg>
+              </div>
+              <h3>Тулгуурын автомат тараалт</h3>
+              <p>
+                Трассын эргэлт дээр анкер, хооронд нь завсрын тулгуур байрлуулна. Эхлэл, төгсгөлийг сонгож
+                хэсэгчлэн ажиллана.
+              </p>
+            </article>
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" />
+                </svg>
+              </div>
+              <h3>Механик тооцоо</h3>
+              <p>
+                Тооцооны горим тус бүрийн таталт, унжилт, коэффициентийг тайлбартай харна. Анкерын хэсэг
+                бүрийг өөрийн эквивалент алслалтаар бодно.
+              </p>
+            </article>
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 17l5-3 5 4 8-7M3 5c5 9 12 9 18 0M12 12v5m-2-5h4m-4 5h4" />
+                </svg>
+              </div>
+              <h3>Габаритын профилийн засвар</h3>
+              <p>
+                Газартай ойртсон алслалтад тулгуур шилжүүлэх эсвэл нэмэх хувилбарыг тооцно. Үр дүнг инженер
+                шалгаж баталгаажуулна.
+              </p>
+            </article>
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15" />
+                </svg>
+              </div>
+              <h3>Геодезийн зүслэг ашиглах</h3>
+              <p>
+                Задарсан шугамаар зурсан дагуу зүслэгийн тор, масштаб, газрын шугамыг танина. Танигдсан зүслэг
+                дээр профилийг зурна.
+              </p>
+            </article>
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h16v14H4zM4 10h16M10 5v14M15 14h2M15 16h2" />
+                </svg>
+              </div>
+              <h3>Тулгуурын каталог</h3>
+              <p>
+                212 маркийн каталогоос тулгуур сонгоно. Өндөрлөгтэй анкер, портал зэрэг маркийг нэг тулгуур
+                дээр тусад нь солино.
+              </p>
+            </article>
+            <article class="card">
+              <div class="ico">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zm2-5v9M17 5h3m-3 4h2" />
+                </svg>
+              </div>
+              <h3>Монголын уур амьсгал</h3>
+              <p>
+                380 байршлын тооцооны температуртай. Байршлаа сонгоод өгөгдлийг шалгаж, тооцоондоо ашиглана.
+              </p>
+            </article>
+          </div>
+          <p class="scope-note">
+            <strong>Туршилтын хувилбарын хүрээ.</strong> Тулгуурын бат бөхийн шалгалт, Word / Excel тайлан,
+            стандартын автомат шалгалт хараахан бэлэн болоогүй.
+            <a href="guide.html#limits">Хязгаарлалтыг унших</a>.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Эхлэх</div>
+            <h2>Анхны хэрэглээний гурван алхам</h2>
+          </div>
+          <ol class="start-grid">
+            <li>
+              <span class="step-number">01</span>
+              <h3>Суулгагчаа авах</h3>
+              <p>Миний хуудсанд нэвтэрч шинэ суулгагчаа татна. Суулгахын өмнө Civil 3D-г хаана.</p>
+              <a href="download.html">Татах, суулгах заавар →</a>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <h3>Лицензээ идэвхжүүлэх</h3>
+              <p>
+                <code>ZLWLICENSE</code>-ээс хүсэлтийн кодоо хуулж илгээнэ. Батлагдсан лицензээ програмд
+                оруулна.
+              </p>
+              <a href="license.html">Лиценз авах алхам →</a>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <h3>Трасс дээрээ ажиллах</h3>
+              <p><code>ZLWPLACE</code>-ээр тулгуур тарааж, тооцоо болон габаритын үр дүнг шалгана.</p>
+              <a href="guide.html#commands">Командын заавар →</a>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="warm">
+        <div class="wrap">
+          <div class="section-heading-row">
+            <div class="section-head">
+              <div class="eyebrow">Түгээмэл команд</div>
+              <h2>Эхлэхэд хэрэгтэй гурван команд</h2>
+            </div>
+            <a class="text-link" href="guide.html#commands">Бүх командыг үзэх →</a>
+          </div>
+          <div class="grid">
+            <article
+              class="command-card"
+              data-command="ZLWPLACE Тулгуур тараах Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна."
+            >
+              <div class="command-head">
+                <code>ZLWPLACE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWPLACE"
+                  aria-label="ZLWPLACE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуур тараах</h3>
+              <p>Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWCALC Механик тооцоо Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна."
+            >
+              <div class="command-head">
+                <code>ZLWCALC</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWCALC"
+                  aria-label="ZLWCALC командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Механик тооцоо</h3>
+              <p>Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWLICENSE Лицензийн цонх Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна."
+            >
+              <div class="command-head">
+                <code>ZLWLICENSE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWLICENSE"
+                  aria-label="ZLWLICENSE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Лицензийн цонх</h3>
+              <p>Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="requirements">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Ажиллах орчин</div>
+            <h2>Татахаасаа өмнө шалгаарай</h2>
+          </div>
+          <dl class="spec-grid">
+            <div>
+              <dt>Civil 3D</dt>
+              <dd>2026 эсвэл 2027</dd>
+            </div>
+            <div>
+              <dt>Windows</dt>
+              <dd>10 эсвэл 11 · 64-bit</dd>
+            </div>
+            <div>
+              <dt>Лицензийн хамгаалалт</dt>
+              <dd>Ашиглах боломжтой TPM 2.0</dd>
+            </div>
+            <div>
+              <dt>Интернэт</dt>
+              <dd>Анхны идэвхжүүлэлт, дараа нь 7 хоног тутмын онлайн шалгалт</dd>
+            </div>
+            <div>
+              <dt>Суулгах эрх</dt>
+              <dd>Админ эрх шаардахгүй</dd>
+            </div>
+            <div>
+              <dt>Туршилтын лиценз</dt>
+              <dd>30 хоног · нэг компьютерт · хүсэлтээр</dd>
+            </div>
+          </dl>
+          <p class="scope-note">
+            Энгийн AutoCAD дээр ажиллахгүй. Онлайн шалгалт амжилттай болсны дараа 7 хоног офлайнаар ашиглах
+            боломжтой.
+          </p>
+        </div>
+      </section>
+      <section class="warm">
+        <div class="wrap narrow">
+          <div class="section-head">
+            <div class="eyebrow">Тусламж</div>
+            <h2>Түгээмэл асуултууд</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Энгийн AutoCAD дээр ажиллах уу?</summary>
+              <p>
+                Civil 3D 2026 эсвэл 2027 шаардлагатай. Энгийн AutoCAD болон Object Enabler нь Civil 3D-ийн
+                бүрэн орчныг орлохгүй.
+              </p>
+            </details>
+            <details>
+              <summary>Интернэт байнга хэрэгтэй юу?</summary>
+              <p>
+                Лицензийг анх идэвхжүүлэх болон онлайн шалгалтад интернэт хэрэгтэй. Сүүлийн амжилттай
+                шалгалтаас хойш 7 хоног офлайнаар ажиллана. Дараа нь дахин холбогдож шалгуулна.
+              </p>
+            </details>
+            <details>
+              <summary>Компьютерийн дугаар, хүсэлтийн код хоёр ялгаатай юу?</summary>
+              <p>
+                Тийм. Лиценз хүсэхдээ <code>ZLWLICENSE</code> цонхны <code>ZLWK1.</code>-ээр эхэлсэн хүсэлтийн
+                кодыг бүтнээр нь хуулна. <code>XXXX-XXXX-XXXX-XXXX</code> дугаар дангаараа хүсэлт гаргахад
+                хүрэлцэхгүй.
+              </p>
+            </details>
+            <details>
+              <summary>Лиценз хэдийд батлагдах вэ?</summary>
+              <p>
+                Хүсэлтийг Zenith Solar хянаж, ихэвчлэн ажлын нэг өдрийн дотор шийдвэрлэнэ. Явцыг “Миний
+                хуудас” → “Миний хүсэлтүүд”-ээс харна.
+              </p>
+            </details>
+            <details>
+              <summary>Зураг, тооцоо сервер рүү илгээгдэх үү?</summary>
+              <p>
+                Зураг болон тооцооны файлыг илгээхгүй. Лицензийн хүчинтэй эсэхийг шалгахад шаардлагатай
+                мэдээллийг ашиглана.
+                <a href="account.html#privacy-title">Хадгалдаг мэдээллийн дэлгэрэнгүй</a>.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <div class="closing-cta">
+            <div>
+              <div class="eyebrow">Zenith LineWorks</div>
+              <h2>Дараагийн трасс дээрээ туршаад үзээрэй</h2>
+              <p>Ажиллах орчноо шалгаад суулгагч болон туршилтын лицензээ авна.</p>
+            </div>
+            <a class="btn btn-sun" href="download.html">Татах ба эхлэх</a>
+          </div>
+          <div class="support-strip">
+            <div>
+              <h3>Тусламж хэрэгтэй байна уу?</h3>
+              <p>Асуудлаа тайлбарлахдаа Civil 3D болон LineWorks-ийн хувилбараа бичээрэй.</p>
+            </div>
+            <div class="row">
+              <a class="btn btn-line" href="mailto:zenithsolar.contact@gmail.com">Имэйлээр холбогдох</a
+              ><a class="text-link" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
+          <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44" />
+          <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44" />
+          <strong>Zenith Solar ХХК</strong>
         </a>
-        <a class="btn btn-ghost" href="license.html">Лиценз авах</a>
+        <nav class="foot-links" aria-label="Нэмэлт">
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
+          <a href="guide.html">Заавар ба тусламж</a>
+          <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+        </nav>
+        <div class="foot-bottom">
+          <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          хамгаалагдсан
+        </div>
       </div>
-    </div>
+    </footer>
 
-    <!--
-      Тайлбар зураг: газрын гадарга, тулгуур, унжилт, габарит. assets/hero-3d.js
-      ажиллавал дээр нь 3D canvas зурагдана; эс бөгөөс энэ SVG харагдана.
-    -->
-    <div class="hero-3d">
-    <svg class="hero-art" viewBox="0 0 520 300" role="img"
-         aria-label="Дагуу зүслэг дээр тараагдсан тулгуур ба унжсан дамжуулагч">
-      <defs>
-        <g id="tw" stroke="#ffca5c" stroke-width="2" fill="none" stroke-linecap="round">
-          <path d="M-11 0 L-3.5 -96 M11 0 L3.5 -96"/>
-          <path d="M-8.4 -34 L8.4 -34 M-6.5 -62 L6.5 -62"/>
-          <path d="M-22 -66 L22 -66 M-16 -80 L16 -80"/>
-          <path d="M0 -96 L0 -106"/>
-          <path d="M-9.6 -20 L7.2 -48 M9.6 -20 L-7.2 -48" stroke-width="1.1" opacity=".65"/>
-        </g>
-      </defs>
-
-      <!-- газрын гадарга -->
-      <path d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232 L520 300 L0 300 Z"
-            fill="rgba(255,255,255,.05)" stroke="none"/>
-      <path d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232"
-            fill="none" stroke="#7e9bb8" stroke-width="2"/>
-
-      <!-- аянга зайлуулагч -->
-      <path d="M58 130 Q120 160 182 110 M182 110 Q248 176 312 145 M312 145 Q382 180 450 120"
-            fill="none" stroke="#8fa9c2" stroke-width="1.4" opacity=".8"/>
-
-      <!-- дамжуулагч, унжилттай -->
-      <path d="M58 170 Q120 214 182 150 M182 150 Q248 220 312 185 M312 185 Q382 224 450 160"
-            fill="none" stroke="#f0a500" stroke-width="2.4"/>
-
-      <use href="#tw" x="58"  y="236"/>
-      <use href="#tw" x="182" y="216"/>
-      <use href="#tw" x="312" y="251"/>
-      <use href="#tw" x="450" y="226"/>
-
-      <!-- габаритын хэмжээ -->
-      <path d="M248 213 L248 238" stroke="#4ec98a" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <path d="M243 213 L253 213 M243 238 L253 238" stroke="#4ec98a" stroke-width="1.4"/>
-      <text x="258" y="230" fill="#4ec98a" font-size="12"
-            font-family="Segoe UI, sans-serif">габарит</text>
-    </svg>
-    </div>
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Юу хийдэг вэ</div>
-      <h2>Гараар хийдэг байсан дөрвөн ажил</h2>
-      <p>
-        Трасс сонгоод командыг өгөхөд, эргэлт бүр дээр анкер тавьж, хоорондох
-        алслалтыг габаритаар нь бодож, зөрчил гарвал өөрөө засаад, үр дүнг дагуу
-        зүслэг дээр нь зурна.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="ico">📐</div>
-        <h3>Тулгуурын автомат тараалт</h3>
-        <p>
-          Габаритын алслалт <code>ℓгаб</code>-ыг хүснэгтээс биш, механик тооцоог
-          урвуулж бодно. Трассын эргэлт бүр дээр анкер, хооронд нь завсрын тулгуур.
-          Эхлэл, төгсгөлийг зааж хэсэгчлэн ч тараана.
-        </p>
-      </div>
-      <div class="card">
-        <div class="ico">🧮</div>
-        <h3>Механик тооцоо</h3>
-        <p>
-          ПУЭ 2.5.71 / 2.5.83-ын горимууд, критик алслалт, коэффициент бүр ил
-          тайлантай. Анкерын хэсэг тус бүр өөрийн приведённый пролёт
-          <code>ℓпр</code>-оороо татагдана.
-        </p>
-      </div>
-      <div class="card">
-        <div class="ico">📉</div>
-        <h3>Габарит хангахгүй бол өөрөө засна</h3>
-        <p>
-          Газартай ойртсон алслалт олдвол эхлээд тулгуурыг өндөрлөг рүү шилжүүлж
-          үзнэ, болохгүй бол шинэ тулгуур нэмээд хэсгийг дахин хуваана.
-        </p>
-      </div>
-      <div class="card">
-        <div class="ico">🗺️</div>
-        <h3>Геодезичийн зүслэгийг таньдаг</h3>
-        <p>
-          Civil 3D-ийн Profile объектгүй, зөвхөн задарсан шугамаар зурагдсан дагуу
-          зүслэгээс тор, масштаб, тэг шугам, газрын шугамыг олж, яг түүн дээр нь
-          зурна.
-        </p>
-      </div>
-      <div class="card">
-        <div class="ico">🏗️</div>
-        <h3>Тулгуурын каталог</h3>
-        <p>
-          35…500 кВ-ын <strong>212 марк</strong> — П110, У110, ПБ110, түүнчлэн
-          өндөрлөгүүдтэй анкер ба <code>ПЖ-110Я2</code> зэрэг портал тулгуурууд.
-          <code>ZLWREPLACE</code>-ээр нэг тулгуурыг тусад нь сольж болно.
-        </p>
-      </div>
-      <div class="card">
-        <div class="ico">🌡️</div>
-        <h3>Монголын уур амьсгалын бааз</h3>
-        <p>
-          БНбД 23-01-09-ийн дагуу <strong>380 байршил</strong> — 21 аймаг ба
-          нийслэл бүгд. Байршлаа сонгоход тооцооны температурууд өөрөө бөглөгдөнө.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="warm">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Командууд</div>
-      <h2>Одоо ажиллаж байгаа командууд</h2>
-      <p>
-        Бүгд <code>ZLW</code> угтвартай, Civil 3D-ийн командын мөрөнд шууд бичнэ.
-        Зурсан бүх зүйл нь <code>ZLW_</code> угтвартай layer дээр суух тул таны
-        өөрийн зурагтай холилдохгүй.
-      </p>
-    </div>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th style="width: 9.5rem">Команд</th><th>Юу хийдэг</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="cmd">ZLWPLACE</span></td>
-            <td>Трасс сонгож, эхлэл/төгсгөлийг зааж, тулгуурыг автоматаар тараана. Анкерыг гурвалжин, завсрынхыг дөрвөлжингөөр тэмдэглэн, дээр талд нь габаритын профилийг зурна.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWADD</span></td>
-            <td>Зурагдсан дамжуулагч дээр дарахад тухайн алслалтын яг голд нэг завсрын тулгуур нэмнэ.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWDEL</span></td>
-            <td>Завсрын тулгуурыг хасна. Анкерыг хасахаас татгалзана — эргэлт дээрх татах хүчийг барих зүйлгүй болно.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWMOVE</span></td>
-            <td>Тулгуурыг зүүн талын тулгуураас нь хэмжсэн шинэ алслалтаар шилжүүлнэ. Хэсэг бүхэлдээ дахин татагдаж, <code>ℓпр</code> ба таталт шинэчлэгдэнэ.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWREPLACE</span></td>
-            <td>Нэг тулгуурын маркыг сольж өгнө — өндөрлөгтэй анкер, гарц дээрх портал гэх мэт. Каталогийн бүх марк жагсаалтаас сонгогдоно.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWCALC</span></td>
-            <td>Механик тооцооны палет: байршил, утас, хүчдэлийн анги сонгоод горим бүрийн таталт, унжилтыг тайлантай нь харна.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWDRAG</span></td>
-            <td>Тулгуурыг grip-ээр чирэх горимыг асаана/унтраана. Анхдагчаар унтраалттай.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWABOUT</span></td>
-            <td>Хувилбар, ачаалсан зам, хостын мэдээллийг хэвлэнэ. Суулгалт болсныг эндээс шалгана.</td>
-          </tr>
-          <tr>
-            <td><span class="cmd">ZLWDIAGNOSTICS</span></td>
-            <td>Хост, ажиллах орчин, каталогийн байдлын дэлгэрэнгүй оношилгоо.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note">
-      <strong>Хараахан бэлэн болоогүй:</strong> тулгуурын бат бөхийн шалгалт
-      (ветровой / весовой пролёт), Word ба Excel тайлан гаргах
-      (<code>ZLWREPORT</code>), стандартын шалгалт (<code>ZLWCHECK</code>).
-      Мөн налуу алслалтад весовой пролёт нь ветровойтой тэнцүү гэж авагдана.
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Шаардлага</div>
-      <h2>Юу байхад ажиллах вэ</h2>
-    </div>
-
-    <div class="table-scroll">
-      <table>
-        <tbody>
-          <tr>
-            <th style="width: 14rem">Autodesk</th>
-            <td><strong>Civil 3D 2026</strong> эсвэл <strong>Civil 3D 2027</strong>. Энгийн AutoCAD дээр ажиллахгүй — Civil 3D-ийн объектын модель хэрэгтэй.</td>
-          </tr>
-          <tr>
-            <th>Үйлдлийн систем</th>
-            <td>Windows 10 эсвэл 11, 64-bit.</td>
-          </tr>
-          <tr>
-            <th>.NET</th>
-            <td>Тусад нь суулгах шаардлагагүй — Civil 3D-ийнхийг ашиглана. Суулгагч нь ч өөртөө агуулж явдаг.</td>
-          </tr>
-          <tr>
-            <th>Админ эрх</th>
-            <td>Хэрэггүй. Суулгалт нь таны хэрэглэгчийн <code>%APPDATA%</code> дотор хийгдэнэ.</td>
-          </tr>
-          <tr>
-            <th>Интернэт</th>
-            <td>Зөвхөн татах болон лиценз авахад. Ажиллахдаа интернэт шаардахгүй.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="row" style="margin-top: 32px">
-      <a class="btn btn-sun" href="download.html">Татах ба суулгах</a>
-      <a class="btn btn-line" href="license.html">Лицензийн журам</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
-      <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44">
-      <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44">
-      <strong>Zenith Solar ХХК</strong>
-    </a>
-    <nav class="foot-links" aria-label="Нэмэлт">
-      <a href="download.html">Татах</a>
-      <a href="license.html">Лиценз</a>
-      <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
-    </nav>
-    <div class="foot-bottom">
-      Zenith LineWorks 0.1.0 · Бүх эрх хуулиар хамгаалагдсан
-    </div>
-  </div>
-</footer>
-
-
-<script src="assets/zs-theme.js" defer></script>
-<script src="assets/nav-session.js"></script>
-<script src="assets/hero-3d.js" defer></script>
-</body>
+    <script src="assets/zs-theme.js" defer></script>
+    <script src="assets/nav-session.js" defer></script>
+    <script type="module" src="assets/site.js"></script>
+    <script src="assets/hero-3d.js" defer></script>
+  </body>
 </html>

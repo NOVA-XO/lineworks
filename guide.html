@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заавар ба тусламж — Zenith LineWorks</title>
+    <meta
+      name="description"
+      content="LineWorks-ийн анхны хэрэглээ, командын хайлт, лицензийн хүсэлтийн код, түгээмэл асуудлын шийдэл."
+    />
+    <meta property="og:title" content="Zenith LineWorks" />
+    <meta
+      property="og:description"
+      content="ЦДАШ-ын зураг төсөл ба механик тооцооны нэгдсэн систем — Autodesk Civil 3D-д зориулсан монгол хэлний plugin."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="assets/zs-theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
+          <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44" />
+          <img
+            class="logo-dark"
+            src="assets/img/logo-mn-white.svg"
+            alt="Зенит Солар"
+            width="74"
+            height="44"
+          />
+          <span class="brand-product">LineWorks</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a href="./">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a class="here" aria-current="page" href="guide.html">Заавар</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span id="nav-account">
+            <a class="nav-user" href="account.html" aria-label="Нэвтрэх" title="Нэвтрэх">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9.25" />
+                <circle cx="12" cy="9" r="3" />
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0" />
+              </svg>
+              <span class="nav-user-label">Нэвтрэх</span>
+            </a>
+          </span>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu"
+            type="button"
+            aria-label="Цэс"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="page-intro">
+        <div class="wrap">
+          <div class="eyebrow">Заавар ба тусламж</div>
+          <h1>Командаа олоод ажлаа үргэлжлүүлээрэй</h1>
+          <p class="lede">Анхны суулгалтаас эхлээд зураг дээрх засвар хүртэл.</p>
+          <nav class="page-jumps" aria-label="Зааврын хэсэг">
+            <a href="#first-use">Анхны хэрэглээ</a><a href="#commands">Командууд</a
+            ><a href="#troubleshooting">Асуудал шийдэх</a><a href="#updates">Шинэчлэлт</a>
+          </nav>
+        </div>
+      </section>
+      <section id="first-use">
+        <div class="wrap narrow">
+          <div class="section-head"><h2>Эхний удаа ашиглах</h2></div>
+          <ol class="steps">
+            <li>
+              <h3>Суулгалтаа шалгах</h3>
+              <p>
+                Civil 3D 2026 / 2027-оо нээгээд <code>ZLWABOUT</code> командыг өгнө. Хувилбар, ачаалсан зам
+                гарч ирвэл нэмэлт програм ачаалагдсан байна.
+              </p>
+            </li>
+            <li>
+              <h3>Лицензээ бэлтгэх</h3>
+              <p>
+                <code>ZLWLICENSE</code> → “Хүсэлтийн код” → “Хуулах”.
+                <a href="account.html">Миний хуудсанд</a> нэвтэрч хүсэлт гаргана. Батлагдсаны дараа лицензээ
+                мөн цонхонд оруулна.
+              </p>
+            </li>
+            <li>
+              <h3>Трасс ба өгөгдлөө сонгох</h3>
+              <p>
+                <code>ZLWPLACE</code> командыг өгч трассын эхлэл, төгсгөлийг сонгоно. Байршил, дамжуулагч,
+                тулгуур болон тооцооны өгөгдлийг нягтална.
+              </p>
+            </li>
+            <li>
+              <h3>Үр дүнгээ шалгах</h3>
+              <p>
+                Тулгуурын байршил, габаритын профиль болон механик тооцоог шалгана. Шаардлагатай засварыг
+                нэмэх, шилжүүлэх, марк солих командаар хийнэ.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="warm" id="commands">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Командын лавлах</div>
+            <h2>Хийх ажлаараа эсвэл командаар хайх</h2>
+            <p>
+              Командыг Civil 3D-ийн командын мөрөнд бичнэ. Зурагдсан объектууд <code>ZLW_</code> угтвартай
+              layer дээр байрлана.
+            </p>
+          </div>
+          <div class="command-search">
+            <label for="command-search">Команд хайх</label
+            ><input
+              type="search"
+              id="command-search"
+              placeholder="Жишээ: тулгуур, ZLWPLACE, лиценз"
+              autocomplete="off"
+              aria-controls="command-list"
+            />
+            <p id="command-result" class="muted" role="status" aria-live="polite">10 команд</p>
+          </div>
+          <div class="grid" id="command-list">
+            <article
+              class="command-card"
+              data-command="ZLWPLACE Тулгуур тараах Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна."
+            >
+              <div class="command-head">
+                <code>ZLWPLACE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWPLACE"
+                  aria-label="ZLWPLACE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуур тараах</h3>
+              <p>Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWCALC Механик тооцоо Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна."
+            >
+              <div class="command-head">
+                <code>ZLWCALC</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWCALC"
+                  aria-label="ZLWCALC командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Механик тооцоо</h3>
+              <p>Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWLICENSE Лицензийн цонх Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна."
+            >
+              <div class="command-head">
+                <code>ZLWLICENSE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWLICENSE"
+                  aria-label="ZLWLICENSE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Лицензийн цонх</h3>
+              <p>Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWADD Тулгуур нэмэх Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ."
+            >
+              <div class="command-head">
+                <code>ZLWADD</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWADD"
+                  aria-label="ZLWADD командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуур нэмэх</h3>
+              <p>Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWDEL Тулгуур хасах Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй."
+            >
+              <div class="command-head">
+                <code>ZLWDEL</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWDEL"
+                  aria-label="ZLWDEL командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуур хасах</h3>
+              <p>Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWMOVE Тулгуур шилжүүлэх Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ."
+            >
+              <div class="command-head">
+                <code>ZLWMOVE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWMOVE"
+                  aria-label="ZLWMOVE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуур шилжүүлэх</h3>
+              <p>Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWREPLACE Тулгуурын марк солих Нэг тулгуурын маркийг каталогоос сонгон солино."
+            >
+              <div class="command-head">
+                <code>ZLWREPLACE</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWREPLACE"
+                  aria-label="ZLWREPLACE командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Тулгуурын марк солих</h3>
+              <p>Нэг тулгуурын маркийг каталогоос сонгон солино.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWDRAG Чирэх горим Тулгуурыг grip-ээр чирэх горимыг асаана эсвэл унтраана. Анхдагчаар унтраалттай."
+            >
+              <div class="command-head">
+                <code>ZLWDRAG</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWDRAG"
+                  aria-label="ZLWDRAG командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Чирэх горим</h3>
+              <p>Тулгуурыг grip-ээр чирэх горимыг асаана эсвэл унтраана. Анхдагчаар унтраалттай.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWABOUT Хувилбар шалгах Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана."
+            >
+              <div class="command-head">
+                <code>ZLWABOUT</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWABOUT"
+                  aria-label="ZLWABOUT командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Хувилбар шалгах</h3>
+              <p>
+                Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана.
+              </p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+            <article
+              class="command-card"
+              data-command="ZLWDIAGNOSTICS Оношилгоо Хост, ажиллах орчин, каталогийн дэлгэрэнгүй мэдээллийг харуулна."
+            >
+              <div class="command-head">
+                <code>ZLWDIAGNOSTICS</code
+                ><button
+                  class="copy-command"
+                  type="button"
+                  data-copy="ZLWDIAGNOSTICS"
+                  aria-label="ZLWDIAGNOSTICS командыг хуулах"
+                >
+                  Хуулах
+                </button>
+              </div>
+              <h3>Оношилгоо</h3>
+              <p>Хост, ажиллах орчин, каталогийн дэлгэрэнгүй мэдээллийг харуулна.</p>
+              <p class="copy-status" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+          <p class="note" id="command-empty" hidden>
+            Тохирох команд олдсонгүй. Өөр нэр эсвэл хийх ажлаараа хайгаарай.
+          </p>
+        </div>
+      </section>
+      <section id="troubleshooting">
+        <div class="wrap narrow">
+          <div class="section-head">
+            <div class="eyebrow">Асуудал гарвал</div>
+            <h2>Түгээмэл асуудлын шийдэл</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>ZLWABOUT команд танигдахгүй байна</summary>
+              <p>
+                Civil 3D-г бүрэн хааж дахин нээнэ үү. 2026 эсвэл 2027 хувилбар ашиглаж байгаа эсэхээ шалгана.
+                Шийдэгдэхгүй бол суулгагчийн мэдээлэл, хостын хувилбараа бичиж тусламж аваарай.
+              </p>
+            </details>
+            <details>
+              <summary>Суулгагч Civil 3D олсонгүй</summary>
+              <p>
+                Энгийн AutoCAD эсвэл зөвхөн Object Enabler суусан байж болно. Civil 3D 2026 / 2027 бүрэн
+                суусан эсэхээ шалгана.
+              </p>
+            </details>
+            <details>
+              <summary>Хүсэлтийн код буруу гэж байна</summary>
+              <p>
+                Шинэ суулгагч эсвэл Civil 3D-ийн <code>ZLWLICENSE</code>-ээс <code>ZLWK1.</code>-ээр эхэлсэн
+                кодыг дахин бүтнээр нь хуулна. Компьютерийн 16 тэмдэгт дугаарыг оронд нь оруулж болохгүй.
+              </p>
+            </details>
+            <details>
+              <summary>TPM 2.0 ашиглах боломжгүй байна</summary>
+              <p>
+                Энэ компьютерт лиценз олгохын тулд ашиглах боломжтой TPM 2.0 шаардлагатай. Суулгагчийн
+                харуулсан шалтгааныг хуулж, байгууллагынхаа IT ажилтан эсвэл дэмжлэгтэй холбогдоно уу.
+              </p>
+            </details>
+            <details>
+              <summary>Онлайн шалгалт шаардлагатай гэж байна</summary>
+              <p>
+                Интернэтэд холбогдож лицензийн шалгалтыг дахин хийнэ. Сүүлийн амжилттай шалгалтаас хойш 7
+                хоног өнгөрсөн бол шинэ зөвшөөрөл авах хүртэл нэмэлт програмын командууд ажиллахгүй.
+              </p>
+            </details>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Энгийн AutoCAD дээр ажиллах уу?</summary>
+              <p>
+                Civil 3D 2026 эсвэл 2027 шаардлагатай. Энгийн AutoCAD болон Object Enabler нь Civil 3D-ийн
+                бүрэн орчныг орлохгүй.
+              </p>
+            </details>
+            <details>
+              <summary>Интернэт байнга хэрэгтэй юу?</summary>
+              <p>
+                Лицензийг анх идэвхжүүлэх болон онлайн шалгалтад интернэт хэрэгтэй. Сүүлийн амжилттай
+                шалгалтаас хойш 7 хоног офлайнаар ажиллана. Дараа нь дахин холбогдож шалгуулна.
+              </p>
+            </details>
+            <details>
+              <summary>Компьютерийн дугаар, хүсэлтийн код хоёр ялгаатай юу?</summary>
+              <p>
+                Тийм. Лиценз хүсэхдээ <code>ZLWLICENSE</code> цонхны <code>ZLWK1.</code>-ээр эхэлсэн хүсэлтийн
+                кодыг бүтнээр нь хуулна. <code>XXXX-XXXX-XXXX-XXXX</code> дугаар дангаараа хүсэлт гаргахад
+                хүрэлцэхгүй.
+              </p>
+            </details>
+            <details>
+              <summary>Лиценз хэдийд батлагдах вэ?</summary>
+              <p>
+                Хүсэлтийг Zenith Solar хянаж, ихэвчлэн ажлын нэг өдрийн дотор шийдвэрлэнэ. Явцыг “Миний
+                хуудас” → “Миний хүсэлтүүд”-ээс харна.
+              </p>
+            </details>
+            <details>
+              <summary>Зураг, тооцоо сервер рүү илгээгдэх үү?</summary>
+              <p>
+                Зураг болон тооцооны файлыг илгээхгүй. Лицензийн хүчинтэй эсэхийг шалгахад шаардлагатай
+                мэдээллийг ашиглана.
+                <a href="account.html#privacy-title">Хадгалдаг мэдээллийн дэлгэрэнгүй</a>.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="warm" id="limits">
+        <div class="wrap narrow">
+          <div class="section-head"><h2>Туршилтын хувилбарын хязгаарлалт</h2></div>
+          <p>
+            Тулгуурын бат бөхийн шалгалт, Word / Excel тайлан (<code>ZLWREPORT</code>), стандартын автомат
+            шалгалт (<code>ZLWCHECK</code>) хараахан бэлэн болоогүй.
+          </p>
+          <p>
+            Налуу алслалтад жингийн алслалт (весовой пролёт)-ыг салхины алслалт (ветровой пролёт)-тай тэнцүү
+            гэж авдаг. Гарсан зураг, тооцоог эрх бүхий инженер шалгаж баталгаажуулна.
+          </p>
+        </div>
+      </section>
+      <section id="updates">
+        <div class="wrap narrow">
+          <div class="section-head">
+            <div class="eyebrow">Шинэчлэлт</div>
+            <h2>Суулгагч ба сайтын өөрчлөлт</h2>
+          </div>
+          <article class="update-entry">
+            <time datetime="2026-10-19">2026.10.19 · Вэб сайт</time>
+            <h3>Танилцуулга ба зааврыг шинэчиллээ</h3>
+            <p>
+              Алхмаар үзэх тайлбар дүрслэл, командын хайлт, гар утасны картууд, лицензийн явцыг нэмэв. TPM 2.0
+              болон 7 хоногийн онлайн шалгалтын шаардлагыг хуудсууд дээр нэгтгэлээ.
+            </p>
+          </article>
+          <p>
+            Програмын суусан хувилбарыг <code>ZLWABOUT</code>-оор, шинэ суулгагчийн хувилбарыг суулгагчийн
+            эхний цонхноос харьцуулна. <a href="download.html">Шинэ суулгагч авах →</a>
+          </p>
+          <div class="support-strip">
+            <div>
+              <h3>Тусламж хэрэгтэй байна уу?</h3>
+              <p>Асуудлаа тайлбарлахдаа Civil 3D болон LineWorks-ийн хувилбараа бичээрэй.</p>
+            </div>
+            <div class="row">
+              <a class="btn btn-line" href="mailto:zenithsolar.contact@gmail.com">Имэйлээр холбогдох</a
+              ><a class="text-link" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
+          <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44" />
+          <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44" />
+          <strong>Zenith Solar ХХК</strong>
+        </a>
+        <nav class="foot-links" aria-label="Нэмэлт">
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
+          <a href="guide.html">Заавар ба тусламж</a>
+          <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+        </nav>
+        <div class="foot-bottom">
+          <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          хамгаалагдсан
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/zs-theme.js" defer></script>
+    <script src="assets/nav-session.js" defer></script>
+    <script type="module" src="assets/site.js"></script>
+  </body>
+</html>

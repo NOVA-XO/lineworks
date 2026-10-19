@@ -3,6 +3,7 @@
   --profile-warning: var(--warn);
 }
 
+
 .portal {
   min-width: 0;
   min-height: 60vh;
@@ -938,3 +939,185 @@ main:has(#mfa:not([hidden])) .portal-feedback {
   margin-inline: auto;
 }
 
+
+.download-intent {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.download-intent p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.account-onboarding {
+  padding: 24px;
+  margin: 0 0 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.account-progress {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.account-progress li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.83rem;
+}
+.account-progress li > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 0.73rem;
+}
+.account-progress [data-status="complete"] {
+  color: var(--good);
+  border-color: var(--good);
+}
+.account-progress [data-status="current"] {
+  color: var(--ink);
+  border-color: var(--sun);
+  font-weight: 600;
+}
+.account-progress [data-status="current"] > span {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--on-sun);
+}
+.account-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.account-next h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+.account-next p {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  max-width: 70ch;
+  margin: 0;
+}
+.account-next .btn {
+  flex-shrink: 0;
+}
+.account-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 24px;
+  padding-block: 8px;
+}
+.account-jumps a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.account-jumps a:hover {
+  text-decoration: underline;
+  color: var(--ink);
+}
+.portal :is(section[id], form[id], #profile-primary) {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+@media (max-width: 700px) {
+  .account-next {
+    flex-direction: column;
+    align-items: start;
+    gap: 18px;
+  }
+  .account-progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .account-onboarding {
+    padding: 20px;
+  }
+  .account-next .btn {
+    width: 100%;
+  }
+  .account-progress li {
+    font-size: 0.75rem;
+  }
+  .portal .mobile-records {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .portal .mobile-records > table {
+    display: block;
+    min-width: 0;
+    background: transparent;
+  }
+  .portal .mobile-records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .portal .mobile-records tbody {
+    display: grid;
+    gap: 16px;
+  }
+  .portal .mobile-records tbody tr {
+    display: block;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 6px 14px;
+  }
+  .portal .mobile-records td {
+    display: grid;
+    grid-template-columns: minmax(90px, 0.7fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 0.84rem;
+  }
+  .portal .mobile-records td::before {
+    content: attr(data-label);
+    color: var(--ink-faint);
+    font: 400 0.75rem/1.7 var(--font);
+  }
+  .portal .mobile-records td[colspan] {
+    display: block;
+  }
+  .portal .mobile-records td[colspan]::before {
+    content: none;
+  }
+  .portal .mobile-records td .actions {
+    min-width: 0;
+  }
+  .portal .mobile-records td .actions .btn {
+    width: 100%;
+  }
+}

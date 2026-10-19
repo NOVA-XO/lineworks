@@ -1,226 +1,283 @@
 <!DOCTYPE html>
 <html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лиценз — Zenith LineWorks</title>
-<meta name="description" content="Zenith LineWorks-ийн 30 хоногийн үнэгүй лицензийг хэрэглэгчийн хуудсаар хүсэх, ZLWLICENSE цонхонд оруулах заавар. Нэг лиценз — нэг компьютер.">
-<meta name="theme-color" content="#ffffff">
-<script>
-(() => {
-  let theme = "light";
-  try {
-    if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
-  } catch {}
-  document.documentElement.dataset.theme = theme;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
-})();
-</script>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/zs-theme.css">
-<link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-<a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Лиценз авах — Zenith LineWorks</title>
+    <meta
+      name="description"
+      content="30 хоногийн туршилтын лиценз хүсэх, хүсэлтийн кодоо авах, лицензээ оруулах ба сунгуулах заавар."
+    />
+    <meta property="og:title" content="Zenith LineWorks" />
+    <meta
+      property="og:description"
+      content="ЦДАШ-ын зураг төсөл ба механик тооцооны нэгдсэн систем — Autodesk Civil 3D-д зориулсан монгол хэлний plugin."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="assets/zs-theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
-      <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44">
-      <img class="logo-dark" src="assets/img/logo-mn-white.svg" alt="Зенит Солар" width="74" height="44">
-      <span class="brand-product">LineWorks</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Үндсэн цэс">
-      <a href="./">Нүүр</a>
-      <a href="download.html">Татах</a>
-      <a class="here" href="license.html" aria-current="page">Лиценз</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <span id="nav-account">
-        <a class="nav-user"
-           href="account.html"
-           aria-label="Нэвтрэх"
-           title="Нэвтрэх">
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9.25"/>
-            <circle cx="12" cy="9" r="3"/>
-            <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"/>
-          </svg>
-          <span class="nav-user-label">Нэвтрэх</span>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
+          <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44" />
+          <img
+            class="logo-dark"
+            src="assets/img/logo-mn-white.svg"
+            alt="Зенит Солар"
+            width="74"
+            height="44"
+          />
+          <span class="brand-product">LineWorks</span>
         </a>
-      </span>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Цэс" aria-controls="nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a href="./">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a class="here" href="license.html" aria-current="page">Лиценз</a>
+          <a href="guide.html">Заавар</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span id="nav-account">
+            <a class="nav-user" href="account.html" aria-label="Нэвтрэх" title="Нэвтрэх">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9.25" />
+                <circle cx="12" cy="9" r="3" />
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0" />
+              </svg>
+              <span class="nav-user-label">Нэвтрэх</span>
+            </a>
+          </span>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu"
+            type="button"
+            aria-label="Цэс"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
 
-<main id="main" tabindex="-1">
-<div class="hero">
-  <div class="wrap">
-    <div class="badges">
-      <span class="badge sun eyebrow">Туршилтын үе</span>
-      <span class="badge">30 хоног үнэгүй</span>
-      <span class="badge">Нэг компьютерт</span>
-    </div>
-    <h1>Лиценз</h1>
-    <p class="lede">
-      Zenith LineWorks одоогоор туршилтын үе шатанд байна.
-      <strong>30 хоногийн лиценз үнэгүй</strong> бөгөөд нэг компьютерт холбогдоно.
-      Нэвтэрч хүсэлтээ гаргахад батлагдсан лиценз тань өөрийн хуудсанд гарна —
-      ихэвчлэн ажлын нэг өдрийн дотор.
-    </p>
-    <div class="row">
-      <a class="btn btn-sun" href="account.html">
-        <span>Нэвтэрч хүсэлт гаргах</span>
-      </a>
-      <a class="btn btn-ghost" href="#alham">Лиценз авах алхмууд</a>
-    </div>
-  </div>
-</div>
+    <main id="main" tabindex="-1">
+      <section class="hero hero-compact">
+        <div class="wrap">
+          <div class="badges">
+            <span class="badge sun">30 хоногийн туршилт</span><span class="badge">Нэг компьютерт</span>
+          </div>
+          <h1>Лицензээ нэг дороос удирдаарай</h1>
+          <p class="lede">
+            Туршилтын 30 хоногийн лиценз үнэгүй. Хүсэлтээ гаргаад шийдвэр, лиценз, сунгалтаа өөрийн хуудсаас
+            харна. Хүсэлтийг ихэвчлэн ажлын нэг өдрийн дотор хянана.
+          </p>
+          <div class="row">
+            <a class="btn btn-sun" href="account.html">Нэвтэрч лиценз хүсэх</a
+            ><a class="btn btn-ghost" href="#license-steps">Алхмуудыг үзэх</a>
+          </div>
+          <p class="hero-fine">
+            TPM 2.0 · Анхны идэвхжүүлэлт болон 7 хоног тутмын онлайн шалгалтад интернэт шаардлагатай
+          </p>
+        </div>
+      </section>
+      <section id="license-steps">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Лиценз авах</div>
+            <h2>Хүсэлтийн кодоос идэвхжүүлэлт хүртэл</h2>
+          </div>
+          <ol class="start-grid license-steps">
+            <li>
+              <span class="step-number">01</span>
+              <h3>Кодоо авах</h3>
+              <p>
+                Суулгагч эсвэл <code>ZLWLICENSE</code> → “Хүсэлтийн код” → “Хуулах”. Код нь
+                <code>ZLWK1.</code>-ээр эхэлнэ.
+              </p>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <h3>Хүсэлтээ илгээх</h3>
+              <p>
+                Имэйлээр ирсэн нэг удаагийн кодоор нэвтэрнэ. Нэр, компани эсвэл сургуулиа хадгалаад хүсэлтийн
+                кодоо бүтнээр нь оруулна.
+              </p>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <h3>Лицензээ оруулах</h3>
+              <p>
+                Батлагдмагц “Миний хуудас”-аас лицензээ хуулж эсвэл <code>.lic</code> файл татна.
+                <code>ZLWLICENSE</code> → “Лиценз оруулах”.
+              </p>
+            </li>
+          </ol>
+          <p class="scope-note">
+            16 тэмдэгт компьютерийн дугаар нь зөвхөн тулгаж шалгах дугаар. Лиценз хүсэхдээ TPM түлхүүр
+            агуулсан бүтэн хүсэлтийн кодыг ашиглана.
+          </p>
+        </div>
+      </section>
+      <section class="warm">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Лицензийн төрлүүд</h2>
+            <p>
+              Одоогоор туршилтын шатанд байна. Худалдааны үнэ, нөхцөлийг тогтоосны дараа энэ хуудсанд зарлана.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="card license-option">
+              <span class="badge good">Туршиж эхлэх</span>
+              <h3>Туршилтын</h3>
+              <p class="license-duration">30 хоног</p>
+              <p>Үнэгүй, хүсэлтийг хянан олгоно. Нэг компьютерт холбогдоно.</p>
+              <a href="account.html">Хүсэлт гаргах →</a>
+            </article>
+            <article class="card license-option">
+              <h3>Захиалгат</h3>
+              <p class="license-duration">365 хоног</p>
+              <p>Хугацаа дуусахаас өмнө сунгавал үлдсэн хоног алдагдахгүй. Үнэ, нөхцөл зарлагдана.</p>
+            </article>
+            <article class="card license-option">
+              <h3>Prime</h3>
+              <p class="license-duration">Хугацаагүй</p>
+              <p>
+                Нийт 10 ширхэг олгох төрөл. Онлайн шалгалт болон нэг компьютерт холбогдох нөхцөл мөн үйлчилнэ.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap narrow">
+          <div class="section-head"><h2>Ашиглах ба сунгуулах нөхцөл</h2></div>
+          <div class="faq-list">
+            <details open>
+              <summary>Онлайн шалгалт ба офлайн ажиллах хугацаа</summary>
+              <p>
+                Лицензээ идэвхжүүлж, амжилттай шалгуулсны дараа 7 хоног хүчинтэй зөвшөөрөл авна. Интернэттэй
+                үед өдөр бүр автоматаар шинэчлэгдэнэ. 7 хоног өнгөрвөл дахин шалгуулах хүртэл командууд
+                ажиллахгүй.
+              </p>
+            </details>
+            <details>
+              <summary>Лицензээ сунгуулах</summary>
+              <p>
+                Миний хуудсан дахь лицензийн “Сунгах хүсэлт гаргах” товчийг ашиглана. Тухайн компьютерийн
+                хүсэлтийн кодоо оруулж, сунгах лицензээ сонгоно.
+              </p>
+            </details>
+            <details>
+              <summary>Лиценз цуцлагдсан бол</summary>
+              <p>
+                Дараагийн онлайн шалгалтаар ашиглах зөвшөөрөл шинэчлэгдэхгүй. Өмнөх зөвшөөрөл хүчинтэй байвал
+                хамгийн ихдээ 7 хоногийн офлайн хугацаа үлдэж болно.
+              </p>
+            </details>
+            <details>
+              <summary>Зураг төслийн хариуцлага</summary>
+              <p>
+                Гаргасан зураг, тооцоог эрх бүхий инженер шалгаж баталгаажуулна. Туршилтын програмын үр дүн нь
+                инженерийн хяналтыг орлохгүй.
+              </p>
+            </details>
+          </div>
+          <div class="support-strip">
+            <div>
+              <h3>Тусламж хэрэгтэй байна уу?</h3>
+              <p>Асуудлаа тайлбарлахдаа Civil 3D болон LineWorks-ийн хувилбараа бичээрэй.</p>
+            </div>
+            <div class="row">
+              <a class="btn btn-line" href="mailto:zenithsolar.contact@gmail.com">Имэйлээр холбогдох</a
+              ><a class="text-link" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
+          <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44" />
+          <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44" />
+          <strong>Zenith Solar ХХК</strong>
+        </a>
+        <nav class="foot-links" aria-label="Нэмэлт">
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
+          <a href="guide.html">Заавар ба тусламж</a>
+          <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+        </nav>
+        <div class="foot-bottom">
+          <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          хамгаалагдсан
+        </div>
+      </div>
+    </footer>
 
-<section id="alham">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Хэрхэн авах</div>
-      <h2>Гурван алхам</h2>
-      <p>
-        Лиценз ашиглах компьютер дээрээ хүсэлтээ гаргаад, батлагдмагц өөрийн
-        хуудаснаасаа лицензээ авч програм дотор оруулна.
-      </p>
-    </div>
-
-    <ol class="steps">
-      <li>
-        <h3>Хүсэлтээ бэлтгэх</h3>
-        <p>
-          Civil 3D-ийн командын мөрөнд <code>ZLWLICENSE</code> гэж бичнэ.
-          <strong>«Хүсэлт илгээх…»</strong> товчийг дарна. Таны компьютерийн
-          дугаартай <a href="account.html">хэрэглэгчийн хуудас</a> нээгдэнэ.
-        </p>
-        <p>
-          Цонхонд таны <strong>компьютерийн дугаар</strong>
-          <code>3F2A-91C0-7B4E-D218</code> гэсэн хэлбэрээр харагдана.
-          Энэ нь арван зургаатын тооллын 16 тэмдэгтээс бүрдэх дугаар бөгөөд
-          лиценз зөвхөн тухайн компьютерт хүчинтэй байна.
-        </p>
-      </li>
-      <li>
-        <h3>Нэвтэрч хүсэлт гаргах</h3>
-        <p>
-          Имэйлдээ ирсэн холбоосоор (эсвэл Google-ээр) нэвтэрч, нэр, байгууллагаа
-          бөглөөд «Хүсэлт илгээх». Хүсэлтийг зөвхөн Zenith Solar харна.
-          Нэвтэрч чадахгүй бол
-          <a href="mailto:Superiornova068@gmail.com">Superiornova068@gmail.com</a> руу бичнэ үү.
-        </p>
-      </li>
-      <li>
-        <h3>Лицензээ оруулах</h3>
-        <p>
-          Батлагдсан лиценз <a href="account.html">өөрийн хуудасны</a> «Миний лицензүүд»
-          хэсэгт гарна — «Хуулах» эсвэл «.lic татах». <code>ZLWLICENSE</code> цонхны <strong>«Лиценз оруулах»</strong>
-          талбарт түлхүүрээ буулгаад <strong>«Оруулах»</strong> товчийг дарна.
-          <code>.lic</code> файл авсан бол <strong>«Файлаас нээх…»</strong>
-          товчоор сонгож нээнэ.
-        </p>
-      </li>
-    </ol>
-
-    <div class="note">
-      <strong>Лиценз интернэтгүй ажиллана.</strong>
-      Програм лицензийг таны компьютер дээр шалгана. Windows-ийг солих эсвэл
-      дахин суулгахад компьютерийн дугаар өөрчлөгдөх тул шинэ лиценз хүснэ үү.
-      Програм таны зураг, тооцоог хэзээ ч хаашаа ч илгээхгүй.
-    </div>
-
-    <div class="note">
-      <strong>Нууцлал.</strong>
-      Хүсэлт болон лиценз эзэмшигчийн мэдээллийг Zenith Solar дотооддоо
-      нууцлан хадгална. Эдгээр мэдээллийг нийтэд огт нийтлэхгүй.
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Нөхцөл</div>
-      <h2>Юуг зөвшөөрч байна вэ</h2>
-    </div>
-
-    <div class="table-scroll">
-      <table>
-        <tbody>
-          <tr>
-            <th style="width: 14rem">Хугацаа</th>
-            <td><strong>Захиалгат</strong> — жил бүр (365 хоног); хугацаа дуусахаас өмнө сунгавал үлдсэн хоног алдагдахгүй. <strong>Туршилтын</strong> — богино хугацаатай. <strong>Prime</strong> — хугацаагүй, нийт <strong>10 ширхэг</strong> л олгогдоно.</td>
-          </tr>
-          <tr>
-            <th>Хэрэглээ</th>
-            <td>Нэг лиценз — нэг компьютер. Байгууллагын хэмжээнд ашиглах бол тусдаа тохиролцоно.</td>
-          </tr>
-          <tr>
-            <th>Үнэ</th>
-            <td>Туршилтын үед <strong>үнэгүй</strong>. Худалдааны нөхцөл тодорхой болоход энэ хуудсанд зарлагдана.</td>
-          </tr>
-          <tr>
-            <th>Хариуцлага</th>
-            <td>
-              Програмын тооцоо нь ПУЭ, БНбД-ын дагуу хийгддэг ч
-              <strong>зураг төслийн хариуцлагыг орлохгүй</strong>. Гаргасан үр
-              дүнг эрх бүхий инженер шалгаж баталгаажуулах ёстой. Туршилтын
-              хувилбарт баталгаа гаргахгүй.
-            </td>
-          </tr>
-          <tr>
-            <th>Өгөгдөл</th>
-            <td>
-              Програм таны зураг, тооцоог хаашаа ч илгээхгүй. Ажиллахад интернэт
-              шаардахгүй. Хүсэлт болон лиценз эзэмшигчийн мэдээллийг Zenith Solar
-              нууцлан хадгалж, нийтэд нийтлэхгүй.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
-      <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44">
-      <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44">
-      <strong>Zenith Solar ХХК</strong>
-    </a>
-    <nav class="foot-links" aria-label="Нэмэлт">
-      <a href="./">Нүүр</a>
-      <a href="download.html">Татах</a>
-      <a href="license.html">Лиценз</a>
-      <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
-    </nav>
-    <div class="foot-bottom">
-      Zenith LineWorks 0.1.0 · Бүх эрх хуулиар хамгаалагдсан
-    </div>
-  </div>
-</footer>
-
-<script src="assets/zs-theme.js" defer></script>
-<script src="assets/nav-session.js"></script>
-</body>
+    <script src="assets/zs-theme.js" defer></script>
+    <script src="assets/nav-session.js" defer></script>
+    <script type="module" src="assets/site.js"></script>
+  </body>
 </html>

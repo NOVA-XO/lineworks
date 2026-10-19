@@ -6,6 +6,7 @@ import {
 import { INSTALLER_PATH } from './portal-config.js';
 import { profileModel } from './profile-model.js';
 import { renderProfile } from './profile-view.js';
+import { accountFlow } from './account-flow.js';
 import { parseRequestCode } from '../supabase/functions/_shared/license-core.js';
 
 const here = `${location.origin}${location.pathname}`;
@@ -26,11 +27,15 @@ let requestKey = null; // { body, machineId } once a request code has been read
 let myLicences = [];
 let myProfile = null;
 let myRequests = [];
+let accountDataReady = false;
+const downloadRequested = new URLSearchParams(location.search).get('download') === 'latest';
+let downloadIntentShown = false;
 
 const ubToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanbaatar' }).format(new Date());
 
 async function start() {
   initPortalUX();
+  show($('#download-intent'), downloadRequested);
   if (!configured) {
     show($('#not-configured'), true);
     say($('#portal-msg'), '');
@@ -101,6 +106,7 @@ function closeAccount(message) {
   myProfile = null;
   myLicences = [];
   myRequests = [];
+  accountDataReady = false;
   show($('#signed-in'), false);
   show($('#signed-out'), true);
   showCodeStep(false);
@@ -114,6 +120,7 @@ function closeAccount(message) {
 async function render() {
   const run = ++renderRun;
   const current = () => run === renderRun;
+  accountDataReady = false;
   show($('#signed-in'), false);
   $('#request-submit').disabled = true;
   $('#signed-in').setAttribute('aria-busy', 'true');
@@ -148,6 +155,7 @@ async function render() {
 
     const loaded = await Promise.all([loadLicences(session.user.id), loadRequests(session.user.id)]);
     if (!current()) return;
+    accountDataReady = loaded.every(Boolean);
     if (loaded.some((ok) => !ok)) {
       say($('#portal-msg'),
         'Лиценз эсвэл хүсэлтийн мэдээллийг бүрэн ачаалж чадсангүй. Холболтоо шалгаад «Мэдээлэл шинэчлэх» товчийг дарна уу.',
@@ -158,6 +166,11 @@ async function render() {
     updateRequestGate();
     showProfile();
     show($('#signed-in'), true);
+    if (downloadRequested && !downloadIntentShown && !codeFromUrl) {
+      downloadIntentShown = true;
+      $('#installer-section').scrollIntoView({ behavior: 'auto', block: 'start' });
+      $('#installer').focus({ preventScroll: true });
+    }
   } catch (error) {
     if (current()) say($('#portal-msg'), explain(error), 'err');
   } finally {
@@ -168,14 +181,32 @@ async function render() {
 /* Профайлыг лиценз ба хүсэлт хоёулаа ачаалагдсаны дараа, мөн тэдгээр өөрчлөгдөх бүрд. */
 function showProfile() {
   if (!myProfile) { return; }
-  renderProfile(profileModel({
+  const model = profileModel({
     profile: myProfile,
     email: myProfile.email,
     licences: myLicences,
     requests: myRequests,
     today: ubToday(),
     currentMachine: requestKey?.machineId ?? '',
-  }), { openRequest });
+  });
+  renderProfile(model, { openRequest });
+  show($('.account-onboarding'), accountDataReady);
+  if (!accountDataReady) return;
+  const flow = accountFlow({
+    complete: model.complete,
+    primaryState: model.primary?.state,
+    pendingCount: model.pendingCount,
+  });
+  $('#account-next-title').textContent = flow.title;
+  $('#account-next-detail').textContent = flow.detail;
+  $('#account-next-action').textContent = flow.action;
+  $('#account-next-action').setAttribute('href', flow.target);
+  for (const step of document.querySelectorAll('[data-account-step]')) {
+    const index = Number(step.dataset.accountStep);
+    step.dataset.status = index < flow.step ? 'complete' : index === flow.step ? 'current' : 'upcoming';
+    if (index === flow.step) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  }
 }
 
 function openRequest(machineId, renewalLicenceId) {

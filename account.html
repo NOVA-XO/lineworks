@@ -48,6 +48,7 @@ if (window.top === window.self) {
       <a href="./">Нүүр</a>
       <a href="download.html">Татах</a>
       <a href="license.html">Лиценз</a>
+      <a href="guide.html">Заавар</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <span id="nav-account">
         <a class="nav-user here"
@@ -97,6 +98,7 @@ if (window.top === window.self) {
       Лиценз хүсэх бол <a href="mailto:zenithsolar.contact@gmail.com">zenithsolar.contact@gmail.com</a> хаяг руу бичнэ үү.
     </div>
 
+    <div id="download-intent" class="download-intent" hidden><strong>Шинэ суулгагч авах</strong><p>Нэвтэрсний дараа “Суулгагч” хэсэгт очиж татах товчийг дарна.</p></div>
     <!-- Нэвтрээгүй -->
     <section id="signed-out" class="panel" hidden>
       <h2>Нэвтрэх</h2>
@@ -133,6 +135,16 @@ if (window.top === window.self) {
     <div id="signed-in" hidden>
       <h2>Миний хуудас</h2>
       <p class="muted" id="who"></p>
+      <section class="account-onboarding" aria-labelledby="account-next-title">
+        <ol class="account-progress" aria-label="Лиценз авах явц">
+          <li data-account-step="0"><span>01</span> Мэдээлэл</li>
+          <li data-account-step="1"><span>02</span> Хүсэлт</li>
+          <li data-account-step="2"><span>03</span> Шийдвэр</li>
+          <li data-account-step="3"><span>04</span> Лиценз оруулах</li>
+        </ol>
+        <div class="account-next"><div><h3 id="account-next-title">Мэдээлэл ачаалж байна…</h3><p id="account-next-detail"></p></div><a id="account-next-action" class="btn btn-sun" href="#profile-panel">Үргэлжлүүлэх</a></div>
+      </section>
+      <nav class="account-jumps" aria-label="Миний хуудасны хэсгүүд"><a href="#profile-panel">Тойм</a><a href="#request-section">Лиценз хүсэх</a><a href="#license-list-section">Миний лицензүүд</a><a href="#request-history">Хүсэлтийн түүх</a><a href="#installer-section">Суулгагч</a></nav>
 
       <section id="profile-panel" class="panel profile" aria-labelledby="profile-title">
         <h3 id="profile-title">Миний профайл</h3>
@@ -214,7 +226,7 @@ if (window.top === window.self) {
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="request-section">
         <h3>Лиценз хүсэх</h3>
         <p class="muted">
           Лиценз ашиглах компьютерээсээ хүсэлтийн кодыг хуулж оруулна уу.
@@ -300,32 +312,32 @@ if (window.top === window.self) {
         </form>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="license-list-section">
         <h3>Миний лицензүүд</h3>
         <p class="muted">
           Лицензээ «Хуулах» эсвэл «.lic татах» товчоор аваад Civil 3D дээр <code>ZLWLICENSE</code> →
-          «Лиценз оруулах» → «Оруулах». Цуцлагдсан лиценз интернэтгүй ажилладаг тул хугацаа нь дуустал
-          ажилласаар байж болно.
+          «Лиценз оруулах» → «Оруулах». Онлайн шалгалт амжилттай болсны дараа 7 хоног
+          офлайнаар ажиллана. Цуцлагдсан лицензийн зөвшөөрөл дараагийн онлайн шалгалтаар шинэчлэгдэхгүй.
         </p>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Дугаар</th><th>Компьютер</th><th>Төрөл</th><th>Хугацаа</th><th>Үлдсэн</th><th>Төлөв</th><th></th></tr></thead>
+        <div class="table-scroll mobile-records"><table role="table">
+          <thead><tr><th scope="col">Дугаар</th><th scope="col">Компьютер</th><th scope="col">Төрөл</th><th scope="col">Хугацаа</th><th scope="col">Үлдсэн</th><th scope="col">Төлөв</th><th scope="col">Үйлдэл</th></tr></thead>
           <tbody id="licenses"></tbody>
         </table></div>
         <p id="licenses-msg" class="msg" role="status"></p>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="request-history">
         <h3>Миний хүсэлтүүд</h3>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Огноо</th><th>Төрөл</th><th>Компьютер</th><th>Төлөв</th><th>Хариу</th></tr></thead>
+        <div class="table-scroll mobile-records"><table role="table">
+          <thead><tr><th scope="col">Огноо</th><th scope="col">Төрөл</th><th scope="col">Компьютер</th><th scope="col">Төлөв</th><th scope="col">Хариу</th></tr></thead>
           <tbody id="requests"></tbody>
         </table></div>
         <p id="requests-msg" class="msg" role="status"></p>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="installer-section">
         <h3>Суулгагч</h3>
-        <p class="muted">Хамгийн сүүлийн хувилбар. Холбоос 5 минут хүчинтэй.</p>
+        <p class="muted">Шинэ суулгагчийн холбоос 5 минут хүчинтэй. Хугацаа дуусвал дахин товчоо дарна. Хувилбарыг суулгагчийн эхний цонхноос шалгана.</p>
         <div class="row"><button class="btn btn-line" id="installer">Суулгагч татах</button></div>
         <p id="installer-msg" class="msg" role="status"></p>
       </section>
@@ -358,9 +370,10 @@ if (window.top === window.self) {
       <a href="license.html">Лиценз</a>
       <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
       <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+      <a href="guide.html">Заавар ба тусламж</a>
     </nav>
     <div class="foot-bottom">
-      Zenith LineWorks 0.1.0 · Бүх эрх хуулиар хамгаалагдсан
+      <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар хамгаалагдсан
     </div>
   </div>
 </footer>
@@ -368,5 +381,6 @@ if (window.top === window.self) {
 <script src="assets/zs-theme.js" defer></script>
 <script src="assets/nav-session.js"></script>
 <script type="module" src="assets/account.js"></script>
+<script type="module" src="assets/site.js"></script>
 </body>
 </html>
