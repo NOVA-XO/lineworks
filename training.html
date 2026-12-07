@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Анхны сургалтын трасс — Zenith LineWorks</title>
+    <meta
+      name="description"
+      content="600 м зохиомол трасс, DXF ба CSV файл, ZLWCALC, ZLWPLACE, ZLWCHECK, ZLWREPORT командын сургалт."
+    />
+    <meta property="og:title" content="LineWorks — Сургалтын трасс" />
+    <meta
+      property="og:description"
+      content="ЦДАШ-ын зураг төсөл ба механик тооцооны нэгдсэн систем — Autodesk Civil 3D-д зориулсан монгол хэлний plugin."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/zs-theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/workflow.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
+          <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44" />
+          <img
+            class="logo-dark"
+            src="assets/img/logo-mn-white.svg"
+            alt="Зенит Солар"
+            width="74"
+            height="44"
+          />
+          <span class="brand-product">LineWorks</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a href="./">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a class="here" aria-current="page" href="guide.html">Заавар</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span id="nav-account">
+            <a class="nav-user" href="account.html" aria-label="Нэвтрэх" title="Нэвтрэх">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9.25"></circle>
+                <circle cx="12" cy="9" r="3"></circle>
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"></path>
+              </svg>
+              <span class="nav-user-label">Нэвтрэх</span>
+            </a>
+          </span>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
+          <button
+            class="icon-btn menu-btn"
+            id="menu"
+            type="button"
+            aria-label="Цэс"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero-compact">
+        <div class="wrap">
+          <div class="eyebrow">LineWorks / Сургалт 01</div>
+          <h1>Анхны 600 метр.</h1>
+          <p class="lede">Зохиомол трассаар зураг нээхээс тайлан гаргах хүртэлх дарааллыг дадлагажуулна.</p>
+          <div class="row">
+            <a class="btn btn-sun" href="assets/training/LWW-OUT-001_training-kit_v01.zip" download=""
+              >Сургалтын багц татах · ZIP</a
+            ><a class="btn btn-line" href="#lesson">Заавраа унших ↓</a>
+          </div>
+          <p class="hero-fine">Civil 3D 2026 / 2027 · LineWorks-ийн хүчинтэй лиценз · TPM 2.0</p>
+        </div>
+      </section>
+      <section class="training-content">
+        <div class="wrap training-layout">
+          <aside class="training-outline">
+            <h2>Багцын агуулга</h2>
+            <a href="assets/training/LWW-DWG-001_training-route_v01.dxf" download=""
+              >Трасс ба зүслэг · DXF ↗</a
+            ><a href="assets/training/LWW-DATA-001_training-profile_v01.csv" download=""
+              >Газрын 31 цэг · CSV ↗</a
+            ><a href="assets/training/LWW-DOC-001_training-guide_v01.html" download=""
+              >Офлайн заавар · HTML ↗</a
+            >
+            <dl class="spec-list">
+              <div>
+                <dt>Трасс</dt>
+                <dd>600 м · шулуун</dd>
+              </div>
+              <div>
+                <dt>Пикет</dt>
+                <dd>0+000 → 0+600</dd>
+              </div>
+              <div>
+                <dt>Хэвтээ / босоо</dt>
+                <dd>1 / 10 нэгж = 1 м</dd>
+              </div>
+              <div>
+                <dt>Газрын өндөр</dt>
+                <dd>100–106 м · зохиомол</dd>
+              </div>
+            </dl>
+            <p>
+              Энэ багцад бодит төслийн мэдээлэл агуулаагүй. Вэб демогийн дөрвөн тулгуур нь тайлбарын байрлал;
+              програмын тараалтын тоо, байрлал нь сонгосон нөхцөлөөс хамаарна.
+            </p>
+            <a href="index.html#demo">Интерактив жишээ рүү →</a>
+          </aside>
+          <article id="lesson" class="lesson">
+            <div class="eyebrow">Файлаа татсаны дараа</div>
+            <h2>Нэг алхам, нэг шалгалт</h2>
+            <section>
+              <span class="lesson-number">01</span>
+              <h3>Зургаа нээж бэлтгэх</h3>
+              <p>
+                ZIP-ээ задлаад DXF файлыг Civil 3D-д нээнэ. Save As командаар өөрийн сургалтын DWG болгон
+                хадгална. CSV нь цэгүүдээ тулгаж харах зориулалттай; програмд импортлох шаардлагагүй.
+              </p>
+              <p class="lesson-check">
+                Шалгах: дээд талд TRAIN_ROUTE давхаргын шулуун трасс; доор нь TRAIN_GROUND газрын зүслэг ба
+                пикетийн тор харагдана. Трассын Properties дахь урт 600 байна.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">02</span>
+              <h3>Лиценз ба тооцооны оролтоо бэлтгэх</h3>
+              <p>
+                <code>ZLWLICENSE</code>-ээр лицензээ шалгана. <code>ZLWCALC</code> палетад 110 кВ-ын сургалтын
+                нөхцөл сонгож, дамжуулагч, алслалт, уур амьсгалын бүс болон шаардлагатай бусад оролтыг
+                бөглөнө. Сонголтоо тэмдэглэж аваад «Тооцоолох» дарна.
+              </p>
+              <p class="lesson-check">
+                Шалгах: оролтын алдаа шийдэгдэж, тооцооны үр дүн палетад гарсан байна. ZLWPLACE нь энэ
+                тооцооны оролтыг ашигладаг тул тооцоогоо эхэлж хийнэ.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">03</span>
+              <h3>Трасс дээр тулгуур байрлуулах</h3>
+              <p>
+                <code>ZLWPLACE</code> ажиллуулаад дээд талын TRAIN_ROUTE шулууныг сонгоно. Бүх трассыг авах
+                бол эхлэл ба төгсгөлийн асуулт бүрд Enter дарна. Газрын эх үүсвэрт зурган дахь танигдсан дагуу
+                зүслэгийг сонгож, анкер ба завсрын тулгуурын маркаа тохируулна. Урьдчилсан байрлуулалтаа
+                хянаад зөвшөөрнө.
+              </p>
+              <p class="lesson-check">
+                Шалгах: эхлэл 0 м, төгсгөл 600 м; газрын өндөр эхэнд 100 м, 200 м пикетэд 106 м, төгсгөлд 101
+                м. Тулгуурын тоо ба алслалтыг өөрийн сонгосон нөхцөлтэй тулгана.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">04</span>
+              <h3>Профиль ба тайлангаа шалгах</h3>
+              <p>
+                <code>ZLWCHECK</code> ажиллуулж мэдээллийг уншина. Илэрсэн зөрчил байвал байрлуулалт, марк,
+                оролтоо нягталж дахин шалгана. <code>ZLWREPORT</code>-оор Excel ба Word тайлан гаргана.
+              </p>
+              <p class="lesson-check">
+                Шалгах: тайлангийн зургийн нэр, оролт, тулгуурын мэдээлэл таны сургалтын зурагтай таарна.
+                «Зөрчилгүй» гэсэн үр дүнг урьдчилан амлахгүй; шалгалтаар илэрсэн мэдээллийг тайлбарлаж сурах
+                нь дасгалын нэг хэсэг.
+              </p>
+            </section>
+            <section>
+              <h3>Зүслэг танигдахгүй бол</h3>
+              <p>
+                <code>ZLWPROFILEDIAG</code> ажиллуулж тайлбарыг уншина. Шаардлагатай бол
+                <code>ZLWPROFILEFRAME</code>-ээр доод талын зүслэгийн хүрээг заагаад дахин оролдоно. Эх багцын
+                тор, өндрийн шошго, газрын шугамын байрлалыг өөрчлөлгүй эхний дасгалаа хийнэ.
+              </p>
+            </section>
+            <div class="lesson-note">
+              <strong>Сургалтын үр дүнгээ тэмдэглээрэй</strong>
+              <p>
+                Сонгосон утас, бүс, тулгуурын марк, гарсан тулгуурын тоо, ZLWCHECK-ийн мэдээллийг офлайн
+                зааврын хүснэгтэд тэмдэглэнэ. Тооцооны тоон хариу нь оролт болон ашигласан програмын
+                хувилбараас хамаарна.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
+          <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44" />
+          <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44" />
+          <strong>Zenith Solar ХХК</strong>
+        </a>
+        <nav class="foot-links" aria-label="Нэмэлт">
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
+          <a href="guide.html">Заавар ба тусламж</a>
+          <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+        </nav>
+        <div class="foot-bottom">
+          <span data-product-release="">Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          хамгаалагдсан
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/zs-theme.js" defer=""></script>
+    <script src="assets/nav-session.js" defer=""></script>
+    <script type="module" src="assets/site.js"></script>
+  </body>
+</html>

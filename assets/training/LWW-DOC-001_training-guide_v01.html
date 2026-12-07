@@ -1,0 +1,72 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LineWorks — сургалтын заавар</title><style>body{max-width:800px;margin:40px auto;padding:0 24px;font:16px/1.8 system-ui,sans-serif;color:#101b35;background:#fff}section{padding:24px 0;border-bottom:1px solid #cbd1da}h1,h2,h3{line-height:1.3}.lesson-number{color:#766000;font-weight:bold}.lesson-check{border-left:3px solid #9c7b00;padding-left:16px}code{font-family:Consolas,monospace}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #cbd1da;text-align:left}@media print{body{margin:0;max-width:none;font-size:11pt}section{break-inside:avoid}}</style></head><body><h1>LineWorks · Анхны 600 метр</h1><p>Сургалтын зохиомол өгөгдөл. Бодит зураг төсөлд ашиглахгүй.</p><p><a href="LWW-DWG-001_training-route_v01.dxf">Трасс ба зүслэг · DXF</a> · <a href="LWW-DATA-001_training-profile_v01.csv">Газрын цэгүүд · CSV</a></p><article id="lesson" class="lesson">
+            <div class="eyebrow">Файлаа татсаны дараа</div>
+            <h2>Нэг алхам, нэг шалгалт</h2>
+            <section>
+              <span class="lesson-number">01</span>
+              <h3>Зургаа нээж бэлтгэх</h3>
+              <p>
+                ZIP-ээ задлаад DXF файлыг Civil 3D-д нээнэ. Save As командаар өөрийн сургалтын DWG болгон
+                хадгална. CSV нь цэгүүдээ тулгаж харах зориулалттай; програмд импортлох шаардлагагүй.
+              </p>
+              <p class="lesson-check">
+                Шалгах: дээд талд TRAIN_ROUTE давхаргын шулуун трасс; доор нь TRAIN_GROUND газрын зүслэг ба
+                пикетийн тор харагдана. Трассын Properties дахь урт 600 байна.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">02</span>
+              <h3>Лиценз ба тооцооны оролтоо бэлтгэх</h3>
+              <p>
+                <code>ZLWLICENSE</code>-ээр лицензээ шалгана. <code>ZLWCALC</code> палетад 110 кВ-ын сургалтын
+                нөхцөл сонгож, дамжуулагч, алслалт, уур амьсгалын бүс болон шаардлагатай бусад оролтыг
+                бөглөнө. Сонголтоо тэмдэглэж аваад «Тооцоолох» дарна.
+              </p>
+              <p class="lesson-check">
+                Шалгах: оролтын алдаа шийдэгдэж, тооцооны үр дүн палетад гарсан байна. ZLWPLACE нь энэ
+                тооцооны оролтыг ашигладаг тул тооцоогоо эхэлж хийнэ.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">03</span>
+              <h3>Трасс дээр тулгуур байрлуулах</h3>
+              <p>
+                <code>ZLWPLACE</code> ажиллуулаад дээд талын TRAIN_ROUTE шулууныг сонгоно. Бүх трассыг авах
+                бол эхлэл ба төгсгөлийн асуулт бүрд Enter дарна. Газрын эх үүсвэрт зурган дахь танигдсан дагуу
+                зүслэгийг сонгож, анкер ба завсрын тулгуурын маркаа тохируулна. Урьдчилсан байрлуулалтаа
+                хянаад зөвшөөрнө.
+              </p>
+              <p class="lesson-check">
+                Шалгах: эхлэл 0 м, төгсгөл 600 м; газрын өндөр эхэнд 100 м, 200 м пикетэд 106 м, төгсгөлд 101
+                м. Тулгуурын тоо ба алслалтыг өөрийн сонгосон нөхцөлтэй тулгана.
+              </p>
+            </section>
+            <section>
+              <span class="lesson-number">04</span>
+              <h3>Профиль ба тайлангаа шалгах</h3>
+              <p>
+                <code>ZLWCHECK</code> ажиллуулж мэдээллийг уншина. Илэрсэн зөрчил байвал байрлуулалт, марк,
+                оролтоо нягталж дахин шалгана. <code>ZLWREPORT</code>-оор Excel ба Word тайлан гаргана.
+              </p>
+              <p class="lesson-check">
+                Шалгах: тайлангийн зургийн нэр, оролт, тулгуурын мэдээлэл таны сургалтын зурагтай таарна.
+                «Зөрчилгүй» гэсэн үр дүнг урьдчилан амлахгүй; шалгалтаар илэрсэн мэдээллийг тайлбарлаж сурах
+                нь дасгалын нэг хэсэг.
+              </p>
+            </section>
+            <section>
+              <h3>Зүслэг танигдахгүй бол</h3>
+              <p>
+                <code>ZLWPROFILEDIAG</code> ажиллуулж тайлбарыг уншина. Шаардлагатай бол
+                <code>ZLWPROFILEFRAME</code>-ээр доод талын зүслэгийн хүрээг заагаад дахин оролдоно. Эх багцын
+                тор, өндрийн шошго, газрын шугамын байрлалыг өөрчлөлгүй эхний дасгалаа хийнэ.
+              </p>
+            </section>
+            <div class="lesson-note">
+              <strong>Сургалтын үр дүнгээ тэмдэглээрэй</strong>
+              <p>
+                Сонгосон утас, бүс, тулгуурын марк, гарсан тулгуурын тоо, ZLWCHECK-ийн мэдээллийг офлайн
+                зааврын хүснэгтэд тэмдэглэнэ. Тооцооны тоон хариу нь оролт болон ашигласан програмын
+                хувилбараас хамаарна.
+              </p>
+            </div>
+          </article><h2>Өөрийн үр дүнг тэмдэглэх</h2><table><tr><th>Шалгах зүйл</th><th>Таны үр дүн</th></tr><tr><td>Civil 3D / LineWorks хувилбар</td><td>________________</td></tr><tr><td>Дамжуулагч, алслалт, бүс, температур</td><td>________________</td></tr><tr><td>Анкер / завсрын тулгуурын марк</td><td>________________</td></tr><tr><td>Тулгуурын тоо ба пикетүүд</td><td>________________</td></tr><tr><td>ZLWCHECK-ийн мэдээлэл</td><td>________________</td></tr><tr><td>Excel / Word тайлангийн нэр</td><td>________________</td></tr></table><p>Геометрийн тулгалт: трасс 600 м; газрын өндөр 0 м-д 100 м, 200 м-д 106 м, 600 м-д 101 м. Тулгуурын тоо, унжилт, габарит нь таны тооцооны оролтоос хамаарна.</p></body></html>

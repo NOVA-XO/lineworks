@@ -16,6 +16,9 @@
 | Файл | Юу вэ |
 |---|---|
 | `index.html`, `download.html`, `license.html`, `guide.html` | Сайт ба командын хайлттай заавар. Статик HTML, build алхамгүй |
+| `training.html`, `assets/training/` | Сургалт: 600 м зохиомол трасс — DXF (R12), CSV, офлайн заавар, ZIP. Файлуудыг `node tools/generate-training.mjs` үүсгэнэ, ZIP-ийг тусад нь боодог |
+| `assets/workflow.js`, `assets/workflow.css` | Нүүрний ажлын дарааллын тайлбарласан жишээ (тооцоо биш) |
+| `assets/account-dashboard.js`, `assets/account-dashboard.css` | «Миний хуудас»-ын лицензийн төлөвийн самбар (зөвхөн харуулна; эрхийг сервер шийднэ) |
 | `assets/product.js`, `assets/site.js` | Нийтийн төлөв, суулгагчийн зам, танилцуулгын алхам, команд хуулах/хайх, гар утасны хүснэгтийн шошго |
 | `assets/account-flow.js` | Порталын дараагийн алхам: мэдээлэл, хүсэлт, шийдвэр, лиценз оруулах |
 | `account.html`, `admin.html`, `assets/portal*.js`, `assets/account.js`, `assets/admin.js` | Лицензийн портал (Supabase) |
@@ -26,7 +29,7 @@
 | `assets/vendor/` | Тогтсон хувилбартай `supabase-js` (гадны CDN-ээс ачаалдаггүй) |
 | `assets/img/` | Лого, favicon, имэйлийн лого |
 | `supabase/` | Мэдээллийн сангийн migration, лиценз гаргах Edge Function, имэйлийн загвар |
-| `tools/` | Профайлын тест, лиценз шалгагч, түлхүүр үүсгэгч, сангийн нөөцлөгч |
+| `tools/` | Профайлын тест, лиценз шалгагч, түлхүүр үүсгэгч, сангийн нөөцлөгч, сургалтын багц үүсгэгч |
 
 ---
 

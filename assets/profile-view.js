@@ -8,7 +8,7 @@ import {
 } from './portal.js';
 
 const STATE_MN = {
-  active: 'Идэвхтэй',
+  active: 'Хүчинтэй',
   expiring: 'Дуусах дөхсөн',
   expired: 'Хугацаа дууссан',
   revoked: 'Цуцлагдсан',
@@ -162,7 +162,7 @@ function primaryView(model, actions) {
     const card = el('div', { class: 'profile-license' },
       el('h4', {}, 'Танд лиценз алга'),
       el('p', { class: 'profile-muted' },
-        'Компьютерийн дугаараа оруулаад лиценз хүснэ үү.',
+        'Civil 3D-ийн ZLWLICENSE цонхноос хүсэлтийн кодоо хуулж лиценз хүснэ үү.',
       ),
     );
 
@@ -272,7 +272,7 @@ function machineView(machine, actions) {
   if (machine.isCurrent) {
     head.append(el('span', {
       class: 'status profile-perpetual',
-    }, 'Энэ компьютер'));
+    }, 'Хүсэлтийн кодын компьютер'));
   }
 
   head.append(pill(state));
@@ -343,7 +343,7 @@ function machineView(machine, actions) {
  *   renewalLicenceId?: number|string
  * ) => void}} actions
  */
-export function renderProfile(model, actions) {
+export function renderProfile(model, actions, ready = true) {
   const root = $('#profile-panel');
   if (!root) {
     throw new Error('Профайлын хэсэг олдсонгүй.');
@@ -378,6 +378,7 @@ export function renderProfile(model, actions) {
 
   function setEditor(open, focus = false) {
     show(editor, open);
+    if (open) $('#profile-details').open = true;
     edit.textContent = open ? 'Хаах' : 'Засах';
     edit.setAttribute('aria-expanded', String(open));
 
@@ -400,7 +401,10 @@ export function renderProfile(model, actions) {
     setEditor(editor.hidden, editor.hidden);
   };
 
-  find('#profile-primary').replaceChildren(primaryView(model, actions));
+  $('#profile-primary').replaceChildren(ready ? primaryView(model, actions)
+    : el('p', { class: 'profile-muted', role: 'status' }, 'Лицензийн мэдээлэл бүрэн ачаалагдаагүй. Мэдээлэл шинэчлэх товчийг дарна уу.'));
+  show(find('#profile-stats'), ready);
+  show(find('.profile-machines'), ready);
 
   find('#profile-stats').replaceChildren(
     fact('Идэвхтэй лиценз', model.activeCount),

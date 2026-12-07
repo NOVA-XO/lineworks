@@ -1,386 +1,574 @@
 <!DOCTYPE html>
 <html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Миний хуудас — Zenith LineWorks</title>
-<meta name="description" content="Zenith LineWorks-ийн лиценз хүсэх, лицензээ харах, суулгагч татах.">
-<style id="no-frame">html{display:none!important}</style>
-<noscript><style>html{display:block!important}</style></noscript>
-<script>
-if (window.top === window.self) {
-  document.getElementById("no-frame").remove();
-} else {
-  window.top.location = window.self.location.href;
-}
-</script>
-<meta name="theme-color" content="#ffffff">
-<script>
-(() => {
-  let theme = "light";
-  try {
-    if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
-  } catch {}
-  document.documentElement.dataset.theme = theme;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
-})();
-</script>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/zs-theme.css">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/portal.css">
-</head>
-<body>
-<a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Миний хуудас — Zenith LineWorks</title>
+    <meta name="description" content="Zenith LineWorks-ийн лиценз хүсэх, лицензээ харах, суулгагч татах." />
+    <style id="no-frame">
+      html {
+        display: none !important;
+      }
+    </style>
+    <noscript
+      ><style>
+        html {
+          display: block !important;
+        }
+      </style></noscript
+    >
+    <script>
+      if (window.top === window.self) {
+        document.getElementById("no-frame").remove();
+      } else {
+        window.top.location = window.self.location.href;
+      }
+    </script>
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#0b1222" : "#ffffff";
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/zs-theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/portal.css" />
+    <link rel="stylesheet" href="assets/account-dashboard.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
-      <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44">
-      <img class="logo-dark" src="assets/img/logo-mn-white.svg" alt="Зенит Солар" width="74" height="44">
-      <span class="brand-product">LineWorks</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Үндсэн цэс">
-      <a href="./">Нүүр</a>
-      <a href="download.html">Татах</a>
-      <a href="license.html">Лиценз</a>
-      <a href="guide.html">Заавар</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <span id="nav-account">
-        <a class="nav-user here"
-           href="account.html"
-           aria-current="page"
-           aria-label="Нэвтрэх"
-           title="Нэвтрэх">
-          <svg xmlns="http://www.w3.org/2000/svg"
-               width="20" height="20" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.6"
-               stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9.25"/>
-            <circle cx="12" cy="9" r="3"/>
-            <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"/>
-          </svg>
-          <span class="nav-user-label">Нэвтрэх</span>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Зенит Солар — LineWorks нүүр">
+          <img class="logo-light" src="assets/img/logo-mn.svg" alt="Зенит Солар" width="74" height="44" />
+          <img
+            class="logo-dark"
+            src="assets/img/logo-mn-white.svg"
+            alt="Зенит Солар"
+            width="74"
+            height="44"
+          />
+          <span class="brand-product">LineWorks</span>
         </a>
-      </span>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Цэс" aria-controls="nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<main id="main" class="portal" tabindex="-1">
-  <div class="wrap">
-    <h1 class="sr-only">Миний хуудас — Zenith LineWorks</h1>
-    <noscript>
-      <p class="note">Нэвтрэх болон лиценз хүсэхэд хөтчийн JavaScript шаардлагатай.</p>
-    </noscript>
-
-    <div class="portal-feedback">
-      <p id="portal-msg" class="msg" role="status">Нэвтрэлтийг шалгаж байна…</p>
-      <p id="network-msg" class="msg" role="status"></p>
-      <button id="portal-refresh" class="btn btn-line" type="button">Мэдээлэл шинэчлэх</button>
-    </div>
-
-    <div id="not-configured" class="note warn" hidden>
-      <strong>Портал хараахан тохируулагдаагүй байна.</strong>
-      Лиценз хүсэх бол <a href="mailto:zenithsolar.contact@gmail.com">zenithsolar.contact@gmail.com</a> хаяг руу бичнэ үү.
-    </div>
-
-    <div id="download-intent" class="download-intent" hidden><strong>Шинэ суулгагч авах</strong><p>Нэвтэрсний дараа “Суулгагч” хэсэгт очиж татах товчийг дарна.</p></div>
-    <!-- Нэвтрээгүй -->
-    <section id="signed-out" class="panel" hidden>
-      <h2>Нэвтрэх</h2>
-      <p class="muted">
-        Лиценз хүсэх, лицензээ харах, суулгагч татахын тулд нэвтэрнэ үү. Нууц үг шаардахгүй:
-        имэйлдээ ирсэн нэг удаагийн кодыг оруулна, эсвэл имэйл доторх товчийг дарна.
-        Таны хүсэлт, мэдээлэл нийтэд харагдахгүй.
-      </p>
-      <form id="signin-form" class="form">
-        <label>Имэйл
-          <input id="signin-email" type="email" autocomplete="email" required>
-        </label>
-        <div class="row">
-          <button class="btn btn-sun" type="submit">Нэвтрэх код илгээх</button>
-          <button class="btn btn-line" type="button" id="signin-google" hidden>Google-ээр нэвтрэх</button>
-        </div>
-        <p id="signin-msg" class="msg" role="status"></p>
-      </form>
-      <form id="code-form" class="form" hidden>
-        <p id="code-destination" class="muted"></p>
-        <label>Имэйлээр ирсэн код
-          <input id="signin-code" class="mono" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required spellcheck="false" aria-describedby="code-destination">
-        </label>
-        <div class="row">
-          <button class="btn btn-sun" type="submit">Нэвтрэх</button>
-          <button class="btn btn-line" type="button" id="code-resend">Код дахин илгээх</button>
-          <button class="btn btn-line" type="button" id="code-back">Өөр имэйл</button>
-        </div>
-        <p id="code-msg" class="msg" role="status" aria-live="polite" aria-atomic="true"></p>
-      </form>
-    </section>
-
-    <!-- Нэвтэрсэн -->
-    <div id="signed-in" hidden>
-      <h2>Миний хуудас</h2>
-      <p class="muted" id="who"></p>
-      <section class="account-onboarding" aria-labelledby="account-next-title">
-        <ol class="account-progress" aria-label="Лиценз авах явц">
-          <li data-account-step="0"><span>01</span> Мэдээлэл</li>
-          <li data-account-step="1"><span>02</span> Хүсэлт</li>
-          <li data-account-step="2"><span>03</span> Шийдвэр</li>
-          <li data-account-step="3"><span>04</span> Лиценз оруулах</li>
-        </ol>
-        <div class="account-next"><div><h3 id="account-next-title">Мэдээлэл ачаалж байна…</h3><p id="account-next-detail"></p></div><a id="account-next-action" class="btn btn-sun" href="#profile-panel">Үргэлжлүүлэх</a></div>
-      </section>
-      <nav class="account-jumps" aria-label="Миний хуудасны хэсгүүд"><a href="#profile-panel">Тойм</a><a href="#request-section">Лиценз хүсэх</a><a href="#license-list-section">Миний лицензүүд</a><a href="#request-history">Хүсэлтийн түүх</a><a href="#installer-section">Суулгагч</a></nav>
-
-      <section id="profile-panel" class="panel profile" aria-labelledby="profile-title">
-        <h3 id="profile-title">Миний профайл</h3>
-
-        <div class="profile-head">
-          <div id="profile-avatar" class="profile-avatar" aria-hidden="true">?</div>
-
-          <div class="profile-identity">
-            <h4 id="profile-name">Мэдээлэл ачаалж байна…</h4>
-            <p id="profile-organization"></p>
-            <p id="profile-email"></p>
-            <div class="profile-meta">
-              <span id="profile-role" class="status"></span>
-              <span id="profile-since"></span>
-            </div>
-          </div>
-
+        <nav class="nav" id="nav" aria-label="Үндсэн цэс">
+          <a href="./">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="guide.html">Заавар</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <span id="nav-account">
+            <a
+              class="nav-user here"
+              href="account.html"
+              aria-current="page"
+              aria-label="Нэвтрэх"
+              title="Нэвтрэх"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="12" r="9.25"></circle>
+                <circle cx="12" cy="9" r="3"></circle>
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"></path>
+              </svg>
+              <span class="nav-user-label">Нэвтрэх</span>
+            </a>
+          </span>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme" type="button" aria-label="Өнгөний горим солих">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+          </button>
           <button
-            id="profile-edit"
-            class="btn btn-line"
+            class="icon-btn menu-btn"
+            id="menu"
             type="button"
+            aria-label="Цэс"
+            aria-controls="nav"
             aria-expanded="false"
-            aria-controls="profile-editor"
-            disabled
-          >Засах</button>
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="portal" tabindex="-1">
+      <div class="wrap">
+        <h1 class="sr-only">Миний хуудас — Zenith LineWorks</h1>
+        <noscript>
+          <p class="note">Нэвтрэх болон лиценз хүсэхэд хөтчийн JavaScript шаардлагатай.</p>
+        </noscript>
+
+        <div class="portal-feedback">
+          <p id="portal-msg" class="msg" role="status">Нэвтрэлтийг шалгаж байна…</p>
+          <p id="network-msg" class="msg" role="status"></p>
+          <button id="portal-refresh" class="btn btn-line" type="button">Мэдээлэл шинэчлэх</button>
         </div>
 
-        <p id="profile-required" class="note warn" hidden>
-          Лиценз хүсэхийн өмнө нэр, төрлөө сонгож, компани эсвэл сургуулийн нэрээ оруулаад хадгална уу.
-        </p>
+        <div id="not-configured" class="note warn" hidden="">
+          <strong>Портал хараахан тохируулагдаагүй байна.</strong>
+          Лиценз хүсэх бол
+          <a href="mailto:zenithsolar.contact@gmail.com">zenithsolar.contact@gmail.com</a> хаяг руу бичнэ үү.
+        </div>
 
-        <div id="profile-editor" class="profile-editor" hidden>
-          <form id="profile-form" class="form">
-            <label for="full-name">Овог, нэр
-              <input id="full-name" maxlength="80" required autocomplete="name">
+        <div id="download-intent" class="download-intent" hidden="">
+          <strong>Шинэ суулгагч авах</strong>
+          <p>Нэвтэрсний дараа “Суулгагч” хэсэгт очиж татах товчийг дарна.</p>
+        </div>
+        <!-- Нэвтрээгүй -->
+        <section id="signed-out" class="panel" hidden="">
+          <h2>Нэвтрэх</h2>
+          <p class="muted">
+            Лиценз хүсэх, лицензээ харах, суулгагч татахын тулд нэвтэрнэ үү. Нууц үг шаардахгүй: имэйлдээ
+            ирсэн нэг удаагийн кодыг оруулна, эсвэл имэйл доторх товчийг дарна. Таны хүсэлт, мэдээлэл нийтэд
+            харагдахгүй.
+          </p>
+          <form id="signin-form" class="form">
+            <label
+              >Имэйл
+              <input id="signin-email" type="email" autocomplete="email" required="" />
             </label>
-            <fieldset class="profile-affiliation">
-              <legend>Та</legend>
-              <div class="row">
-                <label>
-                  <input type="radio" name="affiliation" value="company" required>
-                  <span>Компанид ажилладаг</span>
-                </label>
-                <label>
-                  <input type="radio" name="affiliation" value="student" required>
-                  <span>Оюутан</span>
-                </label>
-              </div>
-            </fieldset>
-            <label for="organization">
-              <span id="organization-label">Компани эсвэл сургуулийн нэр</span>
-              <input id="organization" maxlength="80" required autocomplete="off" placeholder="Эхлээд төрлөө сонгоно уу" aria-describedby="organization-hint" disabled>
-            </label>
-            <p id="organization-hint" class="profile-muted">Дээрх хоёр төрлөөс сонгоод нэрээ оруулна уу.</p>
             <div class="row">
-              <button class="btn btn-line" type="submit">Хадгалах</button>
+              <button class="btn btn-sun" type="submit">Нэвтрэх код илгээх</button>
+              <button class="btn btn-line" type="button" id="signin-google" hidden="">
+                Google-ээр нэвтрэх
+              </button>
             </div>
+            <p id="signin-msg" class="msg" role="status"></p>
           </form>
-        </div>
+          <form id="code-form" class="form" hidden="">
+            <p id="code-destination" class="muted"></p>
+            <label
+              >Имэйлээр ирсэн код
+              <input
+                id="signin-code"
+                class="mono"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="10"
+                required=""
+                spellcheck="false"
+                aria-describedby="code-destination"
+              />
+            </label>
+            <div class="row">
+              <button class="btn btn-sun" type="submit">Нэвтрэх</button>
+              <button class="btn btn-line" type="button" id="code-resend">Код дахин илгээх</button>
+              <button class="btn btn-line" type="button" id="code-back">Өөр имэйл</button>
+            </div>
+            <p id="code-msg" class="msg" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+        </section>
 
-        <!-- Форм хаалттай байсан ч хадгалалт/ачаалалтын алдаа харагдана. -->
-        <p id="profile-msg" class="msg" role="status" aria-atomic="true"></p>
-
-        <div id="profile-primary"></div>
-
-        <dl id="profile-stats" class="profile-stats" aria-label="Тоон хураангуй"></dl>
-
-        <div class="profile-machines">
-          <h4 id="profile-machines-title">Бүртгэлтэй компьютерүүд</h4>
-          <p class="profile-muted">
-            Лиценз эсвэл хүсэлтэд бүртгэгдсэн компьютерүүд.
-            Сүүлийн бүртгэлийн огноо нь онлайн байсан хугацааг илэрхийлэхгүй.
-          </p>
-          <ul
-            id="profile-machine-list"
-            class="profile-machine-list"
-            aria-labelledby="profile-machines-title"
-          ></ul>
-        </div>
-      </section>
-
-      <section class="panel" id="request-section">
-        <h3>Лиценз хүсэх</h3>
-        <p class="muted">
-          Лиценз ашиглах компьютерээсээ хүсэлтийн кодыг хуулж оруулна уу.
-          Лиценз зөвхөн тэр компьютерт ажиллана.
-        </p>
-        <details class="machine-help">
-          <summary>Хүсэлтийн кодыг хаанаас авах вэ?</summary>
-          <p>
-            Лиценз ашиглах компьютер дээрээ доорх аль нэг цонхыг нээгээд
-            «Хүсэлтийн код» хэсгийн «Хуулах» товчийг дарна.
-          </p>
-          <ol>
-            <li>
-              <strong>Суулгагчаас.</strong>
-              <a href="download.html">ZenithLineWorksSetup.exe</a>-г ажиллуулаад
-              лицензийн алхамд очно.
-            </li>
-            <li>
-              <strong>Civil 3D-ээс.</strong>
-              Командын мөрөнд <code>ZLWLICENSE</code> гэж бичээд Enter дарна.
-            </li>
-            <li>
-              <strong>Ribbon-оос.</strong>
-              <strong>LineWorks</strong> → <strong>Тухай</strong> →
-              <strong>Лиценз</strong> гэж нээнэ.
-            </li>
-          </ol>
-          <p>
-            Тэр цонхны «Хүсэлт илгээх…» товчийг дарвал энэ хуудас хүсэлтийн
-            кодыг бөглөсөн төлөвөөр нээгдэнэ.
-          </p>
-          <p>
-            Код нь <code>ZLWK1.</code>-ээр эхэлнэ. Анх бэлтгэхэд ойролцоогоор
-            5 секунд шаардагдана.
-            <code>XXXX-XXXX-XXXX-XXXX</code> хэлбэртэй компьютерийн дугаар нь
-            зөвхөн тулгаж шалгахад зориулагдсан; хүсэлтийн кодыг орлохгүй.
-          </p>
-          <p>
-            <strong>Ашиглах боломжтой TPM 2.0 шаардлагатай.</strong>
-            TPM 2.0 байхгүй эсвэл ашиглах боломжгүй бол лиценз олгохгүй.
-            Шалтгаан нь суулгагч болон Civil 3D-ийн лицензийн цонхонд харагдана.
-          </p>
-          <p>
-            Лиценз ашиглах компьютер онлайн шалгалт хийхийн тулд 7 хоног тутамд дор хаяж нэг удаа интернэтэд холбогдох шаардлагатай.
-          </p>
-        </details>
-        <form id="request-form" class="form">
-          <div class="request-code-field">
-            <label for="request-code">Хүсэлтийн код</label>
-            <textarea id="request-code"
-                      class="mono"
-                      rows="3"
-                      maxlength="2200"
-                      placeholder="ZLWK1.…"
-                      required
-                      autocomplete="off"
-                      autocapitalize="off"
-                      spellcheck="false"
-                      wrap="soft"
-                      dir="ltr"
-                      aria-describedby="request-code-hint request-machine request-msg"></textarea>
-            <p id="request-code-hint" class="muted">
-              Код ойролцоогоор 400 тэмдэгттэй байх нь хэвийн. Бүтнээр нь хуулж
-              тавина уу. Талбарт хэд хэдэн мөрөөр харагдаж болно.
-            </p>
-            <p id="request-machine" class="muted mono"
-               aria-live="polite" aria-atomic="true"></p>
+        <!-- Нэвтэрсэн -->
+        <div id="signed-in" hidden="" class="account-workspace">
+          <h2 id="dashboard-title">Миний хуудас</h2>
+          <section
+            class="dashboard-summary"
+            id="account-overview"
+            aria-labelledby="dashboard-title"
+            data-dashboard=""
+            data-state="unknown"
+          >
+            <div class="dashboard-main">
+              <span class="dashboard-label">Лицензийн төлөв</span
+              ><strong data-dashboard-state="">Мэдээлэл ачаалж байна…</strong>
+              <p data-dashboard-detail=""></p>
+              <p class="dashboard-activation-note">
+                Олгосон лицензээ Civil 3D-ийн ZLWLICENSE цонхонд оруулж идэвхжүүлнэ.
+              </p>
+            </div>
+            <dl>
+              <div>
+                <dt>Дуусах огноо</dt>
+                <dd data-dashboard-expiry="">—</dd>
+              </div>
+              <div>
+                <dt>Лицензийн дугаар</dt>
+                <dd data-dashboard-number="">—</dd>
+              </div>
+              <div>
+                <dt>Хүлээгдэж буй хүсэлт</dt>
+                <dd data-dashboard-pending="">—</dd>
+              </div>
+            </dl>
+          </section>
+          <p class="muted" id="who"></p>
+          <section class="account-onboarding" aria-labelledby="account-next-title">
+            <ol class="account-progress" aria-label="Лиценз авах явц">
+              <li data-account-step="0"><span>01</span> Мэдээлэл</li>
+              <li data-account-step="1"><span>02</span> Хүсэлт</li>
+              <li data-account-step="2"><span>03</span> Шийдвэр</li>
+              <li data-account-step="3"><span>04</span> Лиценз оруулах</li>
+            </ol>
+            <div class="account-next">
+              <div>
+                <h3 id="account-next-title">Мэдээлэл ачаалж байна…</h3>
+                <p id="account-next-detail"></p>
+              </div>
+              <a id="account-next-action" class="btn btn-sun" href="#profile-panel">Үргэлжлүүлэх</a>
+            </div>
+          </section>
+          <nav class="account-jumps" aria-label="Миний хуудасны хэсгүүд">
+            <a href="#account-overview">Тойм</a><a href="#installer-section">Суулгагч</a
+            ><a href="#profile-primary">Лицензээ авах</a><a href="#request-section">Лиценз хүсэх</a
+            ><a href="#request-history">Хүсэлтийн түүх</a><a href="#profile-panel">Мэдээлэл засах</a>
+          </nav>
+          <div class="account-tools-grid">
+            <section class="panel account-installer" id="installer-section">
+              <span class="eyebrow">Эхлэхэд бэлэн</span>
+              <h3>Суулгагч</h3>
+              <p class="muted">
+                Шинэ суулгагчийн холбоос 5 минут хүчинтэй. Хугацаа дуусвал дахин товчоо дарна. Хувилбарыг
+                суулгагчийн эхний цонхноос шалгана.
+              </p>
+              <div class="row"><button class="btn btn-sun" id="installer">Суулгагч татах</button></div>
+              <p id="installer-msg" class="msg" role="status"></p>
+              <div class="account-learning">
+                <h4>Анхны трассаа бэлдэх</h4>
+                <p>Суулгасны дараа сургалтын төслөө нээгээд зааврыг дагаарай.</p>
+                <a href="training.html">Сургалтын төсөл →</a><a href="guide.html">Командын лавлах →</a>
+              </div>
+            </section>
+            <div id="profile-primary" class="profile account-license-panel" tabindex="-1"></div>
           </div>
-          <label>Төрөл
-            <select id="kind">
-              <option value="new">Шинэ лиценз</option>
-              <option value="renewal">Одоо байгаа лицензээ сунгуулах</option>
-            </select>
-          </label>
-          <label id="renews-label" hidden>Сунгах лиценз
-            <select id="renews"></select>
-          </label>
-          <label>Тайлбар (заавал биш)
-            <textarea id="note" maxlength="500"></textarea>
-          </label>
-          <div class="row"><button class="btn btn-sun" type="submit" id="request-submit">Хүсэлт илгээх</button></div>
-          <p id="request-msg" class="msg" role="status"></p>
-        </form>
-      </section>
 
-      <section class="panel" id="license-list-section">
-        <h3>Миний лицензүүд</h3>
-        <p class="muted">
-          Лицензээ «Хуулах» эсвэл «.lic татах» товчоор аваад Civil 3D дээр <code>ZLWLICENSE</code> →
-          «Лиценз оруулах» → «Оруулах». Онлайн шалгалт амжилттай болсны дараа 7 хоног
-          офлайнаар ажиллана. Цуцлагдсан лицензийн зөвшөөрөл дараагийн онлайн шалгалтаар шинэчлэгдэхгүй.
-        </p>
-        <div class="table-scroll mobile-records"><table role="table">
-          <thead><tr><th scope="col">Дугаар</th><th scope="col">Компьютер</th><th scope="col">Төрөл</th><th scope="col">Хугацаа</th><th scope="col">Үлдсэн</th><th scope="col">Төлөв</th><th scope="col">Үйлдэл</th></tr></thead>
-          <tbody id="licenses"></tbody>
-        </table></div>
-        <p id="licenses-msg" class="msg" role="status"></p>
-      </section>
+          <details id="request-details" class="account-profile-details account-request-details"><summary>Лицензийн хүсэлт бэлтгэх<span>Шинэ лиценз эсвэл сунгалтын хүсэлт</span></summary><section class="panel" id="request-section">
+            <h3>Лиценз хүсэх</h3>
+            <p class="muted">
+              Лиценз ашиглах компьютерээсээ хүсэлтийн кодыг хуулж оруулна уу. Лиценз зөвхөн тэр компьютерт
+              ажиллана.
+            </p>
+            <details class="machine-help">
+              <summary>Хүсэлтийн кодыг хаанаас авах вэ?</summary>
+              <p>
+                Лиценз ашиглах компьютер дээрээ доорх аль нэг цонхыг нээгээд «Хүсэлтийн код» хэсгийн «Хуулах»
+                товчийг дарна.
+              </p>
+              <ol>
+                <li>
+                  <strong>Суулгагчаас.</strong>
+                  <a href="download.html">ZenithLineWorksSetup.exe</a>-г ажиллуулаад лицензийн алхамд очно.
+                </li>
+                <li>
+                  <strong>Civil 3D-ээс.</strong>
+                  Командын мөрөнд <code>ZLWLICENSE</code> гэж бичээд Enter дарна.
+                </li>
+                <li>
+                  <strong>Ribbon-оос.</strong>
+                  <strong>LineWorks</strong> → <strong>Тухай</strong> → <strong>Лиценз</strong> гэж нээнэ.
+                </li>
+              </ol>
+              <p>
+                Тэр цонхны «Хүсэлт илгээх…» товчийг дарвал энэ хуудас хүсэлтийн кодыг бөглөсөн төлөвөөр
+                нээгдэнэ.
+              </p>
+              <p>
+                Код нь <code>ZLWK1.</code>-ээр эхэлнэ. Анх бэлтгэхэд ойролцоогоор 5 секунд шаардагдана.
+                <code>XXXX-XXXX-XXXX-XXXX</code> хэлбэртэй компьютерийн дугаар нь зөвхөн тулгаж шалгахад
+                зориулагдсан; хүсэлтийн кодыг орлохгүй.
+              </p>
+              <p>
+                <strong>Ашиглах боломжтой TPM 2.0 шаардлагатай.</strong>
+                TPM 2.0 байхгүй эсвэл ашиглах боломжгүй бол лиценз олгохгүй. Шалтгаан нь суулгагч болон Civil
+                3D-ийн лицензийн цонхонд харагдана.
+              </p>
+              <p>
+                Лиценз ашиглах компьютер онлайн шалгалт хийхийн тулд 7 хоног тутамд дор хаяж нэг удаа
+                интернэтэд холбогдох шаардлагатай.
+              </p>
+            </details>
+            <form id="request-form" class="form">
+              <div class="request-code-field">
+                <label for="request-code">Хүсэлтийн код</label>
+                <textarea
+                  id="request-code"
+                  class="mono"
+                  rows="3"
+                  maxlength="2200"
+                  placeholder="ZLWK1.…"
+                  required=""
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  wrap="soft"
+                  dir="ltr"
+                  aria-describedby="request-code-hint request-machine request-msg"
+                ></textarea>
+                <p id="request-code-hint" class="muted">
+                  Код ойролцоогоор 400 тэмдэгттэй байх нь хэвийн. Бүтнээр нь хуулж тавина уу. Талбарт хэд
+                  хэдэн мөрөөр харагдаж болно.
+                </p>
+                <p id="request-machine" class="muted mono" aria-live="polite" aria-atomic="true"></p>
+              </div>
+              <label
+                >Төрөл
+                <select id="kind">
+                  <option value="new">Шинэ лиценз</option>
+                  <option value="renewal">Одоо байгаа лицензээ сунгуулах</option>
+                </select>
+              </label>
+              <label id="renews-label" hidden=""
+                >Сунгах лиценз
+                <select id="renews"></select>
+              </label>
+              <label
+                >Тайлбар (заавал биш)
+                <textarea id="note" maxlength="500"></textarea>
+              </label>
+              <div class="row">
+                <button class="btn btn-sun" type="submit" id="request-submit">Хүсэлт илгээх</button>
+              </div>
+              <p id="request-msg" class="msg" role="status"></p>
+            </form>
+          </section>
 
-      <section class="panel" id="request-history">
-        <h3>Миний хүсэлтүүд</h3>
-        <div class="table-scroll mobile-records"><table role="table">
-          <thead><tr><th scope="col">Огноо</th><th scope="col">Төрөл</th><th scope="col">Компьютер</th><th scope="col">Төлөв</th><th scope="col">Хариу</th></tr></thead>
-          <tbody id="requests"></tbody>
-        </table></div>
-        <p id="requests-msg" class="msg" role="status"></p>
-      </section>
+          </details><section class="panel" id="license-list-section">
+            <h3>Миний лицензүүд</h3>
+            <p class="muted">
+              Лицензээ «Хуулах» эсвэл «.lic татах» товчоор аваад Civil 3D дээр <code>ZLWLICENSE</code> →
+              «Лиценз оруулах» → «Оруулах». Онлайн шалгалт амжилттай болсны дараа 7 хоног офлайнаар ажиллана.
+              Цуцлагдсан лицензийн зөвшөөрөл дараагийн онлайн шалгалтаар шинэчлэгдэхгүй.
+            </p>
+            <div class="table-scroll mobile-records">
+              <table role="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Дугаар</th>
+                    <th scope="col">Компьютер</th>
+                    <th scope="col">Төрөл</th>
+                    <th scope="col">Хугацаа</th>
+                    <th scope="col">Үлдсэн</th>
+                    <th scope="col">Төлөв</th>
+                    <th scope="col">Үйлдэл</th>
+                  </tr>
+                </thead>
+                <tbody id="licenses"></tbody>
+              </table>
+            </div>
+            <p id="licenses-msg" class="msg" role="status"></p>
+          </section>
 
-      <section class="panel" id="installer-section">
-        <h3>Суулгагч</h3>
-        <p class="muted">Шинэ суулгагчийн холбоос 5 минут хүчинтэй. Хугацаа дуусвал дахин товчоо дарна. Хувилбарыг суулгагчийн эхний цонхноос шалгана.</p>
-        <div class="row"><button class="btn btn-line" id="installer">Суулгагч татах</button></div>
-        <p id="installer-msg" class="msg" role="status"></p>
-      </section>
-    </div>
+          <section class="panel" id="request-history">
+            <h3>Миний хүсэлтүүд</h3>
+            <div class="table-scroll mobile-records">
+              <table role="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Огноо</th>
+                    <th scope="col">Төрөл</th>
+                    <th scope="col">Компьютер</th>
+                    <th scope="col">Төлөв</th>
+                    <th scope="col">Хариу</th>
+                  </tr>
+                </thead>
+                <tbody id="requests"></tbody>
+              </table>
+            </div>
+            <p id="requests-msg" class="msg" role="status"></p>
+          </section>
 
-    <section class="panel privacy-note" aria-labelledby="privacy-title">
-      <h2 id="privacy-title">Таны мэдээлэл</h2>
-      <ul>
-        <li>Нэр, харьяалал (компани эсвэл оюутан), байгууллага эсвэл сургууль, имэйл, компьютерийн дугаар, хүсэлт ба лицензийг хадгална.</li>
-        <li>Мэдээлэл Zenith Solar-ын Supabase өгөгдлийн санд хадгалагдаж, зөвхөн лиценз олгох, хүчинтэй эсэхийг шалгахад ашиглагдана.</li>
-        <li>Үүнийг зөвхөн та болон Zenith Solar-ын эрх бүхий ажилтан харна.</li>
-        <li>Zenith LineWorks нэмэлт програм зөвхөн лицензийн онлайн шалгалтад сүлжээ ашиглана. Серверт лицензийн дугаар, компьютерийн 16 тэмдэгт дугаар, TPM түлхүүрээр шифрийг тайлсан шалгах кодыг илгээнэ. Зураг, нэр, файл илгээхгүй. Онлайн шалгалтын бүртгэлд зөвхөн сүүлийн шалгалтын огноо, цагийг хадгална.</li>
-        <li>Онлайн шалгалт амжилттай болсны дараа 7 хоног хүчинтэй зөвшөөрөл авна. Интернэттэй үед өдөр бүр автоматаар шинэчлэгдэнэ. Сүүлийн амжилттай шалгалтаас хойш 7 хоног өнгөрвөл «Онлайн шалгалт шаардлагатай» төлөвт шилжиж, нэмэлт програмын командууд ажиллахгүй. Интернэтэд дахин холбогдож, шалгалт амжилттай болсны дараа үргэлжлүүлэн ашиглана.</li>
-        <li>Мэдээллээ устгуулах бол <a href="mailto:zenithsolar.contact@gmail.com">zenithsolar.contact@gmail.com</a> хаягаар хүсэлт илгээнэ үү.</li>
-      </ul>
-    </section>
-  </div>
-</main>
+          <details id="profile-details" class="account-profile-details">
+            <summary>
+              Хувийн мэдээлэл ба бүртгэлтэй компьютерүүд<span>Нэр, байгууллага, профайл засах</span>
+            </summary>
+            <section id="profile-panel" class="panel profile" aria-labelledby="profile-title">
+              <h3 id="profile-title">Миний профайл</h3>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
-      <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44">
-      <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44">
-      <strong>Zenith Solar ХХК</strong>
-    </a>
-    <nav class="foot-links" aria-label="Нэмэлт">
-      <a href="./">Нүүр</a>
-      <a href="download.html">Татах</a>
-      <a href="license.html">Лиценз</a>
-      <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
-      <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
-      <a href="guide.html">Заавар ба тусламж</a>
-    </nav>
-    <div class="foot-bottom">
-      <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар хамгаалагдсан
-    </div>
-  </div>
-</footer>
+              <div class="profile-head">
+                <div id="profile-avatar" class="profile-avatar" aria-hidden="true">?</div>
 
-<script src="assets/zs-theme.js" defer></script>
-<script src="assets/nav-session.js"></script>
-<script type="module" src="assets/account.js"></script>
-<script type="module" src="assets/site.js"></script>
-</body>
+                <div class="profile-identity">
+                  <h4 id="profile-name">Мэдээлэл ачаалж байна…</h4>
+                  <p id="profile-organization"></p>
+                  <p id="profile-email"></p>
+                  <div class="profile-meta">
+                    <span id="profile-role" class="status"></span>
+                    <span id="profile-since"></span>
+                  </div>
+                </div>
+
+                <button
+                  id="profile-edit"
+                  class="btn btn-line"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="profile-editor"
+                  disabled=""
+                >
+                  Засах
+                </button>
+              </div>
+
+              <p id="profile-required" class="note warn" hidden="">
+                Лиценз хүсэхийн өмнө нэр, төрлөө сонгож, компани эсвэл сургуулийн нэрээ оруулаад хадгална уу.
+              </p>
+
+              <div id="profile-editor" class="profile-editor" hidden="">
+                <form id="profile-form" class="form">
+                  <label for="full-name"
+                    >Овог, нэр
+                    <input id="full-name" maxlength="80" required="" autocomplete="name" />
+                  </label>
+                  <fieldset class="profile-affiliation">
+                    <legend>Та</legend>
+                    <div class="row">
+                      <label>
+                        <input type="radio" name="affiliation" value="company" required="" />
+                        <span>Компанид ажилладаг</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="affiliation" value="student" required="" />
+                        <span>Оюутан</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <label for="organization">
+                    <span id="organization-label">Компани эсвэл сургуулийн нэр</span>
+                    <input
+                      id="organization"
+                      maxlength="80"
+                      required=""
+                      autocomplete="off"
+                      placeholder="Эхлээд төрлөө сонгоно уу"
+                      aria-describedby="organization-hint"
+                      disabled=""
+                    />
+                  </label>
+                  <p id="organization-hint" class="profile-muted">
+                    Дээрх хоёр төрлөөс сонгоод нэрээ оруулна уу.
+                  </p>
+                  <div class="row">
+                    <button class="btn btn-line" type="submit">Хадгалах</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Форм хаалттай байсан ч хадгалалт/ачаалалтын алдаа харагдана. -->
+              <p id="profile-msg" class="msg" role="status" aria-atomic="true"></p>
+
+              <dl id="profile-stats" class="profile-stats" aria-label="Тоон хураангуй"></dl>
+
+              <div class="profile-machines">
+                <h4 id="profile-machines-title">Бүртгэлтэй компьютерүүд</h4>
+                <p class="profile-muted">
+                  Лиценз эсвэл хүсэлтэд бүртгэгдсэн компьютерүүд. Сүүлийн бүртгэлийн огноо нь онлайн байсан
+                  хугацааг илэрхийлэхгүй.
+                </p>
+                <ul
+                  id="profile-machine-list"
+                  class="profile-machine-list"
+                  aria-labelledby="profile-machines-title"
+                ></ul>
+              </div>
+            </section>
+          </details>
+        </div>
+
+        <section class="panel privacy-note" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Таны мэдээлэл</h2>
+          <ul>
+            <li>
+              Нэр, харьяалал (компани эсвэл оюутан), байгууллага эсвэл сургууль, имэйл, компьютерийн дугаар,
+              хүсэлт ба лицензийг хадгална.
+            </li>
+            <li>
+              Мэдээлэл Zenith Solar-ын Supabase өгөгдлийн санд хадгалагдаж, зөвхөн лиценз олгох, хүчинтэй
+              эсэхийг шалгахад ашиглагдана.
+            </li>
+            <li>Үүнийг зөвхөн та болон Zenith Solar-ын эрх бүхий ажилтан харна.</li>
+            <li>
+              Zenith LineWorks нэмэлт програм зөвхөн лицензийн онлайн шалгалтад сүлжээ ашиглана. Серверт
+              лицензийн дугаар, компьютерийн 16 тэмдэгт дугаар, TPM түлхүүрээр шифрийг тайлсан шалгах кодыг
+              илгээнэ. Зураг, нэр, файл илгээхгүй. Онлайн шалгалтын бүртгэлд зөвхөн сүүлийн шалгалтын огноо,
+              цагийг хадгална.
+            </li>
+            <li>
+              Онлайн шалгалт амжилттай болсны дараа 7 хоног хүчинтэй зөвшөөрөл авна. Интернэттэй үед өдөр бүр
+              автоматаар шинэчлэгдэнэ. Сүүлийн амжилттай шалгалтаас хойш 7 хоног өнгөрвөл «Онлайн шалгалт
+              шаардлагатай» төлөвт шилжиж, нэмэлт програмын командууд ажиллахгүй. Интернэтэд дахин холбогдож,
+              шалгалт амжилттай болсны дараа үргэлжлүүлэн ашиглана.
+            </li>
+            <li>
+              Мэдээллээ устгуулах бол
+              <a href="mailto:zenithsolar.contact@gmail.com">zenithsolar.contact@gmail.com</a> хаягаар хүсэлт
+              илгээнэ үү.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <a class="foot-brand" href="https://nova-xo.github.io/zenithsolar-web/">
+          <img class="logo-foot logo-light" src="assets/img/logo-mn.svg" alt="" width="74" height="44" />
+          <img class="logo-foot logo-dark" src="assets/img/logo-mn-white.svg" alt="" width="74" height="44" />
+          <strong>Zenith Solar ХХК</strong>
+        </a>
+        <nav class="foot-links" aria-label="Нэмэлт">
+          <a href="./">Нүүр</a>
+          <a href="download.html">Татах</a>
+          <a href="license.html">Лиценз</a>
+          <a href="https://github.com/NOVA-XO/lineworks/issues">Санал, гомдол</a>
+          <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
+          <a href="guide.html">Заавар ба тусламж</a>
+        </nav>
+        <div class="foot-bottom">
+          <span data-product-release="">Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          хамгаалагдсан
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/zs-theme.js" defer=""></script>
+    <script src="assets/nav-session.js"></script>
+    <script type="module" src="assets/account.js"></script>
+    <script type="module" src="assets/site.js"></script>
+  </body>
 </html>

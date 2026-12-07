@@ -7,6 +7,7 @@ import { INSTALLER_PATH } from './portal-config.js';
 import { profileModel } from './profile-model.js';
 import { renderProfile } from './profile-view.js';
 import { accountFlow } from './account-flow.js';
+import { renderDashboard } from './account-dashboard.js';
 import { parseRequestCode } from '../supabase/functions/_shared/license-core.js';
 
 const here = `${location.origin}${location.pathname}`;
@@ -35,6 +36,15 @@ const ubToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanba
 
 async function start() {
   initPortalUX();
+  $('#signed-in').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.getAttribute('href') === '#profile-panel') {
+      $('#profile-details').open = true;
+      if ($('#profile-editor').hidden) $('#profile-edit').click();
+    }
+    if (['#request-section', '#request-form'].includes(link.getAttribute('href'))) $('#request-details').open = true;
+  });
   show($('#download-intent'), downloadRequested);
   if (!configured) {
     show($('#not-configured'), true);
@@ -189,7 +199,8 @@ function showProfile() {
     today: ubToday(),
     currentMachine: requestKey?.machineId ?? '',
   });
-  renderProfile(model, { openRequest });
+  renderProfile(model, { openRequest }, accountDataReady);
+  renderDashboard($('[data-dashboard]'), model, accountDataReady);
   show($('.account-onboarding'), accountDataReady);
   if (!accountDataReady) return;
   const flow = accountFlow({
@@ -197,6 +208,7 @@ function showProfile() {
     primaryState: model.primary?.state,
     pendingCount: model.pendingCount,
   });
+  if (flow.target === '#request-form' || codeFromUrl) $('#request-details').open = true;
   $('#account-next-title').textContent = flow.title;
   $('#account-next-detail').textContent = flow.detail;
   $('#account-next-action').textContent = flow.action;
@@ -210,6 +222,7 @@ function showProfile() {
 }
 
 function openRequest(machineId, renewalLicenceId) {
+  $('#request-details').open = true;
   // The identifier alone cannot be requested for since v3: the request code carries the key.
   // The profile view still says which computer was meant; the code has to come from it.
   const renewal = renewalLicenceId != null;

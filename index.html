@@ -28,13 +28,14 @@
     </script>
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
     />
     <link rel="stylesheet" href="assets/zs-theme.css" />
     <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/workflow.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
@@ -73,9 +74,9 @@
                 aria-hidden="true"
                 focusable="false"
               >
-                <circle cx="12" cy="12" r="9.25" />
-                <circle cx="12" cy="9" r="3" />
-                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0" />
+                <circle cx="12" cy="12" r="9.25"></circle>
+                <circle cx="12" cy="9" r="3"></circle>
+                <path d="M5.7 18.7a6.5 6.5 0 0 1 12.6 0"></path>
               </svg>
               <span class="nav-user-label">Нэвтрэх</span>
             </a>
@@ -92,7 +93,7 @@
               stroke-width="2"
               aria-hidden="true"
             >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
             </svg>
           </button>
           <button
@@ -112,7 +113,7 @@
               stroke-width="2"
               aria-hidden="true"
             >
-              <path d="M3 6h18M3 12h18M3 18h18" />
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
             </svg>
           </button>
         </div>
@@ -120,96 +121,25 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero">
+      <section class="hero launch-hero">
         <div class="wrap hero-grid">
           <div>
             <div class="badges">
-              <span class="badge sun" data-product-release>Туршилтын хувилбар</span
+              <span class="badge sun" data-product-release="">Туршилтын хувилбар</span
               ><span class="badge">Civil 3D 2026 · 2027</span>
             </div>
             <h1>Трассаас габаритын профиль хүртэл</h1>
             <p class="lede">
-              110 кВ-ын агаарын шугамын тулгуур тараалт, механик тооцоо, дагуу зүслэгийг Civil 3D дотроо,
-              монгол хэлээр.
+              Тулгуурын байрлуулалт, механик тооцоо, габаритын профилийг Civil 3D дотроо. Нэг трассын ажлын
+              дарааллыг доорх үзүүлэнгээс үзээрэй.
             </p>
-            <ul class="hero-points">
-              <li>Трасс дагуу тулгуур автоматаар байрлуулах</li>
-              <li>Таталт, унжилтын тооцоог тайлантай харах</li>
-              <li>Габаритын профилийг зураг дээр гаргах</li>
-            </ul>
+
             <div class="row">
               <a class="btn btn-sun" href="download.html">Татаж авах</a
               ><a class="btn btn-ghost" href="#demo">Ажиллагааг үзэх <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="training.html">Сургалтын төсөл ↗</a>
             </div>
             <p class="hero-fine">30 хоногийн туршилтын лиценз хүсэлтээр · TPM 2.0 шаардлагатай</p>
-          </div>
-          <div class="hero-preview">
-            <div class="preview-label">
-              <span class="live-dot" aria-hidden="true"></span>110 кВ агаарын шугам
-            </div>
-            <div class="hero-3d">
-              <svg
-                class="hero-art"
-                viewBox="0 0 520 300"
-                role="img"
-                aria-label="Дагуу зүслэг дээр тараагдсан тулгуур ба унжсан дамжуулагч"
-              >
-                <defs>
-                  <g id="tw" stroke="#ffca5c" stroke-width="2" fill="none" stroke-linecap="round">
-                    <path d="M-11 0 L-3.5 -96 M11 0 L3.5 -96" />
-                    <path d="M-8.4 -34 L8.4 -34 M-6.5 -62 L6.5 -62" />
-                    <path d="M-22 -66 L22 -66 M-16 -80 L16 -80" />
-                    <path d="M0 -96 L0 -106" />
-                    <path d="M-9.6 -20 L7.2 -48 M9.6 -20 L-7.2 -48" stroke-width="1.1" opacity=".65" />
-                  </g>
-                </defs>
-
-                <!-- газрын гадарга -->
-                <path
-                  d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232 L520 300 L0 300 Z"
-                  fill="rgba(255,255,255,.05)"
-                  stroke="none"
-                />
-                <path
-                  d="M0 258 L58 236 L120 222 L182 216 L248 238 L312 251 L382 240 L450 226 L520 232"
-                  fill="none"
-                  stroke="#7e9bb8"
-                  stroke-width="2"
-                />
-
-                <!-- аянга зайлуулагч -->
-                <path
-                  d="M58 130 Q120 160 182 110 M182 110 Q248 176 312 145 M312 145 Q382 180 450 120"
-                  fill="none"
-                  stroke="#8fa9c2"
-                  stroke-width="1.4"
-                  opacity=".8"
-                />
-
-                <!-- дамжуулагч, унжилттай -->
-                <path
-                  d="M58 170 Q120 214 182 150 M182 150 Q248 220 312 185 M312 185 Q382 224 450 160"
-                  fill="none"
-                  stroke="#f0a500"
-                  stroke-width="2.4"
-                />
-
-                <use href="#tw" x="58" y="236" />
-                <use href="#tw" x="182" y="216" />
-                <use href="#tw" x="312" y="251" />
-                <use href="#tw" x="450" y="226" />
-
-                <!-- габаритын хэмжээ -->
-                <path d="M248 213 L248 238" stroke="#4ec98a" stroke-width="1.4" stroke-dasharray="4 3" />
-                <path d="M243 213 L253 213 M243 238 L253 238" stroke="#4ec98a" stroke-width="1.4" />
-                <text x="258" y="230" fill="#4ec98a" font-size="12" font-family="Segoe UI, sans-serif">
-                  габарит
-                </text>
-              </svg>
-            </div>
-            <div class="preview-caption">
-              <span>Тулгуур · дамжуулагч · газрын шугам</span><span>Тайлбар дүрслэл</span>
-            </div>
           </div>
         </div>
       </section>
@@ -219,105 +149,228 @@
           ><span>7 хоног тутмын онлайн шалгалт</span>
         </div>
       </div>
-      <section id="demo">
+      <section id="demo" class="workflow-section">
         <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">Ажлын дараалал</div>
-            <h2>Трасс сонгоод үр дүнгээ шалгана</h2>
-            <p>Алхмуудыг дарж зураг төсөл боловсруулах дарааллыг үзээрэй.</p>
+          <div class="section-heading-row">
+            <div class="section-head">
+              <div class="eyebrow">Нэг трасс · Гурван үе шат</div>
+              <h2>Ажлын дарааллыг өөрөө үзээрэй</h2>
+              <p>Алхмаа сонгоод, тулгуур дээр дарж үүргийг нь танина.</p>
+            </div>
+            <span class="illustration-label">Тайлбарласан жишээ</span>
           </div>
-          <div class="demo-layout" data-demo data-step="3">
-            <div class="demo-stage">
-              <svg class="demo-profile" viewBox="0 0 800 340" role="img" aria-labelledby="demo-svg-title">
-                <title id="demo-svg-title">Трасс, тулгуур ба габаритын профилийн тайлбарласан жишээ</title>
-                <defs>
-                  <pattern id="demo-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".1" />
-                  </pattern>
-                </defs>
-                <rect x="0" y="0" width="800" height="340" fill="url(#demo-grid)" />
-                <path
-                  d="M25 275L100 245L240 205L400 265L560 230L700 245L775 225V340H25Z"
-                  fill="currentColor"
-                  fill-opacity=".04"
-                />
-                <path
-                  d="M25 275L100 245L240 205L400 265L560 230L700 245L775 225"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  opacity=".6"
-                />
-                <g class="demo-route">
-                  <path
-                    d="M100 245L240 205L400 265L560 230L700 245"
-                    fill="none"
-                    stroke="var(--sun)"
-                    stroke-width="3"
-                    stroke-dasharray="6 7"
-                  />
-                  <circle cx="100" cy="245" r="6" fill="var(--sun)" />
-                  <circle cx="700" cy="245" r="6" fill="var(--sun)" />
-                </g>
-                <g class="demo-towers" stroke="var(--sun)" stroke-width="2" fill="none">
-                  <path
-                    d="M90 245L98 100H102L110 245M75 135H125M80 165H120M94 180L106 225M106 180L94 225M230 205L238 60H242L250 205M215 95H265M220 125H260M234 140L246 185M246 140L234 185M390 265L398 120H402L410 265M375 155H425M380 185H420M394 200L406 245M406 200L394 245M550 230L558 85H562L570 230M535 120H585M540 150H580M554 165L566 210M566 165L554 210M690 245L698 100H702L710 245M675 135H725M680 165H720M694 180L706 225M706 180L694 225"
-                  />
-                </g>
-                <g class="demo-wires">
-                  <path
-                    d="M100 165Q170 210 240 125Q320 225 400 185Q480 220 560 150Q630 210 700 165"
-                    fill="none"
-                    stroke="var(--sun)"
-                    stroke-width="3"
-                  />
-                  <path
-                    d="M320 195V235M313 195H327M313 235H327"
-                    fill="none"
-                    stroke="var(--good)"
-                    stroke-width="2"
-                    stroke-dasharray="4 3"
-                  />
-                  <text x="335" y="223" fill="var(--good)" font-size="14">Габаритын шалгалт</text>
-                </g>
-                <text x="28" y="322" fill="currentColor" font-size="13" opacity=".65">Газрын шугам</text>
-                <text x="620" y="322" fill="currentColor" font-size="13" opacity=".65">Дагуу зүслэг</text>
-              </svg>
-              <p class="demo-disclaimer">
-                Тайлбарласан жишээ. Програмын дэлгэцийн зураг, бодит тооцооны үр дүн биш.
-              </p>
-            </div>
-            <div class="demo-controls" role="group" aria-label="Танилцуулгын алхам">
-              <button type="button" data-demo-step="1" aria-pressed="false">
-                <span class="step-number">01</span
-                ><span
-                  ><strong>Трассаа сонгох</strong
-                  ><span>Эхлэл, төгсгөл болон газрын зүслэгээ тодорхойлно.</span></span
-                ></button
-              ><button type="button" data-demo-step="2" aria-pressed="false">
-                <span class="step-number">02</span
-                ><span
-                  ><strong>Тулгуур тараах</strong
-                  ><span>Трасс дагуу анкер ба завсрын тулгуур байрлуулна.</span></span
-                ></button
-              ><button type="button" data-demo-step="3" aria-pressed="true">
-                <span class="step-number">03</span
-                ><span
-                  ><strong>Профиль шалгах</strong
-                  ><span>Унжилт, габаритын профилийг харж, инженер үр дүнг шалгана.</span></span
+          <div class="workflow" data-workflow="" data-stage="1">
+            <div class="workflow-toolbar">
+              <div class="workflow-tabs" role="group" aria-label="Ажлын дарааллын алхам">
+                <button
+                  type="button"
+                  data-workflow-step="1"
+                  aria-pressed="true"
+                  aria-controls="workflow-view"
+                  disabled=""
                 >
+                  <span>01</span> Трасс
+                </button>
+                <button
+                  type="button"
+                  data-workflow-step="2"
+                  aria-pressed="false"
+                  aria-controls="workflow-view"
+                  disabled=""
+                >
+                  <span>02</span> Тулгуур
+                </button>
+                <button
+                  type="button"
+                  data-workflow-step="3"
+                  aria-pressed="false"
+                  aria-controls="workflow-view"
+                  disabled=""
+                >
+                  <span>03</span> Профиль
+                </button>
+              </div>
+              <button class="workflow-reset" type="button" data-workflow-reset="" disabled="">
+                Эхнээс ↺
               </button>
-              <p class="sr-only" data-demo-status role="status" aria-live="polite">Профиль шалгах</p>
             </div>
+            <div class="workflow-body" id="workflow-view">
+              <div class="workflow-canvas">
+                <div class="workflow-canvas-head">
+                  <span>Сургалтын трасс</span><span>600 м · 0+000 — 0+600</span>
+                </div>
+                <div class="workflow-plot">
+                  <svg
+                    class="workflow-drawing"
+                    viewBox="0 0 1000 360"
+                    role="img"
+                    aria-labelledby="workflow-svg-title workflow-svg-desc"
+                  >
+                    <title id="workflow-svg-title">Трасс, тулгуур, профилийн тайлбарласан жишээ</title>
+                    <desc id="workflow-svg-desc" data-workflow-description="">
+                      600 м трасс ба зохиомол газрын зүслэг. Бодит тооцооны үр дүн биш.
+                    </desc>
+                    <defs>
+                      <pattern id="workflow-grid" width="50" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M50 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".09"></path>
+                      </pattern>
+                      <g
+                        id="workflow-tower"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M-12 0L-4-100H4L12 0M-24-75H24M-17-89H17M-9-25H9M-7-52H7M-9-25L7-52M9-25L-7-52M-7-52L5-75M7-52L-5-75"
+                          stroke-width="2"
+                        ></path>
+                      </g>
+                    </defs>
+                    <rect x="0" y="0" width="1000" height="360" fill="url(#workflow-grid)"></rect>
+                    <path
+                      class="workflow-ground-fill"
+                      d="M100 250L233.33 240L366.67 220L500 235L633.33 250L766.67 230L900 245V300H100Z"
+                    ></path>
+                    <path
+                      class="workflow-ground"
+                      d="M100 250L233.33 240L366.67 220L500 235L633.33 250L766.67 230L900 245"
+                    ></path>
+                    <g class="workflow-route">
+                      <path d="M100 300H900"></path>
+                      <circle cx="100" cy="300" r="5"></circle>
+                      <circle cx="900" cy="300" r="5"></circle>
+                    </g>
+                    <g class="workflow-poles">
+                      <use href="#workflow-tower" x="100" y="250"></use>
+                      <use href="#workflow-tower" x="366.67" y="220"></use>
+                      <use href="#workflow-tower" x="633.33" y="250"></use>
+                      <use href="#workflow-tower" x="900" y="245"></use>
+                    </g>
+                    <g class="workflow-cables">
+                      <path d="M100 175Q233.33 230 366.67 145Q500 230 633.33 175Q766.67 230 900 170"></path>
+                      <path
+                        class="workflow-earthwire"
+                        d="M100 150Q233.33 190 366.67 120Q500 190 633.33 150Q766.67 190 900 145"
+                      ></path>
+                      <path class="workflow-clearance" d="M500 195V235M491 195H509M491 235H509"></path>
+                    </g>
+                    <g class="workflow-axis" fill="currentColor" text-anchor="middle">
+                      <text x="100" y="328">0+000</text>
+                      <text x="366.67" y="328">0+200</text>
+                      <text x="633.33" y="328">0+400</text>
+                      <text x="900" y="328">0+600</text>
+                    </g>
+                  </svg>
+                  <div class="workflow-hotspots" role="group" aria-label="Тулгуурын тайлбар">
+                    <button
+                      type="button"
+                      data-tower="0"
+                      style="--x: 10%; --y: 38%"
+                      aria-pressed="false"
+                      aria-controls="tower-info"
+                      aria-label="A1 эхлэлийн анкерын тайлбар"
+                      hidden=""
+                      disabled=""
+                    >
+                      A1
+                    </button>
+                    <button
+                      type="button"
+                      data-tower="1"
+                      style="--x: 36.667%; --y: 30%"
+                      aria-pressed="false"
+                      aria-controls="tower-info"
+                      aria-label="T2 завсрын тулгуурын тайлбар"
+                      hidden=""
+                      disabled=""
+                    >
+                      T2
+                    </button>
+                    <button
+                      type="button"
+                      data-tower="2"
+                      style="--x: 63.333%; --y: 38%"
+                      aria-pressed="false"
+                      aria-controls="tower-info"
+                      aria-label="T3 завсрын тулгуурын тайлбар"
+                      hidden=""
+                      disabled=""
+                    >
+                      T3
+                    </button>
+                    <button
+                      type="button"
+                      data-tower="3"
+                      style="--x: 90%; --y: 37%"
+                      aria-pressed="false"
+                      aria-controls="tower-info"
+                      aria-label="A4 төгсгөлийн анкерын тайлбар"
+                      hidden=""
+                      disabled=""
+                    >
+                      A4
+                    </button>
+                  </div>
+                </div>
+                <div class="workflow-legend">
+                  <span><i class="legend-ground"></i>Газрын зүслэг</span
+                  ><span><i class="legend-line"></i>Трасс / тулгуур / утас</span
+                  ><span>Тооцооны бус дүрслэл</span>
+                </div>
+                <div class="tower-info" id="tower-info" data-tower-info="" hidden="" aria-live="polite">
+                  <strong data-tower-title=""></strong><span data-tower-station=""></span>
+                  <p data-tower-detail=""></p>
+                </div>
+                <p class="workflow-hint" data-workflow-hint="">
+                  Энэ жишээнд 600 м урт шулуун трасс, зохиомол газрын зүслэг ашиглав.
+                </p>
+              </div>
+              <aside class="workflow-inspector" aria-labelledby="workflow-step-title">
+                <div class="workflow-inspector-top">
+                  <span>Ажлын алхам</span><span data-workflow-count="">01 / 03</span>
+                </div>
+                <h3 id="workflow-step-title" data-workflow-title="">Трасс ба газрын зүслэг</h3>
+                <dl class="workflow-io">
+                  <div>
+                    <dt>Оролт</dt>
+                    <dd data-workflow-input="">Трассын polyline, газрын дагуу зүслэг.</dd>
+                  </div>
+                  <div>
+                    <dt>Команд</dt>
+                    <dd><code data-workflow-command="">ZLWCALC → ZLWPLACE</code></dd>
+                  </div>
+                  <div>
+                    <dt>Гаралт</dt>
+                    <dd data-workflow-output="">
+                      Тооцооны оролтоо бэлтгээд, ажиллах трасс ба эхлэл / төгсгөлийг сонгоно.
+                    </dd>
+                  </div>
+                </dl>
+                <button class="btn btn-sun" type="button" data-workflow-next="" disabled="">
+                  Дараагийн алхам →</button
+                ><a class="text-link" href="training.html">Энэ трассаар дадлага хийх ↗</a>
+              </aside>
+            </div>
+            <p class="workflow-note">
+              Тайлбарласан жишээ. Програмын дэлгэцийн зураг, бодит тооцооны үр дүн биш. Тулгуурын байрлал,
+              утасны муруйг ажиллагаа тайлбарлах зорилгоор зурсан.
+            </p>
+            <p class="sr-only" data-workflow-status="" role="status" aria-live="polite"></p>
+            <noscript
+              ><p class="workflow-note">
+                Алхам сонгоход JavaScript шаардлагатай. <a href="training.html">Сургалтын зааврыг унших →</a>
+              </p></noscript
+            >
           </div>
         </div>
       </section>
-      <section class="warm" id="features">
+      <section class="warm features-io" id="features">
         <div class="wrap">
           <div class="section-head">
             <div class="eyebrow">Боломжууд</div>
-            <h2>Зураг төслийн зургаан ажил нэг орчинд</h2>
-            <p>Тулгуур байрлуулах, засварлах, тооцоогоо шалгах ажлаа Civil 3D дотроос гүйцэтгэнэ.</p>
+            <h2>Мэдээллээс ажлын үр дүн хүртэл</h2>
+            <p>Ажил бүрийн оролт, ашиглах команд, гарах үр дүнг нэг дор.</p>
           </div>
           <div class="grid">
             <article class="card">
@@ -331,7 +384,7 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M3 19h18M6 19l3-14h6l3 14M7 14h10M8 10h8M5 7h14" />
+                  <path d="M3 19h18M6 19l3-14h6l3 14M7 14h10M8 10h8M5 7h14"></path>
                 </svg>
               </div>
               <h3>Тулгуурын автомат тараалт</h3>
@@ -339,6 +392,20 @@
                 Трассын эргэлт дээр анкер, хооронд нь завсрын тулгуур байрлуулна. Эхлэл, төгсгөлийг сонгож
                 хэсэгчлэн ажиллана.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Тооцооны оролт, трасс, газрын зүслэг, тулгуурын марк.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWPLACE</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Зөвшөөрсөн байрлуулалтын тулгуурууд ба профиль.</dd>
+                </div>
+              </dl>
             </article>
             <article class="card">
               <div class="ico">
@@ -351,8 +418,8 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <rect x="5" y="3" width="14" height="18" rx="2" />
-                  <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2" />
+                  <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                  <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"></path>
                 </svg>
               </div>
               <h3>Механик тооцоо</h3>
@@ -360,6 +427,20 @@
                 Тооцооны горим тус бүрийн таталт, унжилт, коэффициентийг тайлбартай харна. Анкерын хэсэг
                 бүрийг өөрийн эквивалент алслалтаар бодно.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Дамжуулагч, алслалт, уур амьсгалын бүс ба температур.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWCALC → ZLWREPORT</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Горим бүрийн таталт, унжилт; Excel ба Word тайлан.</dd>
+                </div>
+              </dl>
             </article>
             <article class="card">
               <div class="ico">
@@ -372,7 +453,7 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M3 17l5-3 5 4 8-7M3 5c5 9 12 9 18 0M12 12v5m-2-5h4m-4 5h4" />
+                  <path d="M3 17l5-3 5 4 8-7M3 5c5 9 12 9 18 0M12 12v5m-2-5h4m-4 5h4"></path>
                 </svg>
               </div>
               <h3>Габаритын профилийн засвар</h3>
@@ -380,6 +461,20 @@
                 Газартай ойртсон алслалтад тулгуур шилжүүлэх эсвэл нэмэх хувилбарыг тооцно. Үр дүнг инженер
                 шалгаж баталгаажуулна.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Зураг дээрх байрлуулалт, өөрчлөх завсрын тулгуур.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWMOVE → ZLWCHECK</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Шинэ байрлалын профиль, шалгалтаар илэрсэн зөрчил.</dd>
+                </div>
+              </dl>
             </article>
             <article class="card">
               <div class="ico">
@@ -392,7 +487,7 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15" />
+                  <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"></path>
                 </svg>
               </div>
               <h3>Геодезийн зүслэг ашиглах</h3>
@@ -400,6 +495,20 @@
                 Задарсан шугамаар зурсан дагуу зүслэгийн тор, масштаб, газрын шугамыг танина. Танигдсан зүслэг
                 дээр профилийг зурна.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Civil 3D Surface эсвэл танигдах дагуу зүслэг.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWPROFILEDIAG</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Газрын зүслэгийн танилт ба оношилгооны тайлбар.</dd>
+                </div>
+              </dl>
             </article>
             <article class="card">
               <div class="ico">
@@ -412,7 +521,7 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M4 5h16v14H4zM4 10h16M10 5v14M15 14h2M15 16h2" />
+                  <path d="M4 5h16v14H4zM4 10h16M10 5v14M15 14h2M15 16h2"></path>
                 </svg>
               </div>
               <h3>Тулгуурын каталог</h3>
@@ -420,6 +529,20 @@
                 212 маркийн каталогоос тулгуур сонгоно. Өндөрлөгтэй анкер, портал зэрэг маркийг нэг тулгуур
                 дээр тусад нь солино.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Байрлуулсан тулгуур, солих марк.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWREPLACE</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Сонгосон маркаар шинэчилсэн тулгуур ба профиль.</dd>
+                </div>
+              </dl>
             </article>
             <article class="card">
               <div class="ico">
@@ -432,13 +555,27 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zm2-5v9M17 5h3m-3 4h2" />
+                  <path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zm2-5v9M17 5h3m-3 4h2"></path>
                 </svg>
               </div>
               <h3>Монголын уур амьсгал</h3>
               <p>
                 380 байршлын тооцооны температуртай. Байршлаа сонгоод өгөгдлийг шалгаж, тооцоондоо ашиглана.
               </p>
+              <dl class="feature-io">
+                <div>
+                  <dt>Оролт</dt>
+                  <dd>Байршил, сонгосон уур амьсгалын нөхцөл.</dd>
+                </div>
+                <div>
+                  <dt>Үйлдэл</dt>
+                  <dd><code>ZLWCALC</code></dd>
+                </div>
+                <div>
+                  <dt>Гаралт</dt>
+                  <dd>Сонгосон нөхцөлийг ашигласан механик тооцоо.</dd>
+                </div>
+              </dl>
             </article>
           </div>
           <p class="scope-note">
@@ -446,6 +583,37 @@
             стандартын автомат шалгалт хараахан бэлэн болоогүй.
             <a href="guide.html#limits">Хязгаарлалтыг унших</a>.
           </p>
+        </div>
+      </section>
+      <section class="training-teaser">
+        <div class="wrap training-teaser-grid">
+          <div>
+            <div class="eyebrow">Таны анхны сургалтын трасс</div>
+            <h2>Нээгээд, байрлуулаад,<br />үр дүнгээ шалгаарай.</h2>
+            <p>
+              600 м зохиомол трасс, газрын зүслэг, алхамчилсан заавар. Өөрийн Civil 3D орчинд ажлын дарааллыг
+              туршиж сурна.
+            </p>
+            <div class="row">
+              <a class="btn btn-sun" href="training.html">Сургалтыг эхлүүлэх →</a
+              ><a class="btn btn-line" href="assets/training/LWW-OUT-001_training-kit_v01.zip" download=""
+                >Багц татах · ZIP</a
+              >
+            </div>
+          </div>
+          <div class="training-file-list">
+            <span class="training-file-kicker">БАГЦАД</span>
+            <div>
+              <b>01</b><span>Трасс ба газрын зүслэг<small>DXF · Civil 3D-д нээх</small></span>
+            </div>
+            <div>
+              <b>02</b><span>Сургалтын хэмжилтийн цэгүүд<small>CSV · 31 цэг</small></span>
+            </div>
+            <div>
+              <b>03</b
+              ><span>Заавар ба үр дүнгээ тулгах хуудас<small>HTML · интернэтгүй уншиж болно</small></span>
+            </div>
+          </div>
         </div>
       </section>
       <section>
@@ -672,15 +840,16 @@
           <a href="mailto:zenithsolar.contact@gmail.com">Холбоо барих</a>
         </nav>
         <div class="foot-bottom">
-          <span data-product-release>Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
+          <span data-product-release="">Туршилтын хувилбар</span> · Zenith LineWorks · Бүх эрх хуулиар
           хамгаалагдсан
         </div>
       </div>
     </footer>
 
-    <script src="assets/zs-theme.js" defer></script>
-    <script src="assets/nav-session.js" defer></script>
+    <script src="assets/zs-theme.js" defer=""></script>
+    <script src="assets/nav-session.js" defer=""></script>
     <script type="module" src="assets/site.js"></script>
-    <script src="assets/hero-3d.js" defer></script>
+
+    <script type="module" src="assets/workflow.js"></script>
   </body>
 </html>
