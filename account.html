@@ -410,6 +410,25 @@
                 <tbody id="requests"></tbody>
               </table>
             </div>
+            <details id="request-older" class="account-history" hidden="">
+              <summary id="request-older-summary">Өмнөх хүсэлтүүд</summary>
+              <div class="account-history-body">
+                <div class="table-scroll mobile-records">
+                  <table role="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Огноо</th>
+                        <th scope="col">Төрөл</th>
+                        <th scope="col">Компьютер</th>
+                        <th scope="col">Төлөв</th>
+                        <th scope="col">Хариу</th>
+                      </tr>
+                    </thead>
+                    <tbody id="requests-older"></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
             <p id="requests-msg" class="msg" role="status"></p>
           </section>
 
@@ -484,7 +503,7 @@
                     Дээрх хоёр төрлөөс сонгоод нэрээ оруулна уу.
                   </p>
                   <div class="row">
-                    <button class="btn btn-line" type="submit">Хадгалах</button>
+                    <button class="btn btn-sun" type="submit">Хадгалах</button>
                   </div>
                 </form>
               </div>
@@ -510,8 +529,9 @@
           </details>
         </div>
 
-        <section class="panel privacy-note" aria-labelledby="privacy-title">
-          <h2 id="privacy-title">Таны мэдээлэл</h2>
+        <details id="privacy-details" class="portal-privacy privacy-note" open="">
+          <summary id="privacy-title">Таны мэдээллийг хэрхэн ашиглах вэ?</summary>
+          <div class="portal-privacy-body">
           <ul>
             <li>
               Нэр, харьяалал (компани эсвэл оюутан), байгууллага эсвэл сургууль, имэйл, компьютерийн дугаар,
@@ -540,7 +560,8 @@
               илгээнэ үү.
             </li>
           </ul>
-        </section>
+          </div>
+        </details>
       </div>
     </main>
 

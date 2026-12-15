@@ -12,16 +12,18 @@
 .portal .account-tools-grid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 24px; margin-block: 24px; align-items: start; }
 .portal .account-tools-grid > .panel, .account-license-panel .profile-license { margin: 0; height: 100%; }
 .account-license-panel { min-width: 0; }
-.account-installer .eyebrow { display: block; margin-bottom: 12px; }
+.account-installer .eyebrow { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; margin-bottom: 12px; }
 .account-learning { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .account-learning h4 { margin: 0; font-size: 1rem; }
 .account-learning p { font-size: .85rem; color: var(--ink-soft); }
-.account-learning a { display: block; padding-block: 8px; font-size: .85rem; }
+.account-learning a { display: flex; align-items: center; box-sizing: border-box; min-height: 44px; padding-block: 8px; font-size: .85rem; }
 .account-profile-details { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; }
 .account-profile-details > summary { padding: 22px 26px; cursor: pointer; color: var(--ink); font-weight: 600; }
 .account-profile-details > summary span { display: block; margin-top: 5px; font-size: .8rem; color: var(--ink-soft); font-weight: 400; }
 .portal .account-profile-details > .panel { border: 0; margin: 0; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; }
 .account-profile-details[open] > summary { border-bottom: 0; }
+#request-details.account-request-details { margin-top: 28px; margin-bottom: 24px; }
+#profile-details.profile-at-start { margin-top: 0; margin-bottom: 24px; }
 .account-workspace .account-jumps { padding-block: 12px; }
 @media(max-width:900px) { .dashboard-summary { grid-template-columns: minmax(0,1fr); gap: 24px; } .portal .account-tools-grid { grid-template-columns: minmax(0,1fr); } }
 @media(max-width:540px) { .dashboard-summary { padding: 22px; } .dashboard-summary dl > div { grid-template-columns: 1fr; gap: 4px; } .account-profile-details > summary { padding: 18px; } }

@@ -42,7 +42,7 @@ test('account progress destinations are real elements and mobile tables retain l
   for (const target of ['profile-panel', 'request-form', 'request-history', 'profile-primary', 'installer-section']) {
     assert.ok(identifiers.includes(target), target);
   }
-  assert.equal((account.match(/mobile-records/g) || []).length, 2);
+  assert.equal((account.match(/mobile-records/g) || []).length, 3);
   assert.match(account, /scope="col">Үйлдэл/);
 });
 

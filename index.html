@@ -298,9 +298,10 @@
                   <span>Сургалтын трасс</span><span>600 м · 0+000 — 0+600</span>
                 </div>
                 <div class="workflow-plot">
+                  <div class="workflow-plot-viewport">
                   <svg
                     class="workflow-drawing"
-                    viewBox="0 0 1000 360"
+                    viewBox="0 80 1000 260"
                     role="img"
                     aria-labelledby="workflow-svg-title workflow-svg-desc"
                   >
@@ -325,7 +326,7 @@
                         ></path>
                       </g>
                     </defs>
-                    <rect x="0" y="0" width="1000" height="360" fill="url(#workflow-grid)"></rect>
+                    <rect x="0" y="-720" width="1000" height="1880" fill="url(#workflow-grid)"></rect>
                     <path
                       class="workflow-ground-fill"
                       d="M100 250L233.33 240L366.67 220L500 235L633.33 250L766.67 230L900 245V300H100Z"
@@ -364,7 +365,7 @@
                     <button
                       type="button"
                       data-tower="0"
-                      style="--x: 10%; --y: 38%"
+                      style="--x: 10%; --y: 21.85%"
                       aria-pressed="false"
                       aria-controls="tower-info"
                       aria-label="A1 эхлэлийн анкерын тайлбар"
@@ -376,7 +377,7 @@
                     <button
                       type="button"
                       data-tower="1"
-                      style="--x: 36.667%; --y: 30%"
+                      style="--x: 36.667%; --y: 10.77%"
                       aria-pressed="false"
                       aria-controls="tower-info"
                       aria-label="T2 завсрын тулгуурын тайлбар"
@@ -388,7 +389,7 @@
                     <button
                       type="button"
                       data-tower="2"
-                      style="--x: 63.333%; --y: 38%"
+                      style="--x: 63.333%; --y: 21.85%"
                       aria-pressed="false"
                       aria-controls="tower-info"
                       aria-label="T3 завсрын тулгуурын тайлбар"
@@ -400,7 +401,7 @@
                     <button
                       type="button"
                       data-tower="3"
-                      style="--x: 90%; --y: 37%"
+                      style="--x: 90%; --y: 20.46%"
                       aria-pressed="false"
                       aria-controls="tower-info"
                       aria-label="A4 төгсгөлийн анкерын тайлбар"
@@ -409,6 +410,7 @@
                     >
                       A4
                     </button>
+                  </div>
                   </div>
                 </div>
                 <div class="workflow-legend">
@@ -447,7 +449,7 @@
                 </dl>
                 <button class="btn btn-sun" type="button" data-workflow-next="" disabled="">
                   Дараагийн алхам →</button
-                ><a class="text-link" href="training.html">Энэ трассаар дадлага хийх ↗</a>
+                ><a class="text-link tap-action" href="training.html">Энэ трассаар дадлага хийх ↗</a>
               </aside>
             </div>
             <p class="workflow-note">
@@ -630,7 +632,7 @@
               </div>
               <h3>Тулгуурын каталог</h3>
               <p>
-                212 маркийн каталогоос тулгуур сонгоно. Өндөрлөгтэй анкер, портал зэрэг маркийг нэг тулгуур
+                218 маркийн каталогоос тулгуур сонгоно. Өндөрлөгтэй анкер, портал зэрэг маркийг нэг тулгуур
                 дээр тусад нь солино.
               </p>
               <dl class="feature-io">
@@ -664,7 +666,7 @@
               </div>
               <h3>Монголын уур амьсгал</h3>
               <p>
-                380 байршлын тооцооны температуртай. Байршлаа сонгоод өгөгдлийг шалгаж, тооцоондоо ашиглана.
+                350 байршлын тооцооны температуртай. Байршлаа сонгоод өгөгдлийг шалгаж, тооцоондоо ашиглана.
               </p>
               <dl class="feature-io">
                 <div>
@@ -683,8 +685,8 @@
             </article>
           </div>
           <p class="scope-note">
-            <strong>Туршилтын хувилбарын хүрээ.</strong> Тулгуурын бат бөхийн шалгалт, Word / Excel тайлан,
-            стандартын автомат шалгалт хараахан бэлэн болоогүй.
+            <strong>Туршилтын хувилбарын хүрээ.</strong> Тулгуурын ачааллыг тооцно, даацтай нь харьцуулж
+            шалгахгүй. Хэлхүүрийн хазайлт, дамжуулагчийн савлалт, мөргөлдөлтийг шалгахгүй.
             <a href="guide.html#limits">Хязгаарлалтыг унших</a>.
           </p>
         </div>
@@ -758,7 +760,7 @@
               <div class="eyebrow">Түгээмэл команд</div>
               <h2>Эхлэхэд хэрэгтэй гурван команд</h2>
             </div>
-            <a class="text-link" href="guide.html#commands">Бүх командыг үзэх →</a>
+            <a class="text-link tap-action" href="guide.html#commands">Бүх командыг үзэх →</a>
           </div>
           <div class="grid">
             <article
@@ -821,45 +823,7 @@
           </div>
         </div>
       </section>
-      <section id="requirements">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">Ажиллах орчин</div>
-            <h2>Татахаасаа өмнө шалгаарай</h2>
-          </div>
-          <dl class="spec-grid">
-            <div>
-              <dt>Civil 3D</dt>
-              <dd>2026 эсвэл 2027</dd>
-            </div>
-            <div>
-              <dt>Windows</dt>
-              <dd>10 эсвэл 11 · 64-bit</dd>
-            </div>
-            <div>
-              <dt>Лицензийн хамгаалалт</dt>
-              <dd>Ашиглах боломжтой TPM 2.0</dd>
-            </div>
-            <div>
-              <dt>Интернэт</dt>
-              <dd>Анхны идэвхжүүлэлт, дараа нь 7 хоног тутмын онлайн шалгалт</dd>
-            </div>
-            <div>
-              <dt>Суулгах эрх</dt>
-              <dd>Админ эрх шаардахгүй</dd>
-            </div>
-            <div>
-              <dt>Туршилтын лиценз</dt>
-              <dd>30 хоног · нэг компьютерт · хүсэлтээр</dd>
-            </div>
-          </dl>
-          <p class="scope-note">
-            Энгийн AutoCAD дээр ажиллахгүй. Онлайн шалгалт амжилттай болсны дараа 7 хоног офлайнаар ашиглах
-            боломжтой.
-          </p>
-        </div>
-      </section>
-      <section class="warm">
+      <section>
         <div class="wrap narrow">
           <div class="section-head">
             <div class="eyebrow">Тусламж</div>
@@ -923,7 +887,7 @@
             </div>
             <div class="row">
               <a class="btn btn-line" href="mailto:zenithsolar.contact@gmail.com">Имэйлээр холбогдох</a
-              ><a class="text-link" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
+              ><a class="text-link tap-action" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
             </div>
           </div>
         </div>

@@ -984,7 +984,7 @@ main:has(#mfa:not([hidden])) .portal-feedback {
   height: 30px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 .account-progress [data-status="complete"] {
   color: var(--good);
@@ -1119,5 +1119,371 @@ main:has(#mfa:not([hidden])) .portal-feedback {
   }
   .portal .mobile-records td .actions .btn {
     width: 100%;
+  }
+}
+
+/* ---- Удирдлага: батлах хэсэг ба хүснэгт → карт (Astra, 2026-12-15) ------------------------ */
+
+#console td .actions.request-approval {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+#console .request-approval .approval-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: .85rem;
+}
+
+#console .request-approval .approval-field > span {
+  line-height: 1.5;
+}
+
+#console .request-approval .approval-field > :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  flex: none;
+}
+
+#console .request-approval .approval-duration {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  font: inherit;
+}
+
+#console .request-approval .approval-help {
+  min-height: 3.4em;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+#console .request-approval .approval-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#console .request-approval .approval-buttons > .btn {
+  flex: 1 1 90px;
+  min-height: 44px;
+}
+
+/* Ерөнхий `th, td { overflow-wrap: anywhere }` нь баганыг шахаж үгийг дундуур нь хугалдаг байв. */
+#console .admin-table th,
+#console .admin-table td {
+  padding: 14px 12px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#console .admin-table {
+  table-layout: fixed;
+}
+
+/* Хэрэглэгчийн оруулсан урт бичвэр л шаардлагатай үед хугарна. */
+#console .admin-requests-table td:nth-child(2),
+#console .admin-requests-table td:nth-child(5),
+#console .admin-users-table td:nth-child(1),
+#console .admin-users-table td:nth-child(2),
+#console .admin-users-table td:nth-child(4),
+#console .admin-licences-table td:nth-child(2),
+#console .admin-licences-table td:nth-child(7),
+#console .admin-audit-table td:nth-child(n + 2) {
+  overflow-wrap: anywhere;
+}
+
+#console .admin-table .status {
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#console .admin-table .record-date,
+#console .admin-table .record-from,
+#console .admin-table .id-group,
+#console .admin-table .record-period time,
+#console .admin-table .record-timestamp time {
+  white-space: nowrap;
+}
+
+#console .admin-table .record-value > p {
+  margin: 0 0 10px;
+}
+
+#console .admin-table .record-value > p:last-child {
+  margin-bottom: 0;
+}
+
+#console .admin-table col.col-date { width: 108px; }
+#console .admin-table col.col-machine { width: 136px; }
+#console .admin-table col.col-status { width: 152px; }
+#console .admin-requests-table col.col-user { width: 176px; }
+#console .admin-requests-table col.col-kind { width: 88px; }
+#console .admin-requests-table col.col-actions { width: 248px; }
+#console .admin-users-table col.col-email { width: 220px; }
+#console .admin-users-table col.col-name { width: 180px; }
+#console .admin-users-table col.col-kind { width: 100px; }
+#console .admin-users-table col.col-role { width: 156px; }
+#console .admin-licences-table col.col-licence { width: 168px; }
+#console .admin-licences-table col.col-edition { width: 116px; }
+#console .admin-licences-table col.col-period { width: 120px; }
+#console .admin-licences-table col.col-actions { width: 156px; }
+#console .admin-audit-table col.col-timestamp { width: 172px; }
+#console .admin-audit-table col.col-actor { width: 200px; }
+#console .admin-audit-table col.col-event { width: 140px; }
+#console .admin-audit-table col.col-object { width: 180px; }
+
+#console .admin-table td .actions {
+  min-width: 0;
+}
+
+/* 1080 px-ийн хүснэгт 1280-аас нарийн цонхонд багтахгүй: мөр бүр шошготой карт болно. */
+@media (max-width: 1279px) {
+  #console .admin-records {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #console .admin-records > table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+  }
+
+  #console .admin-records colgroup {
+    display: none;
+  }
+
+  #console .admin-records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #console .admin-records tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #console .admin-records tbody tr {
+    display: block;
+    min-width: 0;
+    padding: 6px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  #console .admin-records td {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 0;
+    font-size: .9rem;
+    white-space: normal;
+  }
+
+  #console .admin-records td::before {
+    content: attr(data-label);
+    color: var(--ink-soft);
+    font: 400 .8rem/1.7 var(--font);
+  }
+
+  #console .admin-records td > * {
+    min-width: 0;
+  }
+
+  #console .admin-records td:last-child {
+    border-bottom: 0;
+  }
+
+  /* Утгагүй нүд (тайлбаргүй хүсэлт, үйлдэлгүй мөр) картад хоосон шошго болж үлдэхгүй. */
+  #console .admin-records td:empty {
+    display: none;
+  }
+
+  #console .admin-records tbody tr:hover td {
+    background: transparent;
+  }
+
+  #console .admin-records .record-wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  #console .admin-records td[colspan] {
+    display: block;
+  }
+
+  #console .admin-records td[colspan]::before {
+    content: none;
+  }
+
+  #console .admin-records td .actions {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #console .admin-records td > select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #console .admin-records .record-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #console .admin-records td > .status {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1279px) {
+  #console td .actions.request-approval {
+    grid-template-columns: minmax(0, 2fr) minmax(140px, 1fr);
+  }
+
+  #console .request-approval .approval-help,
+  #console .request-approval .approval-buttons {
+    grid-column: 1 / -1;
+  }
+
+  #console .request-approval .approval-buttons > .btn {
+    flex: 0 1 auto;
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 640px) {
+  #console .admin-records tbody tr {
+    padding-inline: 12px;
+  }
+
+  #console .admin-records td {
+    grid-template-columns: 90px minmax(0, 1fr);
+    font-size: .84rem;
+  }
+
+  #console .admin-records .record-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Миний хуудас: нууцлалын тайлбар ба өмнөх хүсэлтүүд эвхэгдэнэ (Astra, 2026-12-15) ------ */
+
+.portal-privacy {
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.portal-privacy > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 16px 20px;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.portal-privacy-body {
+  padding: 0 20px 20px;
+  color: var(--ink-soft);
+}
+
+.portal-privacy-body > :first-child {
+  margin-top: 0;
+}
+
+.portal-privacy-body > :last-child {
+  margin-bottom: 0;
+}
+
+.account-history {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.account-history > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-history-body {
+  padding-top: 8px;
+}
+
+.portal-privacy > summary:focus-visible,
+.account-history > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Утсан дээр төлөвийн шошго баганын өргөнөөр сунадаг байв. */
+@media (max-width: 640px) {
+  .portal .mobile-records td .status {
+    justify-self: start;
+    align-self: start;
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+/* Миний хуудасны хүснэгт: огноо, төрөл, төлөв үгийн дундуур таслагдахгүй. */
+.portal .mobile-records .cell-nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (min-width: 701px) {
+  .portal .mobile-records td .status {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 }

@@ -159,8 +159,8 @@
             <li>
               <h3>Трасс ба өгөгдлөө сонгох</h3>
               <p>
-                <code>ZLWPLACE</code> командыг өгч трассын эхлэл, төгсгөлийг сонгоно. Байршил, дамжуулагч,
-                тулгуур болон тооцооны өгөгдлийг нягтална.
+                <code>ZLWCALC</code>-аар байршил, дамжуулагчаа сонгож тооцоогоо эхэлж хийнэ.
+                <code>ZLWPLACE</code>-аар трассын эхлэл, төгсгөлийг сонгож, тулгуурын маркаа нягтална.
               </p>
             </li>
             <li>
@@ -194,403 +194,428 @@
             />
             <p id="command-result" class="muted" role="status" aria-live="polite">19 команд</p>
           </div>
-          <div class="grid" id="command-list">
-            <article
-              class="command-card"
-              data-command="ZLWCALC Механик тооцоо Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна. ачаалал"
-            >
-              <div class="command-head">
-                <code>ZLWCALC</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWCALC"
-                  aria-label="ZLWCALC командыг хуулах"
+          <div class="command-groups" id="command-list">
+            <section class="command-group">
+              <h3>Тооцоо ба байрлуулалт</h3>
+              <div class="grid">
+                <article
+                  class="command-card"
+                  data-command="ZLWCALC Механик тооцоо Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна. ачаалал"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Механик тооцоо</h3>
-              <p>Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWPROFILEFRAME Дагуу зүслэгийн хүрээ заах Зураг нягт, дагуу зүслэгийн танилт эргэлзээтэй үед хайх хүрээг заана. «Автомат», «Гараар», «Устгах» сонголттой. таних танилт"
-            >
-              <div class="command-head">
-                <code>ZLWPROFILEFRAME</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWPROFILEFRAME"
-                  aria-label="ZLWPROFILEFRAME командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWCALC</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWCALC"
+                      aria-label="ZLWCALC командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Механик тооцоо</h4>
+                  <p>Байршил, дамжуулагч, хүчдэлийн ангийг сонгон таталт, унжилт ба тооцооны тайланг харна.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWPROFILEFRAME Дагуу зүслэгийн хүрээ заах Зураг нягт, дагуу зүслэгийн танилт эргэлзээтэй үед хайх хүрээг заана. «Автомат», «Гараар», «Устгах» сонголттой. таних танилт"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Дагуу зүслэгийн хүрээ заах</h3>
-              <p>
-                Зураг нягт, дагуу зүслэгийн танилт эргэлзээтэй үед хайх хүрээг заана. «Автомат», «Гараар»,
-                «Устгах» сонголттой.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWPLACE Тулгуур тараах Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна. байрлуулах"
-            >
-              <div class="command-head">
-                <code>ZLWPLACE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWPLACE"
-                  aria-label="ZLWPLACE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWPROFILEFRAME</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWPROFILEFRAME"
+                      aria-label="ZLWPROFILEFRAME командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Дагуу зүслэгийн хүрээ заах</h4>
+                  <p>
+                    Зураг нягт, дагуу зүслэгийн танилт эргэлзээтэй үед хайх хүрээг заана. «Автомат», «Гараар»,
+                    «Устгах» сонголттой.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWPLACE Тулгуур тараах Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна. байрлуулах"
                 >
-                  Хуулах
-                </button>
+                  <div class="command-head">
+                    <code>ZLWPLACE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWPLACE"
+                      aria-label="ZLWPLACE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуур тараах</h4>
+                  <p>Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
               </div>
-              <h3>Тулгуур тараах</h3>
-              <p>Трасс, эхлэл ба төгсгөлийг сонгож, тулгуур болон габаритын профилийг зурна.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWADD Тулгуур нэмэх Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ."
-            >
-              <div class="command-head">
-                <code>ZLWADD</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWADD"
-                  aria-label="ZLWADD командыг хуулах"
+            </section>
+            <section class="command-group">
+              <h3>Тулгуурын засвар</h3>
+              <div class="grid">
+                <article
+                  class="command-card"
+                  data-command="ZLWADD Тулгуур нэмэх Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ."
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Тулгуур нэмэх</h3>
-              <p>Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWDEL Тулгуур хасах Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй. устгах"
-            >
-              <div class="command-head">
-                <code>ZLWDEL</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWDEL"
-                  aria-label="ZLWDEL командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWADD</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWADD"
+                      aria-label="ZLWADD командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуур нэмэх</h4>
+                  <p>Сонгосон дамжуулагчийн алслалтын голд завсрын тулгуур нэмнэ.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWDEL Тулгуур хасах Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй. устгах"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Тулгуур хасах</h3>
-              <p>Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWMOVE Тулгуур шилжүүлэх Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ. ZLWDRAG зөөх чирэх"
-            >
-              <div class="command-head">
-                <code>ZLWMOVE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWMOVE"
-                  aria-label="ZLWMOVE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWDEL</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWDEL"
+                      aria-label="ZLWDEL командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуур хасах</h4>
+                  <p>Завсрын тулгуурыг хасна. Трассын эргэлтийн анкер тулгуурыг хасахгүй.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWMOVE Тулгуур шилжүүлэх Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ. ZLWDRAG зөөх чирэх"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Тулгуур шилжүүлэх</h3>
-              <p>Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWREPLACE Тулгуурын марк солих Нэг тулгуурын маркийг каталогоос сонгон солино. каталог"
-            >
-              <div class="command-head">
-                <code>ZLWREPLACE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWREPLACE"
-                  aria-label="ZLWREPLACE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWMOVE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWMOVE"
+                      aria-label="ZLWMOVE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуур шилжүүлэх</h4>
+                  <p>Зүүн талын тулгуураас хэмжсэн шинэ алслалтаар шилжүүлж, хэсгийн тооцоог шинэчилнэ.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWREPLACE Тулгуурын марк солих Нэг тулгуурын маркийг каталогоос сонгон солино. каталог"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Тулгуурын марк солих</h3>
-              <p>Нэг тулгуурын маркийг каталогоос сонгон солино.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWUPDATE Зураг, тайлан шинэчлэх Профиль дээр гараар шилжүүлсэн тулгуурт план, профиль, тайланг нийцүүлнэ. Гараар устгасан, хувилсан тулгуур байвал өөрчлөхгүй, шалтгааныг хэлнэ. AutoCAD MOVE"
-            >
-              <div class="command-head">
-                <code>ZLWUPDATE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWUPDATE"
-                  aria-label="ZLWUPDATE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWREPLACE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWREPLACE"
+                      aria-label="ZLWREPLACE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуурын марк солих</h4>
+                  <p>Нэг тулгуурын маркийг каталогоос сонгон солино.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWUPDATE Зураг, тайлан шинэчлэх Профиль дээр гараар шилжүүлсэн тулгуурт план, профиль, тайланг нийцүүлнэ. Гараар устгасан, хувилсан тулгуур байвал өөрчлөхгүй, шалтгааныг хэлнэ. AutoCAD MOVE"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Зураг, тайлан шинэчлэх</h3>
-              <p>
-                Профиль дээр гараар шилжүүлсэн тулгуурт план, профиль, тайланг нийцүүлнэ. Гараар устгасан,
-                хувилсан тулгуур байвал өөрчлөхгүй, шалтгааныг хэлнэ.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWNUMBER Тулгуур дугаарлах Анкераар эсвэл дарааллаар дугаарлаж, план, профиль, хүснэгт, тайланд тусгана. «Бэхлэх» нь дугаарыг бэхэлж, дараа нэмсэн тулгуурт «20А» мэт дугаар өгнө. дугаарлалт талбайн"
-            >
-              <div class="command-head">
-                <code>ZLWNUMBER</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWNUMBER"
-                  aria-label="ZLWNUMBER командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWUPDATE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWUPDATE"
+                      aria-label="ZLWUPDATE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Зураг, тайлан шинэчлэх</h4>
+                  <p>
+                    Профиль дээр гараар шилжүүлсэн тулгуурт план, профиль, тайланг нийцүүлнэ. Гараар устгасан,
+                    хувилсан тулгуур байвал өөрчлөхгүй, шалтгааныг хэлнэ.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWNUMBER Тулгуур дугаарлах Анкераар эсвэл дарааллаар дугаарлаж, план, профиль, хүснэгт, тайланд тусгана. «Бэхлэх» нь дугаарыг бэхэлж, дараа нэмсэн тулгуурт «20А» мэт дугаар өгнө. дугаарлалт талбайн"
                 >
-                  Хуулах
-                </button>
+                  <div class="command-head">
+                    <code>ZLWNUMBER</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWNUMBER"
+                      aria-label="ZLWNUMBER командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тулгуур дугаарлах</h4>
+                  <p>
+                    Анкераар эсвэл дарааллаар дугаарлаж, план, профиль, хүснэгт, тайланд тусгана. «Бэхлэх» нь
+                    дугаарыг бэхэлж, дараа нэмсэн тулгуурт «20А» мэт дугаар өгнө.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
               </div>
-              <h3>Тулгуур дугаарлах</h3>
-              <p>
-                Анкераар эсвэл дарааллаар дугаарлаж, план, профиль, хүснэгт, тайланд тусгана. «Бэхлэх» нь
-                дугаарыг бэхэлж, дараа нэмсэн тулгуурт «20А» мэт дугаар өгнө.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWCHECK Байрлуулалтын зөрчил шалгах Габарит, өргөх хүч, жингийн алслалт, тросс–дамжуулагчийн зай, алслалтын урт, налууг шалгана. Зураг өөрчлөхгүй; дүнг командын мөр, «Профилийн зөрчил»-д харуулна. норм аянгын 10°"
-            >
-              <div class="command-head">
-                <code>ZLWCHECK</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWCHECK"
-                  aria-label="ZLWCHECK командыг хуулах"
+            </section>
+            <section class="command-group">
+              <h3>Шалгалт</h3>
+              <div class="grid">
+                <article
+                  class="command-card"
+                  data-command="ZLWCHECK Байрлуулалтын зөрчил шалгах Габарит, өргөх хүч, жингийн алслалт, тросс–дамжуулагчийн зай, алслалтын урт, налууг шалгана. Зураг өөрчлөхгүй; дүнг командын мөр, «Профилийн зөрчил»-д харуулна. норм аянгын 10°"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Байрлуулалтын зөрчил шалгах</h3>
-              <p>
-                Габарит, өргөх хүч, жингийн алслалт, тросс–дамжуулагчийн зай, алслалтын урт, налууг шалгана.
-                Зураг өөрчлөхгүй; дүнг командын мөр, «Профилийн зөрчил»-д харуулна.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWSENSITIVITY Габаритын нөөц шалгах «Нөхцөл» нь газар өндөрсөх, утас халах үеийн габаритыг шалгана. «Хэм» нь габарит алдагдах температурыг олно; гүйдлийн даац биш, зураг өөрчлөхгүй. мэдрэмж температур унжилт"
-            >
-              <div class="command-head">
-                <code>ZLWSENSITIVITY</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWSENSITIVITY"
-                  aria-label="ZLWSENSITIVITY командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWCHECK</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWCHECK"
+                      aria-label="ZLWCHECK командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Байрлуулалтын зөрчил шалгах</h4>
+                  <p>
+                    Габарит, өргөх хүч, жингийн алслалт, тросс–дамжуулагчийн зай, алслалтын урт, налууг шалгана.
+                    Зураг өөрчлөхгүй; дүнг командын мөр, «Профилийн зөрчил»-д харуулна.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWSENSITIVITY Габаритын нөөц шалгах «Нөхцөл» нь газар өндөрсөх, утас халах үеийн габаритыг шалгана. «Хэм» нь габарит алдагдах температурыг олно; гүйдлийн даац биш, зураг өөрчлөхгүй. мэдрэмж температур унжилт"
                 >
-                  Хуулах
-                </button>
+                  <div class="command-head">
+                    <code>ZLWSENSITIVITY</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWSENSITIVITY"
+                      aria-label="ZLWSENSITIVITY командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Габаритын нөөц шалгах</h4>
+                  <p>
+                    «Нөхцөл» нь газар өндөрсөх, утас халах үеийн габаритыг шалгана. «Хэм» нь габарит алдагдах
+                    температурыг олно; гүйдлийн даац биш, зураг өөрчлөхгүй.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
               </div>
-              <h3>Габаритын нөөц шалгах</h3>
-              <p>
-                «Нөхцөл» нь газар өндөрсөх, утас халах үеийн габаритыг шалгана. «Хэм» нь габарит алдагдах
-                температурыг олно; гүйдлийн даац биш, зураг өөрчлөхгүй.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWREPORT Тооцооны тайлан гаргах МТО багтсан 15 хуудастай Excel файл, Word тайлбар тайлан гаргана. Хадгалаагүй зургийн тайланг «НООРОГ» гэж тэмдэглэнэ. материал түүвэр"
-            >
-              <div class="command-head">
-                <code>ZLWREPORT</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWREPORT"
-                  aria-label="ZLWREPORT командыг хуулах"
+            </section>
+            <section class="command-group">
+              <h3>Тайлан ба экспорт</h3>
+              <div class="grid">
+                <article
+                  class="command-card"
+                  data-command="ZLWREPORT Тооцооны тайлан гаргах МТО багтсан 15 хуудастай Excel файл, Word тайлбар тайлан гаргана. Хадгалаагүй зургийн тайланг «НООРОГ» гэж тэмдэглэнэ. материал түүвэр"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Тооцооны тайлан гаргах</h3>
-              <p>
-                МТО багтсан 15 хуудастай Excel файл, Word тайлбар тайлан гаргана. Хадгалаагүй зургийн тайланг
-                «НООРОГ» гэж тэмдэглэнэ.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWMTO Материалын түүвэр гаргах Зөвхөн МТО-г байгууллагын загвартай Excel файлаар гаргана. Нэг маягийн зургийн сан 110 кВ, суурийн газар шорооны ажил 35, 110, 220 кВ-ыг хамарна. материал төсөв"
-            >
-              <div class="command-head">
-                <code>ZLWMTO</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWMTO"
-                  aria-label="ZLWMTO командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWREPORT</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWREPORT"
+                      aria-label="ZLWREPORT командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Тооцооны тайлан гаргах</h4>
+                  <p>
+                    МТО багтсан 15 хуудастай Excel файл, Word тайлбар тайлан гаргана. Хадгалаагүй зургийн тайланг
+                    «НООРОГ» гэж тэмдэглэнэ.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWMTO Материалын түүвэр гаргах Зөвхөн МТО-г байгууллагын загвартай Excel файлаар гаргана. Нэг маягийн зургийн сан 110 кВ, суурийн газар шорооны ажил 35, 110, 220 кВ-ыг хамарна. материал төсөв"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Материалын түүвэр гаргах</h3>
-              <p>
-                Зөвхөн МТО-г байгууллагын загвартай Excel файлаар гаргана. Нэг маягийн зургийн сан 110 кВ,
-                суурийн газар шорооны ажил 35, 110, 220 кВ-ыг хамарна.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWSURVEY Геодезийн координат гаргах Тулгуурын координатыг геодезийн ажилд CSV/TXT файлаар гаргана. Сонголтоор Civil 3D-ийн «ZLW тулгуур» бүлэгт COGO цэг үүсгэнэ. геодези"
-            >
-              <div class="command-head">
-                <code>ZLWSURVEY</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWSURVEY"
-                  aria-label="ZLWSURVEY командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWMTO</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWMTO"
+                      aria-label="ZLWMTO командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Материалын түүвэр гаргах</h4>
+                  <p>
+                    Зөвхөн МТО-г байгууллагын загвартай Excel файлаар гаргана. Нэг маягийн зургийн сан 110 кВ,
+                    суурийн газар шорооны ажил 35, 110, 220 кВ-ыг хамарна.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWSURVEY Геодезийн координат гаргах Тулгуурын координатыг геодезийн ажилд CSV/TXT файлаар гаргана. Сонголтоор Civil 3D-ийн «ZLW тулгуур» бүлэгт COGO цэг үүсгэнэ. геодези"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Геодезийн координат гаргах</h3>
-              <p>
-                Тулгуурын координатыг геодезийн ажилд CSV/TXT файлаар гаргана. Сонголтоор Civil 3D-ийн «ZLW
-                тулгуур» бүлэгт COGO цэг үүсгэнэ.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWRELEASE Гаргалт хадгалах, харьцуулах «Хадгалах» нь зураг, тайлан, CSV, оролтын өгөгдлийг гаргалтаар архивлана. «Харьцуулах» нь хоёр гаргалтыг эсвэл гаргалтыг одоогийн төлөвтэй харьцуулна. архив хувилбар"
-            >
-              <div class="command-head">
-                <code>ZLWRELEASE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWRELEASE"
-                  aria-label="ZLWRELEASE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWSURVEY</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWSURVEY"
+                      aria-label="ZLWSURVEY командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Геодезийн координат гаргах</h4>
+                  <p>
+                    Тулгуурын координатыг геодезийн ажилд CSV/TXT файлаар гаргана. Сонголтоор Civil 3D-ийн «ZLW
+                    тулгуур» бүлэгт COGO цэг үүсгэнэ.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWRELEASE Гаргалт хадгалах, харьцуулах «Хадгалах» нь зураг, тайлан, CSV, оролтын өгөгдлийг гаргалтаар архивлана. «Харьцуулах» нь хоёр гаргалтыг эсвэл гаргалтыг одоогийн төлөвтэй харьцуулна. архив хувилбар"
                 >
-                  Хуулах
-                </button>
+                  <div class="command-head">
+                    <code>ZLWRELEASE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWRELEASE"
+                      aria-label="ZLWRELEASE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Гаргалт хадгалах, харьцуулах</h4>
+                  <p>
+                    «Хадгалах» нь зураг, тайлан, CSV, оролтын өгөгдлийг гаргалтаар архивлана. «Харьцуулах» нь хоёр
+                    гаргалтыг эсвэл гаргалтыг одоогийн төлөвтэй харьцуулна.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
               </div>
-              <h3>Гаргалт хадгалах, харьцуулах</h3>
-              <p>
-                «Хадгалах» нь зураг, тайлан, CSV, оролтын өгөгдлийг гаргалтаар архивлана. «Харьцуулах» нь хоёр
-                гаргалтыг эсвэл гаргалтыг одоогийн төлөвтэй харьцуулна.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWCLEAN Нэмэлтийн зурсан объектыг цэвэрлэх Хуулсан зурагт тулгуур давхардах үед ZLW_ давхаргууд дахь нэмэлтийн зурсан бүх объектыг устгана. Давхарга бүрийн тоог үзүүлж, баталгаажуулалт авна. устгах давхардал"
-            >
-              <div class="command-head">
-                <code>ZLWCLEAN</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWCLEAN"
-                  aria-label="ZLWCLEAN командыг хуулах"
+            </section>
+            <section class="command-group">
+              <h3>Үйлчилгээ ба лиценз</h3>
+              <div class="grid">
+                <article
+                  class="command-card"
+                  data-command="ZLWCLEAN Нэмэлтийн зурсан объектыг цэвэрлэх Хуулсан зурагт тулгуур давхардах үед ZLW_ давхаргууд дахь нэмэлтийн зурсан бүх объектыг устгана. Давхарга бүрийн тоог үзүүлж, баталгаажуулалт авна. устгах давхардал"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Нэмэлтийн зурсан объектыг цэвэрлэх</h3>
-              <p>
-                Хуулсан зурагт тулгуур давхардах үед ZLW_ давхаргууд дахь нэмэлтийн зурсан бүх объектыг
-                устгана. Давхарга бүрийн тоог үзүүлж, баталгаажуулалт авна.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWLICENSE Лицензийн цонх Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна. идэвхжүүлэх"
-            >
-              <div class="command-head">
-                <code>ZLWLICENSE</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWLICENSE"
-                  aria-label="ZLWLICENSE командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWCLEAN</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWCLEAN"
+                      aria-label="ZLWCLEAN командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Нэмэлтийн зурсан объектыг цэвэрлэх</h4>
+                  <p>
+                    Хуулсан зурагт тулгуур давхардах үед ZLW_ давхаргууд дахь нэмэлтийн зурсан бүх объектыг
+                    устгана. Давхарга бүрийн тоог үзүүлж, баталгаажуулалт авна.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWLICENSE Лицензийн цонх Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна. идэвхжүүлэх"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Лицензийн цонх</h3>
-              <p>Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна.</p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWABOUT Хувилбар шалгах Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана. суулгалт"
-            >
-              <div class="command-head">
-                <code>ZLWABOUT</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWABOUT"
-                  aria-label="ZLWABOUT командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWLICENSE</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWLICENSE"
+                      aria-label="ZLWLICENSE командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Лицензийн цонх</h4>
+                  <p>Хүсэлтийн кодоо хуулж, портал руу орно. Батлагдсан лицензээ энд оруулна.</p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWABOUT Хувилбар шалгах Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана. суулгалт"
                 >
-                  Хуулах
-                </button>
-              </div>
-              <h3>Хувилбар шалгах</h3>
-              <p>
-                Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
-            <article
-              class="command-card"
-              data-command="ZLWDIAGNOSTICS Орчин, зүслэг оношлох «Орчин» нь хост, орчин, каталог, зургийн агуулгыг лицензгүй харуулна. «Зүсэлт» нь дагуу зүслэг таниагүй шалтгааныг тайлбарлах бөгөөд лиценз шаарддаг. ZLWPROFILEDIAG оношилгоо танилт"
-            >
-              <div class="command-head">
-                <code>ZLWDIAGNOSTICS</code
-                ><button
-                  class="copy-command"
-                  type="button"
-                  data-copy="ZLWDIAGNOSTICS"
-                  aria-label="ZLWDIAGNOSTICS командыг хуулах"
+                  <div class="command-head">
+                    <code>ZLWABOUT</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWABOUT"
+                      aria-label="ZLWABOUT командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Хувилбар шалгах</h4>
+                  <p>
+                    Суусан хувилбар, ачаалсан зам, хостын мэдээллийг харуулна. Суулгасны дараа эндээс шалгана.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
+                <article
+                  class="command-card"
+                  data-command="ZLWDIAGNOSTICS Орчин, зүслэг оношлох «Орчин» нь хост, орчин, каталог, зургийн агуулгыг лицензгүй харуулна. «Зүсэлт» нь дагуу зүслэг таниагүй шалтгааныг тайлбарлах бөгөөд лиценз шаарддаг. ZLWPROFILEDIAG оношилгоо танилт"
                 >
-                  Хуулах
-                </button>
+                  <div class="command-head">
+                    <code>ZLWDIAGNOSTICS</code
+                    ><button
+                      class="copy-command"
+                      type="button"
+                      data-copy="ZLWDIAGNOSTICS"
+                      aria-label="ZLWDIAGNOSTICS командыг хуулах"
+                    >
+                      Хуулах
+                    </button>
+                  </div>
+                  <h4>Орчин, зүслэг оношлох</h4>
+                  <p>
+                    «Орчин» нь хост, орчин, каталог, зургийн агуулгыг лицензгүй харуулна. «Зүсэлт» нь дагуу зүслэг
+                    таниагүй шалтгааныг тайлбарлах бөгөөд лиценз шаарддаг.
+                  </p>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </article>
               </div>
-              <h3>Орчин, зүслэг оношлох</h3>
-              <p>
-                «Орчин» нь хост, орчин, каталог, зургийн агуулгыг лицензгүй харуулна. «Зүсэлт» нь дагуу зүслэг
-                таниагүй шалтгааныг тайлбарлах бөгөөд лиценз шаарддаг.
-              </p>
-              <p class="copy-status" role="status" aria-live="polite"></p>
-            </article>
+            </section>
           </div>
           <p class="note" id="command-empty" hidden="">
             Тохирох команд олдсонгүй. Өөр нэр эсвэл хийх ажлаараа хайгаарай.
@@ -731,7 +756,7 @@
             </div>
             <div class="row">
               <a class="btn btn-line" href="mailto:zenithsolar.contact@gmail.com">Имэйлээр холбогдох</a
-              ><a class="text-link" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
+              ><a class="text-link tap-action" href="https://github.com/NOVA-XO/lineworks/issues">Асуудал мэдээлэх ↗</a>
             </div>
           </div>
         </div>

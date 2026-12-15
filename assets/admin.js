@@ -228,6 +228,35 @@ function openConsole() {
 
 const who = (p) => (p ? [p.email, p.full_name, p.organization].filter(Boolean).join(' · ') : '');
 
+/* Хүснэгтийн мөр 1280 px-ээс нарийн дэлгэцэд шошготой карт болно (Astra, 2026-12-15).
+   Олон хэсэгтэй нүд нэг боодолтой байж, шошгын хажууд нэг л зүйл болж байрлана. */
+const wrap = (...children) => el('div', { class: 'record-value' }, ...children);
+
+/* Дугаарыг зураасын дараа л хугална: «3F2A-91C0-» / «7B4E-D218», үсгийн дундуур биш. */
+function idCell(value) {
+  const parts = String(value || '').match(/[^-]+-?/g) || ['—'];
+  return el('td', { class: 'mono' }, wrap(parts.flatMap((part, index) => [
+    el('span', { class: 'id-group' }, part),
+    index < parts.length - 1 ? el('wbr') : null,
+  ])));
+}
+
+/* Баганын нэрийг нүд бүрд data-label болгож, block болсон хүснэгтийн утгыг role-оор хадгална. */
+function labelRecords(body) {
+  const table = body.closest('table');
+  const labels = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+  table.tHead.setAttribute('role', 'rowgroup');
+  body.setAttribute('role', 'rowgroup');
+  for (const header of table.tHead.querySelectorAll('th')) header.setAttribute('role', 'columnheader');
+  for (const row of body.rows) {
+    row.setAttribute('role', 'row');
+    [...row.cells].forEach((cell, index) => {
+      cell.setAttribute('role', 'cell');
+      if (cell.colSpan === 1 && !cell.dataset.label) cell.dataset.label = labels[index] ?? '';
+    });
+  }
+}
+
 async function loadRequests(current = () => true) {
   const { data, error } = await supabase.from('requests')
     .select('id, created_at, kind, machine_id, note, status, decision_note, profiles!requests_user_id_fkey(email, full_name, organization)')
@@ -239,33 +268,95 @@ async function loadRequests(current = () => true) {
   const pendingFirst = [...data].sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1));
   if (!pendingFirst.length) { body.append(el('tr', {}, el('td', { colspan: 7, class: 'muted' }, 'Хүсэлт алга.'))); }
   for (const r of pendingFirst) {
-    const actions = el('div', { class: 'actions' });
-    if (r.status === 'pending' && canWrite) {
-      const days = el('input', { type: 'number', min: 1, max: 3660, value: 30, class: 'trial-days', 'aria-label': 'Хоног' });
-      const edition = el('select', { 'aria-label': 'Төрөл' },
-        el('option', { value: 'subscription' }, 'Захиалгат · 365 хоног'),
-        el('option', { value: 'trial' }, 'Туршилтын'),
-        el('option', { value: 'prime', disabled: primeLeft !== null && primeLeft <= 0 }, `Prime · хугацаагүй (${primeLeft ?? 'тодорхойгүй'} үлдсэн)`));
-      const syncDays = () => { days.disabled = edition.value !== 'trial'; };
-      edition.addEventListener('change', syncDays);
-      syncDays();
-      actions.append(days, edition,
-        el('button', { class: 'btn btn-sun', type: 'button', onclick: () => approve(r.id, Number(days.value), edition.value) }, 'Батлах'),
-        el('button', { class: 'btn btn-line', type: 'button', onclick: () => reject(r.id) }, 'Татгалзах'));
-    }
+    const notes = [
+      r.note ? el('p', {}, `Хүсэлтийн тайлбар: ${r.note}`) : null,
+      r.decision_note ? el('p', {}, `Шийдвэрийн тайлбар: ${r.decision_note}`)
+        : r.status === 'rejected' ? el('p', { class: 'muted' }, 'Татгалзсан шалтгаан бичээгүй.') : null,
+    ].filter(Boolean);
     body.append(el('tr', {},
-      el('td', {}, date(r.created_at)),
+      el('td', { class: 'record-date' }, date(r.created_at)),
       el('td', {}, who(r.profiles)),
       el('td', {}, KIND_MN[r.kind] ?? r.kind),
-      el('td', { class: 'mono' }, formatMachine(r.machine_id)),
-      el('td', {},
-        r.note ? el('p', {}, `Хүсэлтийн тайлбар: ${r.note}`) : null,
-        r.decision_note ? el('p', {}, `Шийдвэрийн тайлбар: ${r.decision_note}`)
-          : r.status === 'rejected' ? el('p', { class: 'muted' }, 'Татгалзсан шалтгаан бичээгүй.') : null),
+      idCell(formatMachine(r.machine_id)),
+      el('td', { class: 'record-wide' }, notes.length ? wrap(notes) : null),
       el('td', {}, statusPill(r.status)),
-      el('td', {}, actions),
+      el('td', { class: 'record-wide' }, r.status === 'pending' && canWrite ? approvalControls(r) : null),
     ));
   }
+  labelRecords(body);
+}
+
+/* Батлах хэсэг (Astra, 2026-12-15). Шинэ хүсэлтэд анхдагч нь 30 хоногийн туршилт; сунгалтад
+   төрлийг заавал сонгоно — хүсэлт өөрөө аль төрлийг хүссэнийг хэлдэггүй. Хоногийн талбар зөвхөн
+   туршилтад; бусад төрөлд тогтмол хугацааг бичвэрээр харуулна. Сервер рүү явах зүйл хэвээр:
+   { request_id, days, edition } — days-ийг зөвхөн туршилтад хэрэглэнэ. */
+function approvalControls(r) {
+  const days = el('input', {
+    type: 'number', min: 1, max: 3660, step: 1, value: 30, inputmode: 'numeric', required: true,
+    class: 'trial-days approval-days',
+  });
+  const edition = el('select', { required: true, class: 'approval-edition' },
+    el('option', { value: '', disabled: true }, 'Төрөл сонгоно уу'),
+    el('option', { value: 'trial' }, 'Туршилтын'),
+    el('option', { value: 'subscription' }, 'Захиалгат · 365 хоног'),
+    el('option', { value: 'prime', disabled: primeLeft !== null && primeLeft <= 0 }, 'Prime · хугацаагүй'));
+  edition.value = r.kind === 'new' ? 'trial' : '';
+
+  const durationLabel = el('span', {}, 'Хоног');
+  const fixedDuration = el('output', { class: 'approval-duration' });
+  const help = el('p', { class: 'approval-help', 'aria-live': 'polite', 'aria-atomic': 'true' });
+
+  const approveButton = el('button', {
+    class: 'btn btn-sun',
+    type: 'button',
+    onclick: () => {
+      const chosen = edition.value;
+      if (!['trial', 'subscription', 'prime'].includes(chosen)) {
+        edition.setCustomValidity('Лицензийн төрөл сонгоно уу.');
+        edition.reportValidity();
+        return undefined;
+      }
+      edition.setCustomValidity('');
+      let approvedDays = chosen === 'subscription' ? 365 : 30;
+      if (chosen === 'trial') {
+        approvedDays = Number(days.value);
+        const valid = days.value.trim() !== '' && Number.isInteger(approvedDays) && approvedDays >= 1 && approvedDays <= 3660;
+        days.setCustomValidity(valid ? '' : 'Хоногийг 1–3660 бүхэл тоогоор оруулна уу.');
+        if (!days.reportValidity()) return undefined;
+      }
+      return approve(r.id, approvedDays, chosen);
+    },
+  }, 'Батлах');
+  const rejectButton = el('button', { class: 'btn btn-line', type: 'button', onclick: () => reject(r.id) }, 'Татгалзах');
+
+  const sync = () => {
+    const chosen = edition.value;
+    const trial = chosen === 'trial';
+    days.hidden = !trial;
+    days.disabled = !trial;
+    days.required = trial;
+    fixedDuration.hidden = trial;
+    durationLabel.textContent = trial ? 'Хоног' : 'Хугацаа';
+    fixedDuration.textContent = chosen === 'subscription' ? '365 хоног' : chosen === 'prime' ? 'Хугацаагүй' : '—';
+    help.textContent = trial ? 'Анхны лицензийн ердийн хугацаа: 30 хоног.'
+      : chosen === 'subscription' ? 'Хугацаа тогтмол: 365 хоног.'
+        : chosen === 'prime' ? `Prime: ${primeLeft ?? 'тодорхойгүй'} үлдсэн. Буцаах боломжгүй.`
+          : 'Олгох лицензийн төрлийг сонгоно уу.';
+    approveButton.disabled = chosen === '';
+  };
+  edition.addEventListener('change', () => {
+    edition.setCustomValidity('');
+    days.setCustomValidity('');
+    sync();
+  });
+  days.addEventListener('input', () => days.setCustomValidity(''));
+  sync();
+
+  return el('div', { class: 'actions request-approval' },
+    el('label', { class: 'approval-field' }, el('span', {}, 'Олгох лиценз'), edition),
+    el('label', { class: 'approval-field' }, durationLabel, days, fixedDuration),
+    help,
+    el('div', { class: 'approval-buttons' }, approveButton, rejectButton));
 }
 
 async function adminAction(messageSelector, task) {
@@ -358,8 +449,9 @@ async function loadUsers(current = () => true) {
       el('td', {}, p.email), el('td', {}, p.full_name),
       el('td', {}, p.affiliation === 'company' ? 'Компани' : p.affiliation === 'student' ? 'Оюутан' : '—'),
       el('td', {}, p.organization),
-      el('td', {}, date(p.created_at)), el('td', {}, roleCell)));
+      el('td', { class: 'record-date' }, date(p.created_at)), el('td', {}, roleCell)));
   }
+  labelRecords(body);
 }
 
 async function setRole(id, role) {
@@ -383,14 +475,24 @@ async function loadLicences(current = () => true) {
   const body = $('#licenses');
   body.replaceChildren();
   for (const l of data) {
-    const action = l.status === 'active' && canWrite
-      ? el('button', { class: 'btn btn-line', type: 'button', onclick: () => revoke(l.id, l.no) }, 'Цуцлах')
-      : (l.revoked_reason ?? '');
+    const canRevoke = l.status === 'active' && canWrite;
+    const action = canRevoke
+      ? el('div', { class: 'actions' },
+        el('button', { class: 'btn btn-line', type: 'button', onclick: () => revoke(l.id, l.no) }, 'Цуцлах'))
+      : (l.revoked_reason || null);
+    const until = l.valid_until === PERPETUAL_UNTIL
+      ? el('span', {}, 'хугацаагүй')
+      : el('time', { datetime: date(l.valid_until) }, date(l.valid_until));
     body.append(el('tr', {},
-      el('td', { class: 'mono' }, l.no), el('td', {}, who(l.profiles)),
-      el('td', { class: 'mono' }, formatMachine(l.machine_id)), el('td', {}, EDITION_MN[l.edition] ?? l.edition),
-      el('td', {}, `${date(l.valid_from)} — ${l.valid_until === PERPETUAL_UNTIL ? 'хугацаагүй' : date(l.valid_until)}`), el('td', {}, licencePill(l)), el('td', {}, action)));
+      idCell(l.no), el('td', {}, who(l.profiles)),
+      idCell(formatMachine(l.machine_id)), el('td', {}, EDITION_MN[l.edition] ?? l.edition),
+      el('td', { class: 'record-period' }, wrap(
+        el('span', { class: 'record-from' }, el('time', { datetime: date(l.valid_from) }, date(l.valid_from)), ' —'), ' ', until)),
+      el('td', {}, licencePill(l)),
+      // Цуцлагдсан мөрөнд энэ нүд шалтгааныг харуулна — картад шошго нь түүнийгээ хэлнэ.
+      el('td', { class: 'record-wide', 'data-label': canRevoke ? null : 'Цуцалсан шалтгаан' }, action)));
   }
+  labelRecords(body);
 }
 
 /* ------------------------------------------------------------ audit log -- */
@@ -444,13 +546,15 @@ async function loadAudit(current = () => true) {
   for (const row of data) {
     const actor = (row.actor && emailOf.get(row.actor))
       ?? ROLE_SOURCE_MN[row.db_role] ?? row.db_role;
+    const [day, clock] = when(row.at).split(' ');
     body.append(el('tr', {},
-      el('td', { class: 'mono' }, when(row.at)),
+      el('td', { class: 'mono record-timestamp' }, wrap(el('time', {}, day), ' ', el('time', {}, clock ?? ''))),
       el('td', {}, actor),
       el('td', {}, AUDIT_MN[row.action] ?? row.action),
       el('td', {}, `${ENTITY_MN[row.entity] ?? row.entity} #${row.entity_id}`),
-      el('td', {}, auditDetails(row))));
+      el('td', { class: 'record-wide' }, auditDetails(row) || null)));
   }
+  labelRecords(body);
 }
 
 async function revoke(id, no) {

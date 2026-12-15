@@ -131,16 +131,18 @@ if (window.top === window.self) {
       </div>
 
       <section id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" data-panel="requests" tabindex="0">
-        <div class="table-scroll"><table>
-          <thead><tr><th>Огноо</th><th>Хэрэглэгч</th><th>Төрөл</th><th>Компьютер</th><th>Тайлбар</th><th>Төлөв</th><th></th></tr></thead>
+        <div class="table-scroll admin-records"><table class="admin-table admin-requests-table" role="table">
+          <colgroup><col class="col-date"><col class="col-user"><col class="col-kind"><col class="col-machine"><col><col class="col-status"><col class="col-actions"></colgroup>
+          <thead><tr><th scope="col">Огноо</th><th scope="col">Хэрэглэгч</th><th scope="col">Төрөл</th><th scope="col">Компьютер</th><th scope="col">Тайлбар</th><th scope="col">Төлөв</th><th scope="col">Үйлдэл</th></tr></thead>
           <tbody id="requests"></tbody>
         </table></div>
         <p id="requests-msg" class="msg" role="status"></p>
       </section>
 
       <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" data-panel="users" tabindex="0" hidden>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Имэйл</th><th>Нэр</th><th>Төрөл</th><th>Компани / Сургууль</th><th>Бүртгүүлсэн</th><th>Эрх</th></tr></thead>
+        <div class="table-scroll admin-records"><table class="admin-table admin-users-table" role="table">
+          <colgroup><col class="col-email"><col class="col-name"><col class="col-kind"><col><col class="col-date"><col class="col-role"></colgroup>
+          <thead><tr><th scope="col">Имэйл</th><th scope="col">Нэр</th><th scope="col">Төрөл</th><th scope="col">Компани / Сургууль</th><th scope="col">Бүртгүүлсэн</th><th scope="col">Эрх</th></tr></thead>
           <tbody id="users"></tbody>
         </table></div>
         <p id="users-msg" class="msg" role="status"></p>
@@ -151,8 +153,9 @@ if (window.top === window.self) {
           Цуцалсан лиценз интернэтгүй шалгагддаг тул хугацаа нь дуустал ажилласаар байна. Цуцлалт
           нь сунгалтыг хааж, бүртгэлд тэмдэглэнэ.
         </p>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Дугаар</th><th>Эзэмшигч</th><th>Компьютер</th><th>Төрөл</th><th>Хугацаа</th><th>Төлөв</th><th></th></tr></thead>
+        <div class="table-scroll admin-records"><table class="admin-table admin-licences-table" role="table">
+          <colgroup><col class="col-licence"><col><col class="col-machine"><col class="col-edition"><col class="col-period"><col class="col-status"><col class="col-actions"></colgroup>
+          <thead><tr><th scope="col">Дугаар</th><th scope="col">Эзэмшигч</th><th scope="col">Компьютер</th><th scope="col">Төрөл</th><th scope="col">Хугацаа</th><th scope="col">Төлөв</th><th scope="col">Үйлдэл</th></tr></thead>
           <tbody id="licenses"></tbody>
         </table></div>
         <p id="licenses-msg" class="msg" role="status"></p>
@@ -163,8 +166,9 @@ if (window.top === window.self) {
           Хүсэлт, лиценз, эрхийн өөрчлөлт бүрийг сан өөрөө бичдэг; хэн ч засах, устгах боломжгүй.
           Сүүлийн 200 бичлэг. Цаг нь Улаанбаатарын.
         </p>
-        <div class="table-scroll"><table>
-          <thead><tr><th>Огноо</th><th>Хэн</th><th>Үйлдэл</th><th>Объект</th><th>Дэлгэрэнгүй</th></tr></thead>
+        <div class="table-scroll admin-records"><table class="admin-table admin-audit-table" role="table">
+          <colgroup><col class="col-timestamp"><col class="col-actor"><col class="col-event"><col class="col-object"><col></colgroup>
+          <thead><tr><th scope="col">Огноо</th><th scope="col">Хэн</th><th scope="col">Үйлдэл</th><th scope="col">Объект</th><th scope="col">Дэлгэрэнгүй</th></tr></thead>
           <tbody id="audit"></tbody>
         </table></div>
         <p id="audit-msg" class="msg" role="status"></p>

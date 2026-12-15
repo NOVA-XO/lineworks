@@ -31,6 +31,7 @@ let myRequests = [];
 let accountDataReady = false;
 const downloadRequested = new URLSearchParams(location.search).get('download') === 'latest';
 let downloadIntentShown = false;
+let privacyCollapsed = false;
 
 const ubToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanbaatar' }).format(new Date());
 
@@ -42,6 +43,7 @@ async function start() {
     if (link.getAttribute('href') === '#profile-panel') {
       $('#profile-details').open = true;
       if ($('#profile-editor').hidden) $('#profile-edit').click();
+      if (!$('#profile-editor').hidden) setTimeout(() => $('#full-name').focus({ preventScroll: true }), 0);
     }
     if (['#request-section', '#request-form'].includes(link.getAttribute('href'))) $('#request-details').open = true;
   });
@@ -145,6 +147,13 @@ async function render() {
       say($('#portal-msg'), ''); // нэвтрэх хэсэг өөрөө тайлбарлана — давхар мессеж хэрэггүй
       return;
     }
+    // Нууцлалын тайлбар нэвтрэхээс өмнө дэлгээтэй; нэвтэрсний дараа нэг удаа эвхэнэ (хэрэглэгч
+    // өөрөө нээвэл дахин хаахгүй). Astra «хаана ч эвхээтэй» гэсэн — нэвтрэхээс өмнө ил байлгав.
+    if (!privacyCollapsed) {
+      privacyCollapsed = true;
+      // Нүүр, зааврын «Хадгалдаг мэдээллийн дэлгэрэнгүй» холбоосоор ирсэн бол дэлгээтэй үлдээнэ.
+      if (location.hash !== '#privacy-title') $('#privacy-details').open = false;
+    }
 
     const { data: profile, error } = await supabase.from('profiles')
       .select('full_name, organization, affiliation, role, created_at').eq('id', session.user.id).single();
@@ -203,6 +212,7 @@ function showProfile() {
   renderDashboard($('[data-dashboard]'), model, accountDataReady);
   show($('.account-onboarding'), accountDataReady);
   if (!accountDataReady) return;
+  if (!model.complete) placeProfileFirst();
   const flow = accountFlow({
     complete: model.complete,
     primaryState: model.primary?.state,
@@ -219,6 +229,17 @@ function showProfile() {
     if (index === flow.step) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
+}
+
+/* Мэдээлэл дутуу үед бөглөх хэсэг явцын самбарын яг доор ирнэ (Astra, 2026-12-15) — өмнө нь
+   суулгагч, хоосон хүснэгтүүдийн доор байв. Хадгалсны дараа ч энэ хуудсанд байрандаа үлдэнэ;
+   дараагийн ачааллаар ердийн байрандаа гарна. Хуудас харагдахаас өмнө зөөгдөнө. */
+function placeProfileFirst() {
+  const details = $('#profile-details');
+  if (details.classList.contains('profile-at-start')) return;
+  details.open = true;
+  $('.account-onboarding').after(details);
+  details.classList.add('profile-at-start');
 }
 
 function openRequest(machineId, renewalLicenceId) {
@@ -530,9 +551,11 @@ async function loadLicences(userId, current = () => true) {
     body.append(el('tr', {},
       el('td', { class: 'mono' }, lic.no),
       el('td', { class: 'mono' }, formatMachine(lic.machine_id)),
-      el('td', {}, EDITION_MN[lic.edition] ?? lic.edition),
-      el('td', {}, `${date(lic.valid_from)} — ${lic.valid_until === PERPETUAL_UNTIL ? 'хугацаагүй' : date(lic.valid_until)}`),
-      el('td', {}, lic.valid_until === PERPETUAL_UNTIL ? '—' : `${daysLeft(lic.valid_until)} хоног`),
+      el('td', { class: 'cell-nowrap' }, EDITION_MN[lic.edition] ?? lic.edition),
+      el('td', {}, el('span', {},
+        el('span', { class: 'cell-nowrap' }, `${date(lic.valid_from)} —`), ' ',
+        el('span', { class: 'cell-nowrap' }, lic.valid_until === PERPETUAL_UNTIL ? 'хугацаагүй' : date(lic.valid_until)))),
+      el('td', { class: 'cell-nowrap' }, lic.valid_until === PERPETUAL_UNTIL ? '—' : `${daysLeft(lic.valid_until)} хоног`),
       el('td', {}, licencePill(lic)),
       el('td', {}, el('div', { class: 'actions' },
         el('button', { class: 'btn btn-line', type: 'button', onclick: () => copy(lic.license_text, $('#licenses-msg')) }, 'Хуулах'),
@@ -546,19 +569,29 @@ async function loadLicences(userId, current = () => true) {
 }
 
 async function loadRequests(userId, current = () => true) {
+  show($('#request-older'), false); // ачаалал унавал хуучин жагсаалт ард үлдэхгүй
   const { data, error } = await supabase.from('requests')
     .select('created_at, kind, machine_id, status, decision_note')
     .eq('user_id', userId).order('created_at', { ascending: false });
   if (!current()) return;
   if (error) throw error;
   const body = $('#requests');
+  const older = $('#requests-older');
   body.replaceChildren();
+  older.replaceChildren();
   myRequests = data;
   if (!data.length) { body.append(el('tr', {}, el('td', { colspan: 5, class: 'muted' }, 'Хүсэлт алга.'))); }
-  for (const r of data.slice(0, 50)) {
-    body.append(el('tr', {},
-      el('td', {}, date(r.created_at)),
-      el('td', {}, KIND_MN[r.kind] ?? r.kind),
+  // Хүлээгдэж буй бүх хүсэлт ба хамгийн сүүлд шийдэгдсэн нэг нь ил үлдэнэ (шийдвэр, татгалзсан
+  // шалтгаан шууд харагдана); түүнээс өмнөх нь «Өмнөх хүсэлтүүд»-д эвхэгдэнэ.
+  const rows = data.slice(0, 50);
+  const latestDecided = rows.find((r) => r.status !== 'pending');
+  let olderCount = 0;
+  for (const r of rows) {
+    const inFront = r.status === 'pending' || r === latestDecided;
+    if (!inFront) olderCount += 1;
+    (inFront ? body : older).append(el('tr', {},
+      el('td', { class: 'cell-nowrap' }, date(r.created_at)),
+      el('td', { class: 'cell-nowrap' }, KIND_MN[r.kind] ?? r.kind),
       el('td', { class: 'mono' }, formatMachine(r.machine_id)),
       el('td', {}, statusPill(r.status)),
       el('td', {}, r.decision_note || (
@@ -568,6 +601,8 @@ async function loadRequests(userId, current = () => true) {
               : '')),
     ));
   }
+  $('#request-older-summary').textContent = `Өмнөх хүсэлтүүд (${olderCount})`;
+  show($('#request-older'), olderCount > 0);
 }
 
 async function downloadInstaller() {

@@ -36,6 +36,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 const search = document.querySelector('#command-search');
 if (search) {
   const cards = [...document.querySelectorAll('#command-list [data-command]')];
+  const groups = [...document.querySelectorAll('#command-list .command-group')];
   const filter = () => {
     const query = search.value.normalize('NFKC').toLocaleLowerCase('mn-MN').trim();
     let count = 0;
@@ -44,6 +45,7 @@ if (search) {
       card.hidden = !matches;
       if (matches) count++;
     }
+    for (const group of groups) group.hidden = !group.querySelector('[data-command]:not([hidden])');
     document.querySelector('#command-result').textContent = `${count} команд${query ? ' олдлоо' : ''}`;
     document.querySelector('#command-empty').hidden = count !== 0;
   };
