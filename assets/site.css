@@ -960,6 +960,24 @@ section {
   margin: 0;
   max-width: 60ch;
 }
+/* Бичвэр шахагдаж чаддаг тул товчнууд нарийн агуулгатай хуудсанд ч баруун талд нь багтана. */
+.support-strip > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+/* Жагсаалтын доорх холбоос асуултын мөртэй ижил хэмнэлтэй: дээр доороо шугамтай 70 px мөр. */
+.faq-more {
+  margin: 0;
+  padding-block: 13px;
+}
+.faq-more + .support-strip,
+.faq-list + .support-strip {
+  margin-top: 0;
+}
+/* Жагсаалтын доод шугам дэмжлэгийн хэсгийн дээд шугамын үүргийг гүйцэтгэнэ — давхар шугамгүй. */
+.faq-list + .support-strip {
+  border-top: 0;
+}
 .page-intro {
   padding-block: 64px 48px;
   border-bottom: 1px solid var(--line);

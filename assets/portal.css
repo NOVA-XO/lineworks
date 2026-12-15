@@ -1238,13 +1238,14 @@ main:has(#mfa:not([hidden])) .portal-feedback {
 #console .admin-table col.col-date { width: 108px; }
 #console .admin-table col.col-machine { width: 136px; }
 #console .admin-table col.col-status { width: 152px; }
-#console .admin-requests-table col.col-user { width: 176px; }
+#console .admin-requests-table col.col-user { width: 216px; }
 #console .admin-requests-table col.col-kind { width: 88px; }
 #console .admin-requests-table col.col-actions { width: 248px; }
-#console .admin-users-table col.col-email { width: 220px; }
-#console .admin-users-table col.col-name { width: 180px; }
-#console .admin-users-table col.col-kind { width: 100px; }
-#console .admin-users-table col.col-role { width: 156px; }
+#console .admin-users-table col.col-email { width: 312px; }
+#console .admin-users-table col.col-name { width: 200px; }
+#console .admin-users-table col.col-kind { width: 104px; }
+#console .admin-users-table col.col-date { width: 116px; }
+#console .admin-users-table col.col-role { width: 164px; }
 #console .admin-licences-table col.col-licence { width: 168px; }
 #console .admin-licences-table col.col-edition { width: 116px; }
 #console .admin-licences-table col.col-period { width: 120px; }
@@ -1256,6 +1257,65 @@ main:has(#mfa:not([hidden])) .portal-feedback {
 
 #console .admin-table td .actions {
   min-width: 0;
+}
+
+/* Хүн: имэйл дээр, нэр ба байгууллага доор нь тус тусын мөрөнд. */
+#console .person-email,
+#console .person-detail {
+  display: block;
+}
+
+#console .person-detail {
+  color: var(--ink-soft);
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+/* Имэйлийн «@»-ийн өмнөх, дараах хэсэг тус бүр бүтнээрээ шилжинэ (admin.js, emailText).
+   vertical-align: top — эс бөгөөс дотроо хугарсан хэсгийн суурь шугам сүүлчийн мөрөндөө очиж,
+   картын шошго хоёр дахь мөртэй зэрэгцдэг. */
+#console .email-part {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+/* Хүснэгт горим: бичвэрийн эхний мөр, төлөвийн шошго, удирдлагын төв нэг шулуунд байна.
+   Удирдлагатай нүдний дотор зайг (мөрийн өндөр − удирдлагын өндөр) / 2-оор засдаг тул
+   удирдлагатай, удирдлагагүй мөр ижил өндөртэй. --row-line нь site.css-ийн
+   `table { font-size: .93rem; line-height: 1.7 }`-той тэнцүү байх ёстой. */
+@media (min-width: 1280px) {
+  #console .admin-table {
+    --row-pad: 14px;
+    --row-line: calc(.93rem * 1.7);
+  }
+
+  #console .admin-users-table,
+  #console .admin-licences-table {
+    --row-pad: 18px;
+  }
+
+  #console .admin-users-table td,
+  #console .admin-licences-table td {
+    padding-block: var(--row-pad);
+  }
+
+  #console .admin-table td.cell-control {
+    padding-block: calc(var(--row-pad) + (var(--row-line) - var(--control-h, 46px)) / 2);
+  }
+
+  #console .admin-licences-table td.cell-control {
+    --control-h: 44px;
+  }
+
+  #console .admin-table td > .status {
+    display: flex;
+    margin-block: calc((var(--row-line) - (.8rem * 1.5 + 10px)) / 2);
+  }
+
+  #console .admin-table .request-approval {
+    padding-top: calc((var(--row-line) - .85rem * 1.5) / 2);
+  }
 }
 
 /* 1080 px-ийн хүснэгт 1280-аас нарийн цонхонд багтахгүй: мөр бүр шошготой карт болно. */
@@ -1308,7 +1368,7 @@ main:has(#mfa:not([hidden])) .portal-feedback {
   #console .admin-records td {
     display: grid;
     grid-template-columns: 144px minmax(0, 1fr);
-    align-items: start;
+    align-items: baseline;
     gap: 12px;
     min-width: 0;
     padding: 12px 0;

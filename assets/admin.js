@@ -226,11 +226,30 @@ function openConsole() {
   loadAudit();
 }
 
-const who = (p) => (p ? [p.email, p.full_name, p.organization].filter(Boolean).join(' · ') : '');
-
 /* Хүснэгтийн мөр 1280 px-ээс нарийн дэлгэцэд шошготой карт болно (Astra, 2026-12-15).
    Олон хэсэгтэй нүд нэг боодолтой байж, шошгын хажууд нэг л зүйл болж байрлана. */
 const wrap = (...children) => el('div', { class: 'record-value' }, ...children);
+
+/* Имэйлийг «@»-ийн дараа хугална, үсгийн дундуур биш. Хоёр хэсэг нь inline-block тул багтахгүй
+   хэсэг бүтнээрээ дараагийн мөрөнд шилжинэ; хэсэг өөрөө баганаас урт бол цэгийн дараа хугарна.
+   <wbr> нь хуулсан бичвэрт тэмдэгт нэмэхгүй. */
+function emailText(value) {
+  const [local, domain] = String(value || '').split(/@(.*)/s);
+  const part = (text) => el('span', { class: 'email-part' },
+    (text.match(/[^.]+\.*|\.+/g) || []).flatMap((piece, index) => [index ? el('wbr') : null, piece]));
+  return domain === undefined ? [part(local)] : [part(`${local}@`), el('wbr'), part(domain)];
+}
+
+/* Хүнийг мөр мөрөөр: имэйл, нэр, байгууллага. Өмнө нь «·»-оор залгасан нэг бичвэр байсан тул
+   нарийн баганад имэйл үсгийн дундуур хугарч, мөр «·»-оор эхэлдэг байв. */
+function person(p) {
+  if (!p) return null;
+  return wrap(
+    el('span', { class: 'person-email' }, emailText(p.email)),
+    p.full_name ? el('span', { class: 'person-detail' }, p.full_name) : null,
+    p.organization ? el('span', { class: 'person-detail' }, p.organization) : null,
+  );
+}
 
 /* Дугаарыг зураасын дараа л хугална: «3F2A-91C0-» / «7B4E-D218», үсгийн дундуур биш. */
 function idCell(value) {
@@ -275,7 +294,7 @@ async function loadRequests(current = () => true) {
     ].filter(Boolean);
     body.append(el('tr', {},
       el('td', { class: 'record-date' }, date(r.created_at)),
-      el('td', {}, who(r.profiles)),
+      el('td', {}, person(r.profiles)),
       el('td', {}, KIND_MN[r.kind] ?? r.kind),
       idCell(formatMachine(r.machine_id)),
       el('td', { class: 'record-wide' }, notes.length ? wrap(notes) : null),
@@ -446,10 +465,12 @@ async function loadUsers(current = () => true) {
         ...['user', 'viewer'].map((r) => el('option', { value: r, selected: r === p.role }, ROLE_MN[r])));
     }
     body.append(el('tr', {},
-      el('td', {}, p.email), el('td', {}, p.full_name),
+      el('td', {}, wrap(emailText(p.email))), el('td', {}, p.full_name),
       el('td', {}, p.affiliation === 'company' ? 'Компани' : p.affiliation === 'student' ? 'Оюутан' : '—'),
       el('td', {}, p.organization),
-      el('td', { class: 'record-date' }, date(p.created_at)), el('td', {}, roleCell)));
+      el('td', { class: 'record-date' }, date(p.created_at)),
+      // Сонгох талбартай нүдний дотор зай өөр: талбарын төв бичвэрийн эхний мөртэй нэг шулуунд.
+      el('td', { class: roleCell instanceof Node ? 'cell-control' : null }, roleCell)));
   }
   labelRecords(body);
 }
@@ -484,13 +505,13 @@ async function loadLicences(current = () => true) {
       ? el('span', {}, 'хугацаагүй')
       : el('time', { datetime: date(l.valid_until) }, date(l.valid_until));
     body.append(el('tr', {},
-      idCell(l.no), el('td', {}, who(l.profiles)),
+      idCell(l.no), el('td', {}, person(l.profiles)),
       idCell(formatMachine(l.machine_id)), el('td', {}, EDITION_MN[l.edition] ?? l.edition),
       el('td', { class: 'record-period' }, wrap(
         el('span', { class: 'record-from' }, el('time', { datetime: date(l.valid_from) }, date(l.valid_from)), ' —'), ' ', until)),
       el('td', {}, licencePill(l)),
       // Цуцлагдсан мөрөнд энэ нүд шалтгааныг харуулна — картад шошго нь түүнийгээ хэлнэ.
-      el('td', { class: 'record-wide', 'data-label': canRevoke ? null : 'Цуцалсан шалтгаан' }, action)));
+      el('td', { class: canRevoke ? 'record-wide cell-control' : 'record-wide', 'data-label': canRevoke ? null : 'Цуцалсан шалтгаан' }, action)));
   }
   labelRecords(body);
 }
@@ -544,8 +565,8 @@ async function loadAudit(current = () => true) {
   body.replaceChildren();
   const emailOf = new Map((people ?? []).map((p) => [p.id, p.email]));
   for (const row of data) {
-    const actor = (row.actor && emailOf.get(row.actor))
-      ?? ROLE_SOURCE_MN[row.db_role] ?? row.db_role;
+    const actorEmail = row.actor && emailOf.get(row.actor);
+    const actor = actorEmail ? wrap(emailText(actorEmail)) : (ROLE_SOURCE_MN[row.db_role] ?? row.db_role);
     const [day, clock] = when(row.at).split(' ');
     body.append(el('tr', {},
       el('td', { class: 'mono record-timestamp' }, wrap(el('time', {}, day), ' ', el('time', {}, clock ?? ''))),
