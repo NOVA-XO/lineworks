@@ -73,3 +73,18 @@ for (const table of document.querySelectorAll('.mobile-records table')) {
   labelRows();
   new MutationObserver(labelRows).observe(table.tBodies[0], { childList: true, subtree: true });
 }
+
+// Phones start with long reference blocks closed. Wide screens and pages without script keep them open.
+const narrow = window.matchMedia('(max-width: 760px)');
+for (const details of document.querySelectorAll('.responsive-disclosure')) {
+  let narrowOpen = false;
+  const sync = () => {
+    if (narrow.matches && details.contains(document.activeElement)) narrowOpen = true;
+    details.open = narrow.matches ? narrowOpen : true;
+  };
+  details.addEventListener('toggle', () => {
+    if (narrow.matches) narrowOpen = details.open;
+  });
+  narrow.addEventListener('change', sync);
+  sync();
+}

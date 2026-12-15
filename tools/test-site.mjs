@@ -7,7 +7,7 @@ import { PRODUCT } from '../assets/product.js';
 import { INSTALLER_PATH } from '../assets/portal-config.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const files = ['index.html', 'download.html', 'license.html', 'guide.html', 'training.html', 'account.html', 'admin.html'];
+const files = ['index.html', 'download.html', 'license.html', 'guide.html', 'training.html', 'changelog.html', 'account.html', 'admin.html'];
 const pages = new Map(await Promise.all(files.map(async name => [name, await fs.readFile(path.join(root, name), 'utf8')])));
 const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 

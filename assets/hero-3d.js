@@ -135,7 +135,7 @@
     wires.push({ pts: catenary(towers[i].earth, towers[i + 1].earth, 230), kind: 'earth', span: i });
   }
 
-  // Дунд алсалтын хамгийн доод фазын газраас өндөр — габарит.
+  // Дунд алсалтын хамгийн доод фазын газраас өндөр — овор.
   let clearance = null;
   wires.filter((w) => w.kind === 'phase' && w.span === 1).forEach((w) => {
     w.pts.forEach((p) => {
@@ -270,7 +270,7 @@
       ctx.fill();
       ctx.fillStyle = '#c3cbd8';
       ctx.font = `500 12px ${FONT}`;
-      if (W >= 520) ctx.fillText('габарит', a[0] + 9, (a[1] + b[1]) / 2 + 4);
+      if (W >= 520) ctx.fillText('овор', a[0] + 9, (a[1] + b[1]) / 2 + 4);
     }
     ctx.globalAlpha = 1;
   };

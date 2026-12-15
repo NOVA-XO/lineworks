@@ -30,7 +30,6 @@
    add(el,[{transform:`scale${axis}(0)`,opacity:0},{transform:`scale${axis}(1)`,opacity:1}],i*70,900,'cubic-bezier(.2,.65,.3,1)');
   });
   add(windowEl,[{clipPath:'inset(49.8% 0 49.8% 0)'},{clipPath:'inset(0% 0 0% 0)'}],1460,900,'cubic-bezier(.2,.75,.2,1)');
-  root.querySelectorAll('.pb-chip').forEach((el,i)=>add(el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],2360+i*110,380,'ease-out'));
  }
  function sync(){
   if(!visible||document.hidden||finished){cancelAnimationFrame(raf);raf=0;last=null;return;}
@@ -40,8 +39,7 @@
  function frame(now){
   raf=0;time+=last===null?0:Math.min(now-last,64);last=now;
   animations.forEach(a=>a.currentTime=time);
-  if(time>=2360)announceReady();
-  if(time>=2960)complete();else sync();
+  if(time>=2360)complete();else sync();
  }
  new IntersectionObserver(entries=>{
   visible=entries[0].isIntersecting;visibility();sync();
@@ -62,7 +60,7 @@
  phone.addEventListener('change',fit);document.addEventListener('DOMContentLoaded',fit);fit();
  const rail=$$('[data-pa-step]'), pause=$('.pa-motion'), cursor=$('.pa-cursor'), status=$('.pa-status');
  const starts=[0,1200,2150,3500], end=4200, length=wire.getTotalLength();
- const descriptions=['Трасс · газрын профиль ба пикетийн жишээ.','Тулгуур · тулгуурын цэгүүд газрын профиль дээр.','Дамжуулагч · унжилтыг алгаслын дунд харуулна.','Габарит · хэмжээс гурав дахь алгаслын дунд.'];
+ const descriptions=['Трасс · газрын профиль ба пикетийн жишээ.','Тулгуур · тулгуурын цэгүүд газрын профиль дээр.','Дамжуулагч · унжилтыг алслалтын дунд харуулна.','Овор · хэмжээс гурав дахь алслалтын дунд.'];
  const traced=new Set();
  let animations=[], elapsed=0, travel=0, running=false, started=false, visible=false, paused=false, raf=0, last=null, selected=-1;
  function select(i){
@@ -143,7 +141,7 @@
   const x=p.matrixTransform(matrix.inverse()).x;
   const index=snaps.reduce((best,v,i)=>Math.abs(v-x)<Math.abs(snaps[best]-x)?i:best,0);
   cursor.setAttribute('transform',`translate(${snaps[index]} 0)`);
-  cursor.querySelector('text').textContent=index%2?'алгаслын дунд':'тулгуур';cursor.style.opacity='1';
+  cursor.querySelector('text').textContent=index%2?'алслалтын дунд':'тулгуур';cursor.style.opacity='1';
  });
  plate.addEventListener('pointerleave',()=>cursor.style.opacity='0');
  fine.addEventListener('change',()=>cursor.style.opacity='0');

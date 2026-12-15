@@ -1027,6 +1027,7 @@ main:has(#mfa:not([hidden])) .portal-feedback {
   padding-block: 8px;
 }
 .account-jumps a {
+  min-width: 44px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
