@@ -270,7 +270,7 @@
       ctx.fill();
       ctx.fillStyle = '#c3cbd8';
       ctx.font = `500 12px ${FONT}`;
-      ctx.fillText('габарит', a[0] + 9, (a[1] + b[1]) / 2 + 4);
+      if (W >= 520) ctx.fillText('габарит', a[0] + 9, (a[1] + b[1]) / 2 + 4);
     }
     ctx.globalAlpha = 1;
   };

@@ -17,6 +17,7 @@
     <meta name="theme-color" content="#ffffff" />
     <script>
       (() => {
+        document.documentElement.classList.add("js");
         let theme = "light";
         try {
           if (localStorage.getItem("zs-theme") === "dark") theme = "dark";
@@ -36,6 +37,7 @@
     <link rel="stylesheet" href="assets/zs-theme.css" />
     <link rel="stylesheet" href="assets/site.css" />
     <link rel="stylesheet" href="assets/workflow.css" />
+    <link rel="stylesheet" href="assets/home-hero.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Үндсэн агуулга руу алгасах</a>
@@ -121,41 +123,137 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero launch-hero">
-        <div class="wrap hero-grid">
-          <div>
-            <div class="badges">
-              <span class="badge sun" data-product-release="">Туршилтын хувилбар</span
-              ><span class="badge">Civil 3D 2026 · 2027</span>
-            </div>
-            <h1>Трассаас габаритын профиль хүртэл</h1>
-            <p class="lede">
-              Тулгуурын байрлуулалт, механик тооцоо, габаритын профилийг Civil 3D дотроо. Нэг трассын ажлын
-              дарааллыг доорх үзүүлэнгээс үзээрэй.
+      <section class="hero pb-hero" id="pb-hero" aria-labelledby="pb-title">
+       <svg class="pb-grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="100" y1="0" x2="100" y2="1000"/><line x1="300" y1="0" x2="300" y2="1000"/>
+        <line x1="500" y1="0" x2="500" y2="1000"/><line x1="700" y1="0" x2="700" y2="1000"/>
+        <line x1="900" y1="0" x2="900" y2="1000"/>
+        <line x1="0" y1="200" x2="1000" y2="200"/><line x1="0" y1="400" x2="1000" y2="400"/>
+        <line x1="0" y1="600" x2="1000" y2="600"/><line x1="0" y1="800" x2="1000" y2="800"/>
+       </svg>
+       <div class="wrap">
+        <div class="pb-head">
+         <div class="badges">
+           <span class="badge sun" data-product-release="">Туршилтын хувилбар</span>
+           <span class="badge">Civil 3D 2026 · 2027</span>
+          </div>
+          <p class="pb-eyebrow">Zenith LineWorks · 35 / 110 / 220 кВ</p>
+         <h1 id="pb-title">Агаарын шугамын Civil&nbsp;3D нэмэлт програм</h1>
+         <p class="pb-summary">Тулгуурын байрлуулалт, унжилт–таталтын тооцоо, габаритын профиль, тайлан ба материалын түүвэр.</p>
+         <p class="pb-offer">30 хоногийн туршилтын лиценз хүсэлтээр.</p>
+         <div class="pb-actions">
+          <a class="btn btn-sun" href="download.html">Татаж авах</a>
+          <a class="btn btn-ghost" href="#ph-work">Ажиллагааг үзэх</a>
+         </div>
+         <p class="pb-meta">TPM 2.0 шаардлагатай</p>
+        </div>
+        <div class="pb-window">
+         <div class="hero-3d pb-stage" role="img" aria-label="Агаарын шугамын схем зураг. Тулгуур, дамжуулагч, аянгын трос болон газрын профиль. Програмын дэлгэц биш.">
+          <svg class="pb-fallback" viewBox="60 30 880 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+           <defs><g id="pb-tower-glyph"><path fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" d="M-12 0L-4-100H4L12 0M-24-75H24M-17-89H17M-9-25H9M-7-52H7M-9-25L7-52M9-25L-7-52M-7-52L5-75M7-52L-5-75"/></g></defs>
+           <path class="pb-terrain" d="M100 250L233.33 240L366.67 220L500 235L633.33 250L766.67 230L900 245"/>
+           <g class="pb-towers">
+            <use href="#pb-tower-glyph" transform="translate(100 250)"/><use href="#pb-tower-glyph" transform="translate(366.67 220)"/>
+            <use href="#pb-tower-glyph" transform="translate(633.33 250)"/><use href="#pb-tower-glyph" transform="translate(900 245)"/>
+           </g>
+           <path class="pb-earth" d="M100 150Q233.33 190 366.67 120Q500 190 633.33 150Q766.67 202.5 900 145"/>
+           <path class="pb-wire" d="M100 175Q233.33 230 366.67 145Q500 230 633.33 175Q766.67 242.5 900 170"/>
+           <path class="pb-clearance" d="M766.67 207.5V230M757.67 207.5H775.67M757.67 230H775.67"/>
+          </svg>
+         </div>
+         <div class="pb-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+         <div class="pb-chips" aria-label="Бүтээгдэхүүний мэдээлэл">
+          <span class="pb-chip">35 / 110 / 220 кВ</span>
+          <span class="pb-chip">30 хоногийн туршилт</span>
+         </div>
+         <p class="pb-title-block">Схем зураг · програмын дэлгэц биш</p>
+        </div>
+        <p class="pb-clearance-key">Босоо хэмжээс — габарит: дамжуулагчаас газар хүртэлх зай.</p>
+        <p class="pb-hint">Хулганаа хөдөлгөж өнцгийг өөрчилнө.</p>
+        <div class="pb-access">
+         <h2>Туршиж эхлэх дараалал</h2>
+         <ol><li>Нэвтрэх</li><li>Суулгагч татах</li><li>Лиценз хүсэх</li><li>Хүсэлт батлагдах</li><li>Идэвхжүүлэх</li></ol>
+        </div>
+       </div>
+      </section>
+      <section class="ph-work" id="ph-work" aria-labelledby="ph-work-title">
+        <div class="wrap ph-inner">
+          <div class="ph-intro">
+            <h2 class="ph-title" id="ph-work-title">
+              Шугамын бүтцийг үе шаттай үзэх
+            </h2>
+            <p class="ph-lead">
+              Трасс, тулгуур, дамжуулагч, габаритын холбоог схемээр үзнэ.
+              Унжилт болон габаритыг зураг дээрээс ажиглана.
             </p>
-
-            <div class="row">
-              <a class="btn btn-sun" href="download.html">Татаж авах</a
-              ><a class="btn btn-ghost" href="#demo">Ажиллагааг үзэх <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="training.html">Сургалтын төсөл ↗</a>
-            </div>
-            <p class="hero-fine">30 хоногийн туршилтын лиценз хүсэлтээр · TPM 2.0 шаардлагатай</p>
+          </div>
+          <div class="pa-hero ph-stage" id="pa-hero">
+            <figure class="pa-plate">
+         <div class="pa-sheet">
+          <svg class="pa-drawing" viewBox="60 60 880 280" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pa-svg-title pa-svg-desc">
+           <title id="pa-svg-title">Агаарын шугамын схем зураг</title>
+           <desc id="pa-svg-desc">Ижил алгасалтай дөрвөн тулгуур. Аянгын трос дамжуулагчаас дээгүүр байна. Габаритын хэмжээс гурав дахь алгаслын дунд тэмдэглэгдсэн. Пикетийн тэмдэглэгээ нь жишээ.</desc>
+           <defs>
+            <g id="pa-tower-glyph"><path fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" d="M-12 0L-4-100H4L12 0M-24-75H24M-17-89H17M-9-25H9M-7-52H7M-9-25L7-52M9-25L-7-52M-7-52L5-75M7-52L-5-75"/></g>
+           </defs>
+           <g class="pa-grid" aria-hidden="true">
+            <path d="M100 65V320M233.33 65V320M366.67 65V320M500 65V320M633.33 65V320M766.67 65V320M900 65V320"/>
+            <path d="M65 100H935M65 150H935M65 200H935M65 250H935M65 300H935"/>
+           </g>
+           <path class="pa-ground" d="M100 250L233.33 240L366.67 220L500 235L633.33 250L766.67 230L900 245"/>
+           <g class="pa-pickets">
+            <path d="M100 254V269M366.67 224V269M633.33 254V269M900 249V269"/>
+            <text x="100" y="291">0+000<tspan class="pa-example" x="100" dy="25">жишээ</tspan></text>
+            <text x="366.67" y="291">0+200<tspan class="pa-example" x="366.67" dy="25">жишээ</tspan></text>
+            <text x="633.33" y="291">0+400<tspan class="pa-example" x="633.33" dy="25">жишээ</tspan></text>
+            <text x="900" y="291">0+600<tspan class="pa-example" x="900" dy="25">жишээ</tspan></text>
+           </g>
+           <g transform="translate(100 250)"><g class="pa-tower"><use href="#pa-tower-glyph"/></g></g>
+           <g transform="translate(366.67 220)"><g class="pa-tower"><use href="#pa-tower-glyph"/></g></g>
+           <g transform="translate(633.33 250)"><g class="pa-tower"><use href="#pa-tower-glyph"/></g></g>
+           <g transform="translate(900 245)"><g class="pa-tower"><use href="#pa-tower-glyph"/></g></g>
+           <path class="pa-earth" d="M100 150Q233.33 190 366.67 120Q500 190 633.33 150Q766.67 202.5 900 145"/>
+           <path class="pa-conductor" d="M100 175Q233.33 230 366.67 145Q500 230 633.33 175Q766.67 242.5 900 170"/>
+           <path class="pa-clearance" d="M766.67 207.5V230M757.67 207.5H775.67M757.67 230H775.67"/>
+           <g class="pa-callout pa-span-chip">
+            <path d="M233.33 120V164"/><rect x="177.33" y="87" width="112" height="33" rx="6"/><text x="233.33" y="111">алгасал</text>
+           </g>
+           <g class="pa-callout pa-sag-chip">
+            <path d="M500 120V195"/><rect x="444" y="87" width="112" height="33" rx="6"/><text x="500" y="111">унжилт</text>
+           </g>
+           <g class="pa-callout pa-clear-chip">
+            <path d="M790 272L766.67 219"/><rect x="734" y="272" width="112" height="33" rx="6"/><text x="790" y="296">габарит</text>
+           </g>
+           <circle class="pa-dot" r="4.5" aria-hidden="true"/>
+           <g class="pa-cursor" aria-hidden="true"><path d="M0 100V260"/><text y="78"></text></g>
+          </svg>
+         </div>
+         <figcaption class="pa-caption">Схем зураг · програмын дэлгэц биш · тооцооны үр дүн агуулаагүй</figcaption>
+        </figure>
+            <div class="pa-controls">
+         <div class="pa-rail" role="group" aria-label="Зураг байгуулах үе шат" aria-describedby="pa-rail-help">
+          <button type="button" data-pa-step="0" aria-current="step">Трасс</button>
+          <button type="button" data-pa-step="1">Тулгуур</button>
+          <button type="button" data-pa-step="2">Дамжуулагч</button>
+          <button type="button" data-pa-step="3">Габарит</button>
+         </div>
+         <div class="pa-tools" role="group" aria-label="Хөдөлгөөний удирдлага">
+          <button type="button" class="pa-replay">Дахин тоглуулах</button>
+          <button type="button" class="pa-motion" aria-pressed="false">Түр зогсоох</button>
+         </div>
+        </div>
+      <p class="pa-sr" id="pa-rail-help">Үе шатыг сонгож тухайн хэсгээс дахин тоглуулна. Тулгуурын үе шат нь тулгуурын цэгүүдийг, дамжуулагчийн үе шат нь алгаслын дундыг тайлбарлана.</p>
+            <p class="pa-status" role="status" aria-live="polite">Габарит · хэмжээс гурав дахь алгаслын дунд.</p>
           </div>
         </div>
       </section>
-      <div class="compat-strip">
-        <div class="wrap">
-          <span>Civil 3D 2026 / 2027</span><span>Windows 10 / 11 · 64-bit</span><span>TPM 2.0</span
-          ><span>7 хоног тутмын онлайн шалгалт</span>
-        </div>
-      </div>
       <section id="demo" class="workflow-section">
         <div class="wrap">
           <div class="section-heading-row">
             <div class="section-head">
               <div class="eyebrow">Нэг трасс · Гурван үе шат</div>
-              <h2>Ажлын дарааллыг өөрөө үзээрэй</h2>
-              <p>Алхмаа сонгоод, тулгуур дээр дарж үүргийг нь танина.</p>
+              <h2>Алхам бүрт ямар команд вэ?</h2>
+              <p>Алхам бүрийг сонгож, оролт → команд → гаралтыг тайлбартай жишээгээр үзээрэй.</p>
             </div>
             <span class="illustration-label">Тайлбарласан жишээ</span>
           </div>
@@ -365,6 +463,12 @@
           </div>
         </div>
       </section>
+      <div class="compat-strip">
+        <div class="wrap">
+          <span>Civil 3D 2026 / 2027</span><span>Windows 10 / 11 · 64-bit</span><span>TPM 2.0</span
+          ><span>7 хоног тутмын онлайн шалгалт</span>
+        </div>
+      </div>
       <section class="warm features-io" id="features">
         <div class="wrap">
           <div class="section-head">
@@ -502,7 +606,7 @@
                 </div>
                 <div>
                   <dt>Үйлдэл</dt>
-                  <dd><code>ZLWPROFILEDIAG</code></dd>
+                  <dd><code>ZLWDIAGNOSTICS</code> → «Зүсэлт»</dd>
                 </div>
                 <div>
                   <dt>Гаралт</dt>
@@ -848,6 +952,7 @@
 
     <script src="assets/zs-theme.js" defer=""></script>
     <script src="assets/nav-session.js" defer=""></script>
+    <script src="assets/home-hero.js" defer=""></script>
     <script type="module" src="assets/site.js"></script>
 
     <script type="module" src="assets/workflow.js"></script>
