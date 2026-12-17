@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const PROJECT_REF = 'yfusttksvhdssjizxebc';
+const CLI_VERSION = '3.6.0';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = process.env.ZLW_BACKUP_DIR
   ?? resolve(repo, '..', '..', '00-admin', 'secrets', 'zenith-lineworks', 'db-backups');
@@ -47,7 +48,9 @@ const log = (line) => {
 const sqlFile = join(tmpdir(), `zlw-backup-${process.pid}.sql`);
 try {
   writeFileSync(sqlFile, SQL);
-  const run = spawnSync(`npx --yes supabase db query --project-ref ${PROJECT_REF} --linked --agent no --output json -f "${sqlFile}"`, {
+  // CLI-ийн хувилбар тогтмол: `npx --yes supabase` хамгийн шинийг татдаг тул 3.x-ийн туг өөрчлөгдөхөд
+  // нөөц 2026-11-08 … 12-15 чимээгүй унасан. Шинэчлэхдээ `--remote` / `--read-only`-г шалга.
+  const run = spawnSync(`npx --yes supabase@${CLI_VERSION} db query --remote=${PROJECT_REF} --read-only --agent no --output json -f "${sqlFile}"`, {
     cwd: repo, encoding: 'utf8', shell: true, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
   });
   const raw = run.stdout ?? '';
