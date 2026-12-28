@@ -24,7 +24,7 @@ import {
   issueLicense, newLicenseNo, ulaanbaatarDate, addDays, PERPETUAL_UNTIL, SUBSCRIPTION_DAYS,
 } from '../_shared/license-core.js';
 
-const SITE = Deno.env.get('ZLW_SITE_ORIGIN') ?? 'https://nova-xo.github.io';
+const SITE = Deno.env.get('ZLW_SITE_ORIGIN') ?? 'https://lineworks.zenithsolar.mn';
 
 const cors = {
   'Access-Control-Allow-Origin': SITE,

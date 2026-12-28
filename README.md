@@ -1,7 +1,7 @@
 # Zenith LineWorks — нийтийн сайт ба лицензийн портал
 
-**Сайт:** https://nova-xo.github.io/lineworks/
-**Татах:** https://nova-xo.github.io/lineworks/download.html → Миний хуудас → Суулгагч
+**Сайт:** https://lineworks.zenithsolar.mn/
+**Татах:** https://lineworks.zenithsolar.mn/download.html → Миний хуудас → Суулгагч
 
 Энэ repository нь Zenith LineWorks-ийн **нийтийн тал**: танилцуулга сайт, суулгах файлын тараалт,
 лицензийн портал. Програмын эх код энд **байхгүй**, хаалттай repository-д хадгалагддаг. Түлхүүр,
