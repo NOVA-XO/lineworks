@@ -24,7 +24,7 @@
 | `assets/account-flow.js` | Порталын дараагийн алхам: мэдээлэл, хүсэлт, шийдвэр, лиценз оруулах |
 | `account.html`, `admin.html`, `assets/portal*.js`, `assets/account.js`, `assets/admin.js` | Лицензийн портал (Supabase) |
 | `assets/profile-model.js`, `assets/profile-view.js` | «Миний профайл»: өгөгдөл ба дүрслэл (`node --test tools/test-profile-model.mjs`) |
-| `assets/zs-theme.css`, `assets/zs-theme.js` | Компанийн сайттай **яг ижил** нийтлэг сэдэв (цайвар/бараан горим) |
+| `assets/zs-theme.css`, `assets/zs-theme.js` | Компанийн сайттай **яг ижил** нийтлэг сэдэв (зөвхөн бараан) |
 | `assets/site.css`, `assets/portal.css` | Энэ сайтын өөрийн хэв маяг |
 | `assets/hero-3d.js` | Нүүрний 3D агаарын шугамын дүрслэл (Canvas 2D, гадны сангүй). `home-hero.js` харагдах үед л ачаална |
 | `assets/home-hero.js`, `assets/home-hero.css` | Нүүрний эхлэл (бараан дэвсгэр, 3D тайз) ба «Шугамын бүтцийг үе шаттай үзэх» схем: трасс → тулгуур → дамжуулагч → габарит |

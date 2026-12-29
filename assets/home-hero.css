@@ -57,6 +57,7 @@
 @media(prefers-reduced-motion:reduce){.pb-hint{display:none!important}}
 .pa-hero{padding:clamp(24px,5vw,72px) 0;color:var(--ink);background:var(--bg);--pa-accent:var(--sun-deep)}
 :root[data-theme="dark"] .pa-hero{--pa-accent:var(--sun)}
+@media print{:root[data-theme="dark"] .pa-hero{--pa-accent:var(--sun-deep)}}
 .pa-hero *{box-sizing:border-box}
 .pa-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:32px;align-items:end}
 .pa-eyebrow{margin:0 0 14px;font:600 13px/1.5 var(--font);letter-spacing:.06em}

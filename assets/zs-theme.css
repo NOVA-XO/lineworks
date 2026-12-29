@@ -345,6 +345,12 @@ p {
   display: none;
 }
 
+/* Сэдэв солих товч хасагдсан (2026-12-29): цэсний товч нуугдсан том дэлгэцэнд өөр товчгүй бол
+   хайрцаг нь толгойн баруун захад 22 px хоосон зай үлдээдэг байсан. */
+.top-actions:has(> .menu-btn:only-child) {
+  display: none;
+}
+
 .menu-btn[aria-expanded="true"] {
   background: var(--accent-soft);
   border-color: var(--accent);
@@ -661,6 +667,10 @@ p {
     display: inline-grid;
   }
 
+  .nav-ready .top-actions:has(> .menu-btn:only-child) {
+    display: flex;
+  }
+
   .nav-ready .nav {
     display: none;
     position: absolute;
@@ -775,5 +785,38 @@ p {
   .reveal.in {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Хэвлэхэд хөтөч дэвсгэр өнгийг хаядаг тул бараан сэдвийн цайвар бичвэр цаасан дээр уншигдахгүй.
+   Сайт зөвхөн бараан болсноос хойш (2026-12-29) хэвлэлтэд цайвар гадаргуугийн өнгийг буцаана. */
+@media print {
+  :root[data-theme="dark"] {
+    --accent: #8a6a00;
+    --bg: #ffffff;
+    --bg-soft: #f7f8fa;
+    --card: #ffffff;
+    --ink: #101b35;
+    --ink-soft: #5b6a80;
+    --ink-faint: #617187;
+    --line: rgba(16, 27, 53, .12);
+    --line-strong: rgba(16, 27, 53, .26);
+    --header-bg: rgba(255, 255, 255, .9);
+    --hover: rgba(16, 27, 53, .045);
+    --accent-soft: rgba(242, 199, 68, .24);
+    --shadow: none;
+    --good: #176d40;
+    --warn: #93470e;
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] .brand .logo-light,
+  :root[data-theme="dark"] .foot .logo-foot.logo-light {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .brand .logo-dark,
+  :root[data-theme="dark"] .foot .logo-foot.logo-dark {
+    display: none;
   }
 }
